@@ -108,6 +108,23 @@ h2.seccion{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:6px}
 .hecho-chk input{width:20px;height:20px;accent-color:var(--malva-t)}
 .vacio{color:var(--gris);font-size:.95rem;padding:6px 0 2px}
 
+/* sesiones en vivo */
+.vivo{margin-bottom:56px}
+.vivo-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 24px;margin:10px 0 14px}
+.zoom-datos{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;color:var(--gris);margin-bottom:22px}
+.zoom-datos b{color:var(--noche);letter-spacing:.02em}
+.copiar{border:1.5px solid var(--linea);background:var(--blanco);border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:700;color:var(--malva-t);margin-left:6px}
+.copiar:hover{background:var(--blush-2)}
+.horarios{width:100%;border-collapse:collapse;font-size:.95rem}
+.horarios thead th{text-align:left;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--malva-t);padding:10px 14px 10px 0;border-bottom:2px solid var(--linea)}
+.horarios tbody th{text-align:left;font-weight:700;padding:14px 14px 14px 0;border-bottom:1px solid var(--linea);vertical-align:top}
+.horarios td{padding:14px 14px 14px 0;border-bottom:1px solid var(--linea);vertical-align:top;white-space:nowrap}
+.horarios small{display:block;font-weight:500;color:var(--gris);font-size:.82rem;margin-top:2px;white-space:normal}
+.horarios tr.prox th,.horarios tr.prox td{background:var(--blush-2)}
+.horarios tr.prox th{padding-left:12px;border-radius:12px 0 0 12px}
+.horarios tr.prox td:last-child{border-radius:0 12px 12px 0}
+.solo-lectores{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 /* rueda */
 .rueda-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
 .rueda-grid .radar{position:sticky;top:96px}
@@ -163,6 +180,17 @@ h2.seccion{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:6px}
   .item .acc{justify-content:flex-start}
   main{padding:32px 0 60px}
 }
+@media (max-width:760px){
+  .horarios thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .horarios,.horarios tbody,.horarios tr,.horarios th,.horarios td{display:block;width:100%}
+  .horarios tr{padding:14px 0;border-bottom:1px solid var(--linea)}
+  .horarios tbody th,.horarios td{border:0;padding:3px 0}
+  .horarios td{display:flex;justify-content:space-between;gap:14px;white-space:normal}
+  .horarios td::before{content:attr(data-l);color:var(--gris);font-weight:500}
+  .horarios td small{text-align:right}
+  .horarios tr.prox{background:var(--blush-2);border-radius:14px;padding:14px 12px}
+  .horarios tr.prox th,.horarios tr.prox td{background:none;padding-left:0;border-radius:0}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -195,16 +223,23 @@ var AREAS = [
   {id:"disfrute",     nombre:"Descanso y disfrute",    que:"El tiempo que te das para ti, para descansar y disfrutar."}
 ];
 var TALLERES = [
-  {n:1, nombre:"Foco",              fecha:"Sábado 12 de diciembre · 9:30 a. m. (Colombia)"},
-  {n:2, nombre:"Miedos",            fecha:"Sábado 19 de diciembre · 9:30 a. m. (Colombia)"},
-  {n:3, nombre:"Procrastinación",   fecha:"Martes 12 de enero · 6:30 p. m. (Colombia)"},
-  {n:4, nombre:"Acción constante",  fecha:"Martes 19 de enero · 6:30 p. m. (Colombia)"}
+  {n:1, nombre:"Foco",              fecha:"Sábado 12 de diciembre · 9:30 a. m. (Colombia)", ini:"2026-12-12T14:30:00Z", fin:"2026-12-12T16:00:00Z"},
+  {n:2, nombre:"Miedos",            fecha:"Sábado 19 de diciembre · 9:30 a. m. (Colombia)", ini:"2026-12-19T14:30:00Z", fin:"2026-12-19T16:00:00Z"},
+  {n:3, nombre:"Procrastinación",   fecha:"Martes 12 de enero · 6:30 p. m. (Colombia)",     ini:"2027-01-12T23:30:00Z", fin:"2027-01-13T01:00:00Z"},
+  {n:4, nombre:"Acción constante",  fecha:"Martes 19 de enero · 6:30 p. m. (Colombia)",     ini:"2027-01-19T23:30:00Z", fin:"2027-01-20T01:00:00Z"}
+];
+/* Zonas horarias para el recordatorio: las horas se calculan solas, también si cambia el horario de verano */
+var ZONAS = [
+  {id:"America/Bogota",     nombre:"Colombia"},
+  {id:"America/New_York",   nombre:"Miami"},
+  {id:"America/Caracas",    nombre:"Venezuela"},
+  {id:"Europe/Madrid",      nombre:"España"}
 ];
 var TIPOS = {grabacion:"Grabación", lectura:"Lectura", actividad:"Actividad", evaluacion:"Evaluación"};
 
 var sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey, {auth:{persistSession:true,autoRefreshToken:true}});
 var app = document.getElementById("app");
-var st = {perfil:null, rueda:null, contenidos:[], progreso:{}};
+var st = {perfil:null, rueda:null, contenidos:[], progreso:{}, ajustes:{}};
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function aviso(t){var a=document.getElementById("aviso");a.textContent=t;a.hidden=false;clearTimeout(aviso._t);aviso._t=setTimeout(function(){a.hidden=true;},3200);}
@@ -246,11 +281,38 @@ async function cargarTodo(){
   var a = await Promise.all([
     sb.from("rueda_vida").select("*").eq("user_id",u).eq("momento","inicio").maybeSingle(),
     sb.from("contenidos").select("*").order("taller",{nullsFirst:true}).order("orden").order("creado"),
-    sb.from("progreso").select("contenido_id").eq("user_id",u)
+    sb.from("progreso").select("contenido_id").eq("user_id",u),
+    sb.from("ajustes").select("clave,valor")
   ]);
   st.rueda = a[0].data||null;
   st.contenidos = a[1].data||[];
   st.progreso = {}; (a[2].data||[]).forEach(function(x){st.progreso[x.contenido_id]=true;});
+  st.ajustes = {}; (a[3].data||[]).forEach(function(x){st.ajustes[x.clave]=x.valor;});
+}
+
+/* ===== Sesiones en vivo ===== */
+function fmtHora(d,tz){return new Intl.DateTimeFormat("es-ES",{timeZone:tz,hour:"numeric",minute:"2-digit",hour12:false}).format(d);}
+function fmtDiaClave(d,tz){return new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(d);}
+function fmtDiaLargo(d,tz){var t=new Intl.DateTimeFormat("es-ES",{timeZone:tz,weekday:"long",day:"numeric",month:"long"}).format(d).replace(",","");return t.charAt(0).toUpperCase()+t.slice(1);}
+function sesionesHTML(){
+  var ahora=Date.now(), prox=null;
+  TALLERES.forEach(function(t){ if(!prox && new Date(t.fin).getTime()>ahora) prox=t; });
+  var z=st.ajustes||{}, url=seguro(z.zoom_url);
+  var filas=TALLERES.map(function(t){
+    var i=new Date(t.ini), f=new Date(t.fin), base=fmtDiaClave(i,ZONAS[0].id);
+    var celdas=ZONAS.map(function(zn){
+      var nota = fmtDiaClave(i,zn.id)!==base ? '<small>'+esc(fmtDiaLargo(i,zn.id))+'</small>' : '';
+      return '<td data-l="'+esc(zn.nombre)+'"><b>'+fmtHora(i,zn.id)+' – '+fmtHora(f,zn.id)+'</b>'+nota+'</td>';
+    }).join("");
+    return '<tr'+(prox&&prox.n===t.n?' class="prox"':'')+'><th scope="row">Taller '+t.n+' · '+esc(t.nombre)+'<small>'+esc(fmtDiaLargo(i,ZONAS[0].id))+'</small></th>'+celdas+'</tr>';
+  }).join("");
+  return '<section class="vivo" aria-labelledby="vivo-t"><span class="etq">Sesiones en vivo</span>'+
+    '<div class="vivo-cab"><div><h2 class="seccion" id="vivo-t">Tu enlace a las sesiones</h2>'+
+    '<p class="sub-seccion" style="margin-bottom:0">'+(prox?'Próxima sesión: <b>Taller '+prox.n+' · '+esc(prox.nombre)+'</b>. ':'')+'Es el mismo enlace para los cuatro talleres.</p></div>'+
+    (url?'<a class="boton" href="'+esc(url)+'" target="_blank" rel="noopener">Entrar a Zoom</a>':'')+'</div>'+
+    (z.zoom_id||z.zoom_clave?'<p class="zoom-datos">'+(z.zoom_id?'ID de reunión <b>'+esc(z.zoom_id)+'</b>':'')+(z.zoom_clave?'<span>Código de acceso <b>'+esc(z.zoom_clave)+'</b> <button type="button" class="copiar" id="copiar-clave" data-v="'+esc(z.zoom_clave)+'">Copiar</button></span>':'')+'</p>':'')+
+    '<div class="tabla-wrap"><table class="horarios"><caption class="solo-lectores">Hora de cada sesión según tu país</caption><thead><tr><th scope="col">Sesión</th>'+ZONAS.map(function(zn){return '<th scope="col">'+esc(zn.nombre)+'</th>';}).join("")+'</tr></thead><tbody>'+filas+'</tbody></table></div>'+
+    '<p class="ayuda" style="margin-top:12px">Todas las sesiones duran una hora y media. Las horas se muestran según la hora local de cada lugar.</p></section>';
 }
 
 /* ===== Vistas ===== */
@@ -347,9 +409,16 @@ function vistaInicio(){
     '<p>Aquí tienes tu espacio del programa. Empieza por tu rueda de la vida: es el punto de partida para todo lo que viene.</p></div>'+
     (r? '<div class="paso hecho"><div><span class="etq">Primer paso listo</span><h2>Tu rueda de la vida</h2><p>Ya tienes tu punto de partida. Puedes volver a verla cuando quieras.</p></div><a class="boton" href="#rueda">Ver mi rueda</a></div>'
       : '<div class="paso"><div><span class="etq">Primer paso</span><h2>Haz tu rueda de la vida</h2><p>Son unos 10 minutos. Te sirve para saber desde dónde partes y qué quieres mover en 2027.</p></div><a class="boton claro" href="#rueda">Empezar</a></div>')+
+    sesionesHTML()+
     '<h2 class="seccion">Tus talleres y materiales</h2><p class="sub-seccion">Marca «Hecho» a medida que avances.</p>'+bloques+
   '</div></main>';
   enganchar();
+  var cc=document.getElementById("copiar-clave");
+  if(cc) cc.addEventListener("click",function(){
+    var v=cc.getAttribute("data-v");
+    var ok=function(){aviso("Código copiado");};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(ok,function(){aviso("Código: "+v);});}else{aviso("Código: "+v);}
+  });
   app.querySelectorAll("[data-prog]").forEach(function(ch){
     ch.addEventListener("change", async function(){
       var id=ch.getAttribute("data-prog"), res;
