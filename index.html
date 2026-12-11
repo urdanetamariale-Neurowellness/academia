@@ -228,6 +228,7 @@ details.dom[open] summary::after{content:"–"}
 .horas li.prox{background:var(--blush-2);border-radius:14px;padding:14px 16px;border-color:transparent}
 @media (max-width:560px){.horas li{flex-direction:column;gap:4px}}
 
+.banda-prev{background:var(--blush);color:var(--noche);text-align:center;font-weight:600;font-size:.9rem;padding:10px 20px}
 /* sesiones en vivo */
 .vivo{margin-bottom:56px}
 .vivo-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 24px;margin:10px 0 14px}
@@ -350,7 +351,7 @@ var TIPOS = {grabacion:"Grabación", lectura:"Lectura", actividad:"Actividad", e
 
 var sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey, {auth:{persistSession:true,autoRefreshToken:true}});
 var app = document.getElementById("app");
-var st = {perfil:null, rueda:null, test:null, contenidos:[], progreso:{}, ajustes:{}};
+var st = {preview:false, perfil:null, rueda:null, test:null, contenidos:[], progreso:{}, ajustes:{}};
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function aviso(t){var a=document.getElementById("aviso");a.textContent=t;a.hidden=false;clearTimeout(aviso._t);aviso._t=setTimeout(function(){a.hidden=true;},3200);}
@@ -587,12 +588,14 @@ function barra(actual){
     '<nav aria-label="Principal">'+
       '<a href="#inicio"'+(actual==="inicio"?' aria-current="page"':'')+'>Inicio</a>'+
       '<a href="#rueda"'+(actual==="rueda"?' aria-current="page"':'')+'>Rueda de la vida</a>'+
-      (admin?'<a href="#admin"'+(actual==="admin"?' aria-current="page"':'')+'>Administración</a>':'')+
+      (admin&&!st.preview?'<a href="#admin"'+(actual==="admin"?' aria-current="page"':'')+'>Administración</a>':'')+
+      (admin?'<button type="button" id="ver-como">'+(st.preview?'Volver a administración':'Ver como participante')+'</button>':'')+
       '<button type="button" id="salir">Salir</button>'+
-    '</nav></div></header>';
+    '</nav></div></header>'+(st.preview?'<div class="banda-prev">Estás viendo lo que ven las participantes. Los materiales ocultos no aparecen. Si haces el test aquí, queda guardado como el tuyo y no cuenta en los resultados del grupo.</div>':'');
 }
 function enganchar(){
-  var s=document.getElementById("salir"); if(s) s.addEventListener("click", async function(){await sb.auth.signOut();st={perfil:null,rueda:null,test:null,contenidos:[],progreso:{},ajustes:{}};location.hash="";vistaAcceso();});
+  var vc=document.getElementById("ver-como"); if(vc) vc.addEventListener("click",function(){st.preview=!st.preview;if(st.preview){if(location.hash==="#inicio")ruta();else location.hash="#inicio";}else{if(location.hash==="#admin")ruta();else location.hash="#admin";}});
+  var s=document.getElementById("salir"); if(s) s.addEventListener("click", async function(){await sb.auth.signOut();st={preview:false,perfil:null,rueda:null,test:null,contenidos:[],progreso:{},ajustes:{}};location.hash="";vistaAcceso();});
 }
 
 function itemHTML(c){
@@ -618,7 +621,7 @@ var LOGROS = [
 ];
 function vistaInicio(){
   var p=st.perfil, r=st.rueda;
-  var visibles=st.contenidos.filter(function(c){return c.visible||p.rol==="admin";});
+  var visibles=st.contenidos.filter(function(c){return c.visible||(p.rol==="admin"&&!st.preview);});
   var ruta="";
   TALLERES.forEach(function(t){
     var its=visibles.filter(function(c){return c.taller===t.n;}), e=estadoTaller(t);
@@ -948,7 +951,7 @@ async function ruta(){
   if(st.perfil.debe_cambiar_clave){vistaCambioClave();return;}
   var h=(location.hash||"#inicio").replace("#","");
   if(h==="rueda") vistaRueda(false);
-  else if(h==="admin"&&st.perfil.rol==="admin") vistaAdmin();
+  else if(h==="admin"&&st.perfil.rol==="admin"&&!st.preview) vistaAdmin();
   else vistaInicio();
   window.scrollTo(0,0);
 }
