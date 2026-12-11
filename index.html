@@ -108,6 +108,126 @@ h2.seccion{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:6px}
 .hecho-chk input{width:20px;height:20px;accent-color:var(--malva-t)}
 .vacio{color:var(--gris);font-size:.95rem;padding:6px 0 2px}
 
+
+/* ilustraciones */
+.acc-img{display:block;width:min(460px,100%);aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-xl);margin-top:30px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.hero{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:460px;margin-bottom:34px;background:var(--marfil) url(assets/ilus-portada.jpg) right 18%/cover no-repeat;display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(245,241,236,.98) 0%,rgba(245,241,236,.98) 38%,rgba(245,241,236,0) 78%)}
+.hero-t{position:relative;padding:44px 48px;width:58%}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:12px 0 12px}
+.hero p{color:var(--gris);max-width:44ch}
+.taller.con-img{display:grid;grid-template-columns:150px minmax(0,1fr);gap:26px;align-items:start}
+.t-img{width:150px;height:150px;object-fit:cover;border-radius:var(--r-l)}
+.hero-r{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:30px;align-items:center}
+.hero-r img{width:220px;height:220px;object-fit:cover;border-radius:var(--r-xl)}
+/* test */
+.test-w{max-width:880px}
+.test-dos{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}
+.test-img img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r-xl)}
+.test-w h1{font-size:clamp(1.9rem,4vw,2.8rem);margin:10px 0 12px}
+.lead{color:var(--gris);font-size:1.05rem;margin-bottom:18px;max-width:60ch}
+.claro{margin:0 0 22px;padding-left:20px}.claro li{margin-bottom:8px}
+.acepto{display:flex;gap:12px;align-items:flex-start;font-weight:600;margin:6px 0 20px;cursor:pointer}
+.acepto input{width:22px;height:22px;margin-top:2px;accent-color:var(--malva-t);flex:none}
+.prog{height:8px;background:var(--linea);border-radius:99px;overflow:hidden;margin-bottom:26px}
+.prog i{display:block;height:100%;background:var(--malva);border-radius:99px;transition:width .3s}
+.preg{border:0;padding:0;margin:0 0 34px}
+.preg legend{font-weight:700;font-size:1.08rem;line-height:1.4;padding:0;margin-bottom:12px;display:block}
+.preg .np{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blush-2);color:var(--malva-t);font-size:.85rem;margin-right:10px}
+.preg .tq{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--malva-t);font-weight:700;margin:0 0 4px 38px}
+.preg.entrada .tq{margin-left:0;text-transform:none;letter-spacing:0;font-weight:500;color:var(--gris);font-size:.88rem}
+.opc{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--linea);border-radius:14px;background:var(--blanco);margin-bottom:8px;cursor:pointer}
+.opc:hover{border-color:var(--malva)}
+.opc input{margin-top:3px;accent-color:var(--malva-t);width:18px;height:18px;flex:none}
+.opc:has(input:checked){border-color:var(--malva-t);background:var(--blush-2)}
+.preg.falta .opc{border-color:#C98A80}
+.preg.falta legend{color:#A33A2E}
+.test-nav{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+/* informe */
+.inf{padding:40px 0;border-top:1px solid var(--linea)}
+.inf:first-of-type{border-top:0}
+.circ{margin-bottom:18px}.circ-n{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--malva-t);font-weight:800}
+.dim{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0}
+.dim-c{display:contents}.dim-c span{font-weight:800;color:var(--malva-t)}
+.barra-d{grid-column:1/-1;height:8px;background:var(--linea);border-radius:99px;overflow:hidden}
+.barra-d i{display:block;height:100%;border-radius:99px;background:var(--malva)}
+.barra-d i.n-bajo{background:var(--coral)}.barra-d i.n-alto{background:var(--noche)}
+.dim small{grid-column:1/-1;color:var(--gris);font-size:.8rem}
+.alerta-b{background:var(--blush-2);border-radius:var(--r-l);padding:28px 30px;margin:20px 0;border:0}
+.alerta-b p{margin-top:10px}
+.conj{margin-bottom:22px}.conj h3{font-size:1.15rem;margin-bottom:6px}.conj p{color:var(--gris);max-width:62ch}
+.cita{font-style:italic;color:var(--malva-t);margin:8px 0 12px}
+.paso7{padding:14px 0;border-top:1px dashed var(--linea)}.paso7 p{color:var(--gris);margin-top:4px;max-width:62ch}
+details.dom{border-top:1px solid var(--linea)}
+details.dom summary{display:flex;gap:14px;align-items:baseline;padding:16px 0;cursor:pointer;list-style:none}
+details.dom summary::-webkit-details-marker{display:none}
+details.dom summary::after{content:"+";margin-left:auto;font-weight:800;color:var(--malva-t)}
+details.dom[open] summary::after{content:"–"}
+.dn{font-weight:800}.dp{color:var(--malva-t);font-weight:800}.dl{color:var(--gris);font-size:.88rem}
+.dom-c{padding:0 0 18px;max-width:64ch}.dom-c p{margin-bottom:12px;color:var(--gris)}.dom-c b{color:var(--noche)}
+.patron{background:var(--blush-2);border-radius:14px;padding:12px 16px}
+/* admin grupo */
+.gr-fila{display:grid;grid-template-columns:160px minmax(0,1fr) 56px;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--linea)}
+.gr-bar{height:10px;background:var(--linea);border-radius:99px;overflow:hidden}.gr-bar i{display:block;height:100%;background:var(--malva);border-radius:99px}
+.gr-n{font-weight:800;color:var(--malva-t);text-align:right}.gr-fila small{grid-column:2/-1;color:var(--gris)}
+@media (max-width:860px){
+  .hero{min-height:0;background-position:70% bottom;background-size:cover}
+  .hero::before{background:linear-gradient(180deg,rgba(245,241,236,.98) 0%,rgba(245,241,236,.95) 55%,rgba(245,241,236,.2) 100%)}
+  .hero-t{width:100%;padding:30px 24px 150px}
+  .test-dos,.hero-r{grid-template-columns:minmax(0,1fr)}
+  .test-img{display:none}.hero-r img{display:none}
+  .taller.con-img{grid-template-columns:minmax(0,1fr);gap:14px}.t-img{width:100%;height:170px}
+  .gr-fila{grid-template-columns:110px minmax(0,1fr) 50px}
+  .acc-img{display:none}
+}
+
+
+/* ruta de aprendizaje */
+.logros{margin:0 0 34px}
+.logros-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:16px}
+.logros-g b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blush);color:var(--noche);font-size:.9rem;margin-bottom:8px}
+.logros-g h3{font-size:1.1rem;margin-bottom:4px}.logros-g p{color:var(--gris);font-size:.95rem}
+.ruta{margin-bottom:50px}
+.ruta-l{list-style:none;margin:30px 0 0;padding:0;position:relative}
+.ruta-l::before{content:"";position:absolute;left:21px;top:20px;bottom:20px;width:3px;background:repeating-linear-gradient(to bottom,var(--blush) 0 10px,transparent 10px 18px)}
+.ruta-l>li{position:relative;padding-left:70px;margin-bottom:34px}
+.punto{position:absolute;left:0;top:6px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--blanco);border:2px solid var(--blush);color:var(--malva-t)}
+.est-prox .punto{background:var(--noche);border-color:var(--noche);color:var(--blanco)}
+.est-hecha .punto{background:var(--malva);border-color:var(--malva);color:var(--blanco)}
+.etapa{display:grid;grid-template-columns:230px minmax(0,1fr);gap:30px;background:var(--blanco);border-radius:var(--r-xl);padding:20px;box-shadow:0 24px 60px rgba(20,35,58,.07)}
+.est-prox .etapa{box-shadow:0 0 0 2px var(--malva),0 24px 60px rgba(20,35,58,.1)}
+.e-img{width:230px;height:230px;object-fit:cover;border-radius:var(--r-l)}
+.e-cab{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:6px}
+.e-est{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;background:var(--blush-2);color:var(--malva-t);padding:5px 11px;border-radius:99px}
+.est-prox .e-est{background:var(--noche);color:var(--blanco)}
+.e-cab .fecha{color:var(--malva-t);font-weight:600;font-size:.92rem}
+.e-c h3{font-size:1.5rem;margin-bottom:10px}
+.antes{background:var(--blush-2);border-radius:12px;padding:8px 14px;font-size:.92rem;margin-bottom:10px}
+.e-l{margin-bottom:8px;color:var(--gris)}.e-l b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--malva-t)}
+.e-mat{margin-top:16px;padding-top:12px;border-top:1px dashed var(--linea)}
+.e-mat h4{font-size:.95rem;margin:0 0 4px}
+.gen{margin-bottom:40px}
+@media (max-width:860px){
+  .logros-g{grid-template-columns:minmax(0,1fr);gap:18px}
+  .ruta-l>li{padding-left:50px}.ruta-l::before{left:15px}.punto{width:32px;height:32px;font-size:.85rem}
+  .etapa{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px}.e-img{width:100%;height:210px}
+}
+
+
+.zonas{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.zona{border:1.5px solid var(--linea);background:var(--blanco);border-radius:99px;padding:11px 20px;font-weight:700;color:var(--noche)}
+.zona:hover{border-color:var(--malva)}.zona.on{background:var(--noche);color:var(--blanco);border-color:var(--noche)}
+.elige-z{margin-top:6px;color:var(--gris)}
+.mi-zona{color:var(--gris);margin:4px 0 14px}
+.enlace{background:none;border:0;padding:0;color:var(--malva-t);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.horas{list-style:none;margin:0;padding:0}
+.horas li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-top:1px solid var(--linea)}
+.horas li:last-child{border-bottom:1px solid var(--linea)}
+.horas li div:first-child span{display:block;color:var(--gris);font-size:.88rem}
+.h-hora{font-weight:800;font-size:1.15rem;white-space:nowrap;color:var(--malva-t)}
+.horas li.prox{background:var(--blush-2);border-radius:14px;padding:14px 16px;border-color:transparent}
+@media (max-width:560px){.horas li{flex-direction:column;gap:4px}}
+
 /* sesiones en vivo */
 .vivo{margin-bottom:56px}
 .vivo-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 24px;margin:10px 0 14px}
@@ -200,6 +320,7 @@ h2.seccion{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:6px}
 <div id="aviso" class="aviso-flota" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script src="rueda-datos.js"></script>
 <script>
 (function(){
 "use strict";
@@ -211,35 +332,25 @@ var CONFIG = {
   contacto: "https://wa.me/34603777334"
 };
 
-/* Áreas de la rueda de la vida: se pueden cambiar nombres y preguntas sin tocar nada más */
-var AREAS = [
-  {id:"salud",        nombre:"Salud y energía",        que:"Cómo están tu cuerpo, tu descanso y tu energía del día a día."},
-  {id:"emociones",    nombre:"Emociones y bienestar",  que:"Cómo te sientes contigo misma y cómo manejas lo que sientes."},
-  {id:"crecimiento",  nombre:"Crecimiento personal",   que:"Cuánto aprendes, te cuestionas y avanzas en lo que te importa."},
-  {id:"trabajo",      nombre:"Trabajo y propósito",    que:"Cuánto sentido y satisfacción encuentras en lo que haces."},
-  {id:"dinero",       nombre:"Dinero y estabilidad",   que:"Cómo te sientes con tus finanzas y tus decisiones sobre el dinero."},
-  {id:"familia",      nombre:"Pareja y familia",       que:"La calidad de tus vínculos más cercanos."},
-  {id:"amistades",    nombre:"Amistades y comunidad",  que:"Las personas con quienes compartes, te apoyas y te sientes parte."},
-  {id:"disfrute",     nombre:"Descanso y disfrute",    que:"El tiempo que te das para ti, para descansar y disfrutar."}
-];
 var TALLERES = [
-  {n:1, nombre:"Foco",              fecha:"Sábado 12 de diciembre · 9:30 a. m. (Colombia)", ini:"2026-12-12T14:30:00Z", fin:"2026-12-12T16:00:00Z"},
-  {n:2, nombre:"Miedos",            fecha:"Sábado 19 de diciembre · 9:30 a. m. (Colombia)", ini:"2026-12-19T14:30:00Z", fin:"2026-12-19T16:00:00Z"},
-  {n:3, nombre:"Procrastinación",   fecha:"Martes 12 de enero · 6:30 p. m. (Colombia)",     ini:"2027-01-12T23:30:00Z", fin:"2027-01-13T01:00:00Z"},
-  {n:4, nombre:"Acción constante",  fecha:"Martes 19 de enero · 6:30 p. m. (Colombia)",     ini:"2027-01-19T23:30:00Z", fin:"2027-01-20T01:00:00Z"}
+  {n:1, img:"foco", nombre:"Foco", trab:"Tu balance del año, lo que de verdad quieres y cómo convertirlo en metas conectadas con tu propósito.", llevas:"Tus metas para 2027, claras y alineadas con tu propósito, y una primera acción para esta semana.",              fecha:"Sábado 12 de diciembre · 9:30 a. m. (Colombia)", ini:"2026-12-12T14:30:00Z", fin:"2026-12-12T16:00:00Z"},
+  {n:2, img:"miedos", nombre:"Miedos", trab:"Tus miedos con nombre y la voz del «no soy suficiente»: de dónde vienen y cómo atravesarlos.", llevas:"Más confianza para dar el paso y un plan para atravesar tu miedo, también en diciembre.",            fecha:"Sábado 19 de diciembre · 9:30 a. m. (Colombia)", ini:"2026-12-19T14:30:00Z", fin:"2026-12-19T16:00:00Z"},
+  {n:3, img:"procrastinacion", nombre:"Procrastinación", trab:"Por qué postergas y cómo hacer fácil el primer paso, incluso cuando no tienes ganas.", llevas:"Una forma de avanzar aunque no tengas ganas ni tiempo: una versión mínima de cada hábito.",   fecha:"Martes 12 de enero · 6:30 p. m. (Colombia)",     ini:"2027-01-12T23:30:00Z", fin:"2027-01-13T01:00:00Z"},
+  {n:4, img:"accion", nombre:"Acción constante", trab:"Cómo bajar tus metas del año a un plan semanal y seguir en acción cuando un día no sale como planeaste.", llevas:"Un plan para cumplir tus metas a lo largo del año y la confianza de que puedes mantenerlas.",  fecha:"Martes 19 de enero · 6:30 p. m. (Colombia)",     ini:"2027-01-19T23:30:00Z", fin:"2027-01-20T01:00:00Z"}
 ];
-/* Zonas horarias para el recordatorio: las horas se calculan solas, también si cambia el horario de verano */
+/* Zonas horarias: cada persona ve solo la suya. Las horas se calculan con la zona, no están escritas a mano */
 var ZONAS = [
-  {id:"America/Bogota",     nombre:"Colombia"},
-  {id:"America/New_York",   nombre:"Miami"},
-  {id:"America/Caracas",    nombre:"Venezuela"},
-  {id:"Europe/Madrid",      nombre:"España"}
+  {k:"colombia",  id:"America/Bogota",   nombre:"Colombia"},
+  {k:"miami",     id:"America/New_York", nombre:"Miami"},
+  {k:"venezuela", id:"America/Caracas",  nombre:"Venezuela"},
+  {k:"espana",    id:"Europe/Madrid",    nombre:"España"},
+  {k:"otro",      id:null,               nombre:"Otro país"}
 ];
 var TIPOS = {grabacion:"Grabación", lectura:"Lectura", actividad:"Actividad", evaluacion:"Evaluación"};
 
 var sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey, {auth:{persistSession:true,autoRefreshToken:true}});
 var app = document.getElementById("app");
-var st = {perfil:null, rueda:null, contenidos:[], progreso:{}, ajustes:{}};
+var st = {perfil:null, rueda:null, test:null, contenidos:[], progreso:{}, ajustes:{}};
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function aviso(t){var a=document.getElementById("aviso");a.textContent=t;a.hidden=false;clearTimeout(aviso._t);aviso._t=setTimeout(function(){a.hidden=true;},3200);}
@@ -247,6 +358,97 @@ function seguro(u){u=String(u||"").trim();return /^https?:\/\//i.test(u)?u:"";}
 function primerNombre(n){return (n||"").trim().split(/\s+/)[0]||"";}
 
 var LOGOS = '<img class="n5" src="assets/logo-neos5-recorte.jpg" alt="Neos5"><span class="sep" aria-hidden="true"></span><img class="nw" src="assets/Logo-NeuroWellness_Blanco.png" alt="NeuroWellness Learning">';
+
+/* ===== Rueda de la vida: dominios, motor de cálculo y textos de conjunto ===== */
+var DOMINIOS = [
+  {id:"cuerpo",      nombre:"Cuerpo",              circulo:"Ser",          que:"Movimiento, energía, sueño y cuidado de tu cuerpo."},
+  {id:"mente",       nombre:"Mente",               circulo:"Ser",          que:"Atención, emociones y la forma en que te hablas."},
+  {id:"espiritu",    nombre:"Espíritu",            circulo:"Ser",          que:"Sentido, presencia y aquello que te sostiene."},
+  {id:"pareja",      nombre:"Pareja",              circulo:"Relacionarse", que:"Cómo vives tu vida afectiva, tengas o no pareja."},
+  {id:"familia",     nombre:"Familia",             circulo:"Relacionarse", que:"Tu familia, como la entiendas: de origen, formada o elegida."},
+  {id:"comunidad",   nombre:"Comunidad",           circulo:"Relacionarse", que:"Tus amistades y tu sentido de pertenencia."},
+  {id:"dinero",      nombre:"Dinero",              circulo:"Hacer",        que:"Tus recursos y tu relación con ellos."},
+  {id:"trabajo",     nombre:"Trabajo y propósito", circulo:"Hacer",        que:"Lo que haces con tu tiempo productivo, tengas o no un empleo."},
+  {id:"pasatiempos", nombre:"Pasatiempos",         circulo:"Hacer",        que:"El tiempo que te das para disfrutar."}
+];
+var AREAS = DOMINIOS; /* el gráfico usa esta lista */
+var CIRCULOS = ["Ser","Relacionarse","Hacer"];
+var NIVEL_TXT = {bajo:"Pide atención", medio:"En construcción", alto:"Es un recurso"};
+var PASO7 = {
+  cuerpo:"Elige una caminata de 15 minutos y ponla en tu agenda tres días de esta semana.",
+  mente:"Cada noche, anota en dos líneas qué pensamiento te acompañó más ese día y qué le responderías a una amiga que lo tuviera.",
+  espiritu:"Reserva 10 minutos, tres veces esta semana, para estar en silencio o para escribir qué te dio sentido hoy.",
+  pareja_A:"Elige una conversación corta y concreta que has ido postergando y ponle día y hora.",
+  pareja_B:"Escribe cómo te gustaría vivir tu vida afectiva dentro de un año y compártelo con una persona de confianza.",
+  familia:"Escribe o llama a una persona de tu familia con quien quieras más cercanía. Sin agenda: solo para saber cómo está.",
+  comunidad:"Propón un plan sencillo (un café, una caminata, una llamada) a una persona con quien quieras más contacto.",
+  dinero:"Anota durante siete días todo lo que gastas, sin juzgarte. Al final, busca un gasto que no volverías a elegir.",
+  trabajo:"Elige tus tres prioridades de la semana y bloquea una hora, sin interrupciones, para la primera.",
+  pasatiempos:"Agenda dos horas esta semana para algo que hagas solo porque te gusta, y trátalas como una cita que no se cancela."
+};
+function nivelBloque(m){return m<2.5?"bajo":(m<4?"medio":"alto");}
+function nivelDom(p){return p<37.5?"bajo":(p<75?"medio":"alto");}
+function nombreDom(id){var d=DOMINIOS.filter(function(x){return x.id===id;})[0];return d?d.nombre:id;}
+function datosDom(id,R){
+  if(id==="pareja"){var si=((R.pareja||{}).entrada==="si");return {ver:si?"A":"B",d:RUEDA_DATOS.pareja[si?"A":"B"]};}
+  return {ver:null,d:RUEDA_DATOS[id]};
+}
+function condOk(c,resp,bl){
+  return c.every(function(x){
+    if(x.q){var f=function(i){return x.v.indexOf(Number(resp[i]))>-1;};return x.op==="o"?x.q.some(f):x.q.every(f);}
+    return bl[x.b]&&x.n.indexOf(bl[x.b].nivel)>-1;
+  });
+}
+function evalDom(id,R){
+  var info=datosDom(id,R), d=info.d, resp=(R&&R[id])||{}, sum=0, n=0;
+  d.preguntas.forEach(function(q){var v=Number(resp[q.id]);if(v>=1&&v<=5){sum+=v;n++;}});
+  var tieneEntrada=(id==="pareja"||id==="trabajo");
+  var completo=(n===8)&&(!tieneEntrada||!!resp.entrada);
+  var pct=(n===8)?Math.round((sum-8)/32*1000)/10:null;
+  var bl={}, lista=[];
+  Object.keys(d.bloques).forEach(function(b){
+    var s=0,k=0; d.bloques[b].forEach(function(i){var v=Number(resp[i]);if(v>=1&&v<=5){s+=v;k++;}});
+    var m=k?s/k:0, nv=nivelBloque(m);
+    bl[b]={nombre:b,mean:m,nivel:nv,texto:(d.textos[b]||{})[nv]||""}; lista.push(bl[b]);
+  });
+  var pats=completo?d.patrones.filter(function(p){return condOk(p.si,resp,bl);}).slice(0,2):[];
+  var als=completo?d.alertas.filter(function(p){return condOk(p.si,resp,bl);}):[];
+  return {id:id,ver:info.ver,completo:completo,pct:pct,nivel:pct==null?null:nivelDom(pct),bloques:lista,patrones:pats,alertas:als,respondidas:n};
+}
+function evalTodo(R){
+  var ev={};DOMINIOS.forEach(function(d){ev[d.id]=evalDom(d.id,R);});
+  var ok=DOMINIOS.every(function(d){return ev[d.id].completo;});
+  var global=ok?Math.round(DOMINIOS.reduce(function(a,d){return a+ev[d.id].pct;},0)/DOMINIOS.length*10)/10:null;
+  return {ev:ev,completo:ok,global:global};
+}
+function dominiosCompletos(R){return DOMINIOS.filter(function(d){return evalDom(d.id,R).completo;}).length;}
+function primeraIncompleta(R){for(var i=0;i<DOMINIOS.length;i++){if(!evalDom(DOMINIOS[i].id,R).completo)return i;}return -1;}
+
+/* Lectura de conjunto: cruces entre dimensiones (borrador: revisar con criterio profesional) */
+function lecturaConjunto(T){
+  var ev=T.ev, L=function(id){return ev[id].nivel;}, out=[];
+  var bajos=DOMINIOS.filter(function(d){return L(d.id)==="bajo";});
+  var altos=DOMINIOS.filter(function(d){return L(d.id)==="alto";});
+  if(bajos.length>=5) out.push({t:"Muchas dimensiones piden atención a la vez",x:"Atender todo a la vez es agotador y no hace falta. Elige una sola para las próximas semanas y deja las demás en pausa sin culpa. Si el cansancio o la tristeza no ceden, vale la pena hablarlo con un profesional."});
+  if(L("cuerpo")==="bajo"&&L("mente")==="bajo") out.push({t:"Cuerpo y mente se están empujando hacia abajo",x:"La energía física y el estado de ánimo suelen alimentarse entre sí. Cuando ambos están bajos, empezar por lo corporal (dormir mejor, caminar) suele costar menos que empezar por lo mental."});
+  if(L("mente")==="alto"&&L("espiritu")==="bajo") out.push({t:"Tu mente funciona, pero falta sentido",x:"Tienes recursos mentales, y aun así lo que haces no termina de conectar con algo que te importe. Más análisis no lo resuelve: ayuda más preguntarte qué te da sentido."});
+  if(L("dinero")==="bajo"&&L("trabajo")==="bajo") out.push({t:"Dinero y propósito están flojos al mismo tiempo",x:"Antes de decidir cambios grandes, ordena lo que sí controlas hoy: tus gastos y tus prioridades de la semana. Lo pequeño y concreto suele destrabar lo grande."});
+  var rel=["pareja","familia","comunidad"].filter(function(i){return L(i)==="bajo";});
+  if(rel.length>=2) out.push({t:"Tu red de vínculos está delgada",x:"Dos de tus tres dimensiones de relación piden atención. No tienes que arreglar todas: elige un vínculo y dale tiempo esta semana."});
+  if(L("trabajo")==="alto"&&(L("pasatiempos")==="bajo"||L("cuerpo")==="bajo")) out.push({t:"El hacer se está comiendo el resto",x:"Lo que haces va bien, pero parece ser a costa de tu disfrute o de tu cuerpo. Define una hora de cierre y protégela."});
+  if(!bajos.length) out.push({t:"No hay ninguna dimensión en nivel bajo",x:"Tu trabajo de este año es de intención: elegir dónde quieres crecer, no dónde tienes que arreglar algo."});
+  if(out.length<3&&altos.length&&bajos.length){
+    var ordenado=DOMINIOS.slice().sort(function(a,b){return ev[b.id].pct-ev[a.id].pct;});
+    var fuerte=ordenado[0], bajo=ordenado[ordenado.length-1];
+    out.push({t:"Un punto fuerte que puedes usar",x:"En "+fuerte.nombre+" estás bien. Pregúntate qué haces ahí que podrías llevar a "+bajo.nombre+"."});
+  }
+  return out.slice(0,3);
+}
+function tresParaEmpezar(T){
+  var l=DOMINIOS.map(function(d,i){return {d:d,i:i,e:T.ev[d.id]};}).filter(function(x){return x.e.nivel!=="alto";});
+  l.sort(function(a,b){return a.e.pct-b.e.pct||a.i-b.i;});
+  return l.slice(0,3).map(function(x){var k=x.d.id==="pareja"?("pareja_"+x.e.ver):x.d.id;return {id:x.d.id,nombre:x.d.nombre,pct:x.e.pct,paso:PASO7[k]};});
+}
 
 /* ===== Gráfico de la rueda ===== */
 function radar(p, tam){
@@ -294,25 +496,34 @@ async function cargarTodo(){
 function fmtHora(d,tz){return new Intl.DateTimeFormat("es-ES",{timeZone:tz,hour:"numeric",minute:"2-digit",hour12:false}).format(d);}
 function fmtDiaClave(d,tz){return new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).format(d);}
 function fmtDiaLargo(d,tz){var t=new Intl.DateTimeFormat("es-ES",{timeZone:tz,weekday:"long",day:"numeric",month:"long"}).format(d).replace(",","");return t.charAt(0).toUpperCase()+t.slice(1);}
-function sesionesHTML(){
-  var ahora=Date.now(), prox=null;
+function zonaDe(p){
+  var z=ZONAS.filter(function(x){return x.k===p.pais;})[0]||null;
+  if(z&&z.k==="otro"){var dev="UTC";try{dev=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";}catch(e){}return {k:"otro",id:dev,nombre:"la hora de tu dispositivo"};}
+  return z;
+}
+function sesionesHTML(cambiar){
+  var ahora=Date.now(), prox=null, z=zonaDe(st.perfil);
   TALLERES.forEach(function(t){ if(!prox && new Date(t.fin).getTime()>ahora) prox=t; });
-  var z=st.ajustes||{}, url=seguro(z.zoom_url);
-  var filas=TALLERES.map(function(t){
-    var i=new Date(t.ini), f=new Date(t.fin), base=fmtDiaClave(i,ZONAS[0].id);
-    var celdas=ZONAS.map(function(zn){
-      var nota = fmtDiaClave(i,zn.id)!==base ? '<small>'+esc(fmtDiaLargo(i,zn.id))+'</small>' : '';
-      return '<td data-l="'+esc(zn.nombre)+'"><b>'+fmtHora(i,zn.id)+' – '+fmtHora(f,zn.id)+'</b>'+nota+'</td>';
-    }).join("");
-    return '<tr'+(prox&&prox.n===t.n?' class="prox"':'')+'><th scope="row">Taller '+t.n+' · '+esc(t.nombre)+'<small>'+esc(fmtDiaLargo(i,ZONAS[0].id))+'</small></th>'+celdas+'</tr>';
-  }).join("");
-  return '<section class="vivo" aria-labelledby="vivo-t"><span class="etq">Sesiones en vivo</span>'+
+  var d=st.ajustes||{}, url=seguro(d.zoom_url);
+  var cab='<span class="etq">Sesiones en vivo</span>'+
     '<div class="vivo-cab"><div><h2 class="seccion" id="vivo-t">Tu enlace a las sesiones</h2>'+
     '<p class="sub-seccion" style="margin-bottom:0">'+(prox?'Próxima sesión: <b>Taller '+prox.n+' · '+esc(prox.nombre)+'</b>. ':'')+'Es el mismo enlace para los cuatro talleres.</p></div>'+
     (url?'<a class="boton" href="'+esc(url)+'" target="_blank" rel="noopener">Entrar a Zoom</a>':'')+'</div>'+
-    (z.zoom_id||z.zoom_clave?'<p class="zoom-datos">'+(z.zoom_id?'ID de reunión <b>'+esc(z.zoom_id)+'</b>':'')+(z.zoom_clave?'<span>Código de acceso <b>'+esc(z.zoom_clave)+'</b> <button type="button" class="copiar" id="copiar-clave" data-v="'+esc(z.zoom_clave)+'">Copiar</button></span>':'')+'</p>':'')+
-    '<div class="tabla-wrap"><table class="horarios"><caption class="solo-lectores">Hora de cada sesión según tu país</caption><thead><tr><th scope="col">Sesión</th>'+ZONAS.map(function(zn){return '<th scope="col">'+esc(zn.nombre)+'</th>';}).join("")+'</tr></thead><tbody>'+filas+'</tbody></table></div>'+
-    '<p class="ayuda" style="margin-top:12px">Todas las sesiones duran una hora y media. Las horas se muestran según la hora local de cada lugar.</p></section>';
+    (d.zoom_id||d.zoom_clave?'<p class="zoom-datos">'+(d.zoom_id?'ID de reunión <b>'+esc(d.zoom_id)+'</b>':'')+(d.zoom_clave?'<span>Código de acceso <b>'+esc(d.zoom_clave)+'</b> <button type="button" class="copiar" id="copiar-clave" data-v="'+esc(d.zoom_clave)+'">Copiar</button></span>':'')+'</p>':'');
+  var chips='<div class="zonas" role="group" aria-label="Elige dónde estás">'+ZONAS.map(function(x){return '<button type="button" class="zona'+(z&&z.k===x.k?' on':'')+'" data-zona="'+x.k+'">'+esc(x.k==="otro"?"Otro país":x.nombre)+'</button>';}).join("")+'</div>';
+  if(!z||cambiar){
+    return '<section class="vivo" aria-labelledby="vivo-t">'+cab+'<p class="elige-z"><b>¿Desde dónde nos acompañas?</b> Así te mostramos cada sesión a la hora de tu lugar.</p>'+chips+'</section>';
+  }
+  var base=ZONAS[0].id, tz=z.id;
+  var filas=TALLERES.map(function(t){
+    var i=new Date(t.ini), f=new Date(t.fin), e=estadoTaller(t);
+    var madr=(fmtHora(i,tz).split(":")[0]*1)<5;
+    return '<li'+(prox&&prox.n===t.n?' class="prox"':'')+'><div><b>Taller '+t.n+' · '+esc(t.nombre)+'</b><span>'+esc(fmtDiaLargo(i,tz))+(madr?' · madrugada':'')+'</span></div><div class="h-hora">'+fmtHora(i,tz)+' – '+fmtHora(f,tz)+'</div></li>';
+  }).join("");
+  return '<section class="vivo" aria-labelledby="vivo-t">'+cab+
+    '<p class="mi-zona">Horarios en hora de <b>'+esc(z.nombre)+'</b> · <button type="button" class="enlace" id="cambiar-z">cambiar</button></p>'+
+    '<ol class="horas">'+filas+'</ol>'+
+    '<p class="ayuda" style="margin-top:12px">Todas las sesiones duran una hora y media.</p></section>';
 }
 
 /* ===== Vistas ===== */
@@ -321,7 +532,7 @@ function vistaAcceso(msg){
   '<section class="acceso"><div class="c">'+
     '<div><div class="logos">'+LOGOS+'</div>'+
     '<h1>Diseña <span>tu 2027</span></h1>'+
-    '<p class="lema">Tu espacio del programa: tus evaluaciones, las grabaciones y el material de cada taller.</p></div>'+
+    '<p class="lema">Tu espacio del programa: tus evaluaciones, las grabaciones y el material de cada taller.</p><img class="acc-img" src="assets/ilus-comunidad.jpg" alt="" loading="lazy"></div>'+
     '<form class="tarjeta-acceso" id="f-acceso" novalidate>'+
       '<h2>Entra a tu academia</h2><p class="sub">Usa el correo con el que te inscribiste.</p>'+
       '<div class="campo"><label for="a-correo">Correo</label><input id="a-correo" type="email" autocomplete="email" required></div>'+
@@ -381,7 +592,7 @@ function barra(actual){
     '</nav></div></header>';
 }
 function enganchar(){
-  var s=document.getElementById("salir"); if(s) s.addEventListener("click", async function(){await sb.auth.signOut();st={perfil:null,rueda:null,contenidos:[],progreso:{}};location.hash="";vistaAcceso();});
+  var s=document.getElementById("salir"); if(s) s.addEventListener("click", async function(){await sb.auth.signOut();st={perfil:null,rueda:null,test:null,contenidos:[],progreso:{},ajustes:{}};location.hash="";vistaAcceso();});
 }
 
 function itemHTML(c){
@@ -392,27 +603,54 @@ function itemHTML(c){
     '<label class="hecho-chk"><input type="checkbox" data-prog="'+esc(c.id)+'"'+(hecho?' checked':'')+'> Hecho</label></div></div>';
 }
 
+function estadoTaller(t){
+  var ahora=Date.now(), ini=new Date(t.ini).getTime(), fin=new Date(t.fin).getTime();
+  if(fin<ahora) return {c:"hecha",t:"Realizado"};
+  var prox=null; TALLERES.forEach(function(x){if(!prox&&new Date(x.fin).getTime()>ahora)prox=x;});
+  if(prox&&prox.n===t.n) return {c:"prox",t:(ini<=ahora?"En curso":"Próxima sesión")};
+  return {c:"pronto",t:"Pronto"};
+}
+var LOGROS = [
+  ["Cerrarás tu año desde la gratitud","Reconocerás todo lo que lograste, aunque hoy no lo sientas, y te harás cargo de lo que viene. Saldrás con tu balance por escrito."],
+  ["Aprenderás a crear metas que sí puedes cumplir","Pasarás de tener muchas ideas a tener metas claras, conectadas con tu propósito y posibles de cumplir a lo largo del año."],
+  ["Dejarás de frenarte","Tendrás conciencia de tus miedos y de esa voz que dice «no soy suficiente», y un plan para superarlos."],
+  ["Empezarás enero con rumbo","Tendrás un sistema semanal sencillo para mantenerte en acción, también los días sin ganas."]
+];
 function vistaInicio(){
   var p=st.perfil, r=st.rueda;
   var visibles=st.contenidos.filter(function(c){return c.visible||p.rol==="admin";});
-  var bloques="";
+  var ruta="";
   TALLERES.forEach(function(t){
-    var its=visibles.filter(function(c){return c.taller===t.n;});
-    bloques+='<div class="taller"><div class="taller-cab"><h3>Taller '+t.n+' · '+esc(t.nombre)+'</h3><span class="fecha">'+esc(t.fecha)+'</span></div>'+
-      (its.length?its.map(itemHTML).join(""):'<p class="vacio">El material de este taller aparecerá aquí.</p>')+'</div>';
+    var its=visibles.filter(function(c){return c.taller===t.n;}), e=estadoTaller(t);
+    ruta+='<li class="est-'+e.c+'"><span class="punto" aria-hidden="true">'+t.n+'</span><article class="etapa">'+
+      '<img class="e-img" src="assets/ilus-'+t.img+'.jpg" alt="" loading="lazy">'+
+      '<div class="e-c"><div class="e-cab"><span class="e-est">'+e.t+'</span><span class="fecha">'+esc(t.fecha)+'</span></div>'+
+      '<h3>Taller '+t.n+' · '+esc(t.nombre)+'</h3>'+
+      (t.n===1&&!(r&&r.completa)?'<p class="antes">Antes de empezar: <a href="#rueda">haz tu rueda de la vida</a>.</p>':'')+
+      '<p class="e-l"><b>Trabajamos</b> '+esc(t.trab)+'</p><p class="e-l"><b>Te llevas</b> '+esc(t.llevas)+'</p>'+
+      '<div class="e-mat"><h4>Tu material de este taller</h4>'+(its.length?its.map(itemHTML).join(""):'<p class="vacio">Aquí aparecerán las actividades y los materiales de este taller.</p>')+'</div></div></article></li>';
   });
   var gen=visibles.filter(function(c){return !c.taller;});
-  if(gen.length) bloques='<div class="taller"><div class="taller-cab"><h3>Para todo el programa</h3></div>'+gen.map(itemHTML).join("")+'</div>'+bloques;
+  var generales=gen.length?'<section class="gen"><h2 class="seccion">Para todo el programa</h2>'+gen.map(itemHTML).join("")+'</section>':'';
+  var nom=primerNombre(p.nombre);
   app.innerHTML = barra("inicio")+
   '<main><div class="c">'+
-    '<div class="saludo"><span class="etq">Diseña tu 2027</span><h1>'+(primerNombre(p.nombre)?'Hola, '+esc(primerNombre(p.nombre)):'Hola')+'</h1>'+
-    '<p>Aquí tienes tu espacio del programa. Empieza por tu rueda de la vida: es el punto de partida para todo lo que viene.</p></div>'+
-    (r? '<div class="paso hecho"><div><span class="etq">Primer paso listo</span><h2>Tu rueda de la vida</h2><p>Ya tienes tu punto de partida. Puedes volver a verla cuando quieras.</p></div><a class="boton" href="#rueda">Ver mi rueda</a></div>'
-      : '<div class="paso"><div><span class="etq">Primer paso</span><h2>Haz tu rueda de la vida</h2><p>Son unos 10 minutos. Te sirve para saber desde dónde partes y qué quieres mover en 2027.</p></div><a class="boton claro" href="#rueda">Empezar</a></div>')+
+    '<section class="hero"><div class="hero-t"><span class="etq">Diseña tu 2027</span><h1>'+(nom?'Hola, '+esc(nom):'Hola')+'</h1>'+
+    '<p>Te damos la bienvenida a tu espacio. Aquí vas a recorrer, taller a taller, el camino para cerrar este año con orgullo y empezar el siguiente con rumbo.</p></div></section>'+
+    '<section class="logros"><span class="etq">Lo que vas a lograr</span><div class="logros-g">'+LOGROS.map(function(l,i){return '<div><b>'+(i+1)+'</b><h3>'+esc(l[0])+'</h3><p>'+esc(l[1])+'</p></div>';}).join("")+'</div></section>'+
+    (r&&r.completa? '<div class="paso hecho"><div><span class="etq">Primer paso listo</span><h2>Tu rueda de la vida</h2><p>Ya tienes tu punto de partida. Puedes volver a verla cuando quieras.</p></div><a class="boton" href="#rueda">Ver mi rueda</a></div>'
+      : '<div class="paso"><div><span class="etq">Primer paso</span><h2>'+(r&&r.avance?'Sigue con tu rueda de la vida':'Haz tu rueda de la vida')+'</h2><p>'+(r&&r.avance?('Llevas '+r.avance+' de 9 dimensiones. Se guarda cada vez que continúas.'):'Nueve dimensiones de tu vida, 8 preguntas en cada una. Calcula 15 a 20 minutos y puedes parar cuando quieras.')+'</p></div><a class="boton claro" href="#rueda">'+(r&&r.avance?'Continuar':'Empezar')+'</a></div>')+
     sesionesHTML()+
-    '<h2 class="seccion">Tus talleres y materiales</h2><p class="sub-seccion">Marca «Hecho» a medida que avances.</p>'+bloques+
+    '<section class="ruta"><span class="etq">Tu ruta de aprendizaje</span><h2 class="seccion">Cuatro talleres, un mismo camino</h2><p class="sub-seccion">Aquí verás en qué punto vas. Marca «Hecho» en cada actividad a medida que avances.</p><ol class="ruta-l">'+ruta+'</ol></section>'+
+    generales+
   '</div></main>';
   enganchar();
+  app.querySelectorAll("[data-zona]").forEach(function(b){b.addEventListener("click",async function(){
+    var k=b.getAttribute("data-zona"); st.perfil.pais=k; vistaInicio();
+    var r=await sb.from("perfiles").update({pais:k}).eq("id",st.perfil.id); if(r.error) aviso("No pudimos guardar tu lugar, pero ya ves tus horarios.");
+  });});
+  var cz=document.getElementById("cambiar-z");
+  if(cz) cz.addEventListener("click",function(){st.perfil.pais=null;vistaInicio();});
   var cc=document.getElementById("copiar-clave");
   if(cc) cc.addEventListener("click",function(){
     var v=cc.getAttribute("data-v");
@@ -429,65 +667,184 @@ function vistaInicio(){
   });
 }
 
-function vistaRueda(editar){
-  var r=st.rueda;
-  if(r && !editar){
-    var pu=r.puntajes||{}, ref=r.reflexion||{};
-    var lista=AREAS.map(function(a){return '<li><span>'+esc(a.nombre)+'</span><b>'+esc(pu[a.id])+' / 10</b></li>';}).join("");
-    app.innerHTML = barra("rueda")+
-    '<main><div class="c"><div class="saludo"><span class="etq">Punto de partida</span><h1>Tu rueda de la vida</h1><p>Hecha el '+new Date(r.creado).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})+'. Mírala con calma: no es una nota, es un mapa.</p></div>'+
-    '<div class="rueda-grid"><div class="radar">'+radar(pu)+'</div><div>'+
-      '<ul class="lista-areas">'+lista+'</ul>'+
-      '<dl class="resumen">'+
-        (r.prioridad?'<dt>El área que quieres mover primero</dt><dd>'+esc((AREAS.filter(function(a){return a.id===r.prioridad;})[0]||{}).nombre||r.prioridad)+'</dd>':'')+
-        (ref.freno?'<dt>Lo que más te está frenando</dt><dd>'+esc(ref.freno)+'</dd>':'')+
-        (ref.paso?'<dt>Un paso pequeño que darías esta semana</dt><dd>'+esc(ref.paso)+'</dd>':'')+
-        (ref.suenio?'<dt>Cómo se vería tu 2027 si avanzas en esa área</dt><dd>'+esc(ref.suenio)+'</dd>':'')+
-      '</dl><p style="margin-top:26px"><button class="boton linea chico" id="r-editar" type="button">Editar mis respuestas</button></p>'+
-    '</div></div></div></main>';
-    enganchar();
-    document.getElementById("r-editar").addEventListener("click",function(){vistaRueda(true);});
-    return;
-  }
-  var pu0=(r&&r.puntajes)||{}, ref0=(r&&r.reflexion)||{}, val={};
-  AREAS.forEach(function(a){val[a.id]=pu0[a.id]!=null?pu0[a.id]:5;});
-  var sliders=AREAS.map(function(a){
-    return '<div class="area"><div class="cab"><label class="nom" for="s-'+a.id+'">'+esc(a.nombre)+'</label><span class="num" id="n-'+a.id+'">'+val[a.id]+'</span></div>'+
-      '<p class="que">'+esc(a.que)+'</p><input type="range" min="1" max="10" step="1" value="'+val[a.id]+'" id="s-'+a.id+'" data-area="'+a.id+'" aria-describedby="n-'+a.id+'">'+
-      '<div class="esc"><span>1 · muy insatisfecha</span><span>10 · plena</span></div></div>';
-  }).join("");
-  var opciones=AREAS.map(function(a){return '<option value="'+a.id+'"'+(r&&r.prioridad===a.id?' selected':'')+'>'+esc(a.nombre)+'</option>';}).join("");
-  app.innerHTML = barra("rueda")+
-  '<main><div class="c"><div class="saludo"><span class="etq">Primer paso</span><h1>Tu rueda de la vida</h1>'+
-  '<p>Mueve cada barra según cómo te sientes hoy en esa área, no como crees que deberías sentirte. 1 es muy insatisfecha y 10 es plena. No hay respuestas buenas ni malas.</p></div>'+
-  '<form id="f-rueda"><div class="rueda-grid"><div class="radar" id="radar-v">'+radar(val)+'</div><div>'+sliders+
-  '<div class="reflexion"><h3>Ahora mírala</h3>'+
-    '<div class="campo"><label for="r-prio">¿Qué área te gustaría mover primero?</label><select id="r-prio" required><option value="">Elige un área</option>'+opciones+'</select></div>'+
-    '<div class="campo"><label for="r-freno">¿Qué es lo que más te ha frenado en esa área?</label><textarea id="r-freno">'+esc(ref0.freno||"")+'</textarea></div>'+
-    '<div class="campo"><label for="r-suenio">Si avanzaras en ella, ¿cómo se vería tu 2027?</label><textarea id="r-suenio">'+esc(ref0.suenio||"")+'</textarea></div>'+
-    '<div class="campo"><label for="r-paso">¿Qué paso pequeño podrías dar esta semana?</label><textarea id="r-paso">'+esc(ref0.paso||"")+'</textarea></div>'+
-  '</div>'+
-  '<button class="boton" type="submit" id="r-guardar">Guardar mi rueda</button><div class="error" id="r-error" role="alert"></div>'+
-  '</div></div></form></div></main>';
-  enganchar();
-  app.querySelectorAll('input[type=range]').forEach(function(inp){
-    inp.addEventListener("input",function(){
-      var id=inp.getAttribute("data-area"); val[id]=Number(inp.value); document.getElementById("n-"+id).textContent=inp.value;
-      document.getElementById("radar-v").innerHTML=radar(val);
+/* ===== Informe (compartido) ===== */
+function radarDe(T){var p={};DOMINIOS.forEach(function(d){p[d.id]=(T.ev[d.id].pct||0)/10;});return radar(p);}
+function listaDimensiones(T){
+  var h="";
+  CIRCULOS.forEach(function(c){
+    h+='<div class="circ"><span class="circ-n">'+esc(c)+'</span>';
+    DOMINIOS.filter(function(d){return d.circulo===c;}).forEach(function(d){
+      var e=T.ev[d.id];
+      h+='<div class="dim"><div class="dim-c"><b>'+esc(d.nombre)+'</b><span>'+Math.round(e.pct)+' %</span></div><div class="barra-d" role="img" aria-label="'+esc(d.nombre)+': '+Math.round(e.pct)+' por ciento"><i class="n-'+e.nivel+'" style="width:'+Math.max(3,e.pct)+'%"></i></div><small>'+NIVEL_TXT[e.nivel]+'</small></div>';
     });
+    h+='</div>';
   });
-  document.getElementById("f-rueda").addEventListener("submit", async function(e){
-    e.preventDefault();
-    var er=document.getElementById("r-error"), b=document.getElementById("r-guardar");
-    var prio=document.getElementById("r-prio").value;
-    if(!prio){er.textContent="Elige el área que quieres mover primero.";return;}
-    b.disabled=true;b.textContent="Guardando…";er.textContent="";
-    var fila={user_id:st.perfil.id,momento:"inicio",puntajes:val,prioridad:prio,actualizado:new Date().toISOString(),
-      reflexion:{freno:document.getElementById("r-freno").value.trim(),suenio:document.getElementById("r-suenio").value.trim(),paso:document.getElementById("r-paso").value.trim()}};
-    var res=await sb.from("rueda_vida").upsert(fila,{onConflict:"user_id,momento"}).select().single();
-    if(res.error){b.disabled=false;b.textContent="Guardar mi rueda";er.textContent="No pudimos guardarla. Inténtalo de nuevo.";return;}
-    st.rueda=res.data; aviso("Tu rueda quedó guardada"); vistaRueda(false); window.scrollTo(0,0);
+  return h;
+}
+function detalleDimensiones(T){
+  return DOMINIOS.map(function(d){
+    var e=T.ev[d.id];
+    var bl=e.bloques.map(function(b){return '<p><b>'+esc(b.nombre)+'</b> · '+NIVEL_TXT[b.nivel].toLowerCase()+'.<br>'+esc(b.texto)+'</p>';}).join("");
+    var pt=e.patrones.map(function(p){return '<p class="patron"><b>'+esc(p.nombre)+'.</b> '+esc(p.texto)+'</p>';}).join("");
+    return '<details class="dom"><summary><span class="dn">'+esc(d.nombre)+'</span><span class="dp">'+Math.round(e.pct)+' %</span><span class="dl">'+NIVEL_TXT[e.nivel]+'</span></summary><div class="dom-c">'+bl+pt+'</div></details>';
+  }).join("");
+}
+function informeHTML(T,prio,suenio){
+  var alertas=[]; DOMINIOS.forEach(function(d){T.ev[d.id].alertas.forEach(function(a){alertas.push({d:d.nombre,a:a});});});
+  var bajos=DOMINIOS.map(function(d,i){return {id:d.id,n:d.nombre,p:T.ev[d.id].pct,i:i};}).sort(function(a,b){return a.p-b.p||a.i-b.i;}).slice(0,3);
+  var conj=lecturaConjunto(T), tres=tresParaEmpezar(T), h="";
+  h+='<section class="inf"><span class="etq">Tu rueda</span><h2 class="seccion">Así llegas hoy</h2>'+
+    '<p class="sub-seccion">Un promedio de <b>'+Math.round(T.global)+' %</b> entre tus nueve dimensiones. No es una nota: es un mapa de dónde estás hoy.</p>'+
+    '<div class="rueda-grid"><div class="radar">'+radarDe(T)+'</div><div>'+listaDimensiones(T)+'</div></div></section>';
+  if(alertas.length) h+='<section class="inf alerta-b"><h2 class="seccion">Algo que merece tu atención</h2>'+alertas.map(function(x){return '<p><b>'+esc(x.d)+'.</b> '+esc(x.a.texto)+'</p>';}).join("")+'</section>';
+  if(conj.length) h+='<section class="inf"><span class="etq">En conjunto</span><h2 class="seccion">Lo que se ve al mirar todo junto</h2>'+conj.map(function(c){return '<div class="conj"><h3>'+esc(c.t)+'</h3><p>'+esc(c.x)+'</p></div>';}).join("")+'</section>';
+  if(prio){
+    var enTres=bajos.some(function(b){return b.id===prio;});
+    h+='<section class="inf"><span class="etq">Tu prioridad</span><h2 class="seccion">Elegiste mover primero: '+esc(nombreDom(prio))+'</h2>'+
+      (suenio?'<p class="cita">«'+esc(suenio)+'»</p>':'')+
+      '<p>'+(enTres?'Tu elección coincide con tu rueda: es una de las dimensiones donde más espacio tienes para avanzar.':'Tu rueda muestra más tensión en '+bajos.map(function(b){return b.n;}).join(", ")+', y aun así elegiste '+esc(nombreDom(prio))+'. No es una contradicción: puede que ahí esté tu energía hoy. Pregúntate qué te hace mirar primero hacia allá.')+'</p></section>';
+  }
+  if(tres.length) h+='<section class="inf"><span class="etq">Para empezar</span><h2 class="seccion">Un paso de siete días en cada una</h2><p class="sub-seccion">Son sugerencias pequeñas. Elige una y empieza por ahí.</p>'+
+    tres.map(function(t){return '<div class="paso7"><b>'+esc(t.nombre)+' · '+Math.round(t.pct)+' %</b><p>'+esc(t.paso)+'</p></div>';}).join("")+'</section>';
+  h+='<section class="inf"><span class="etq">Cada dimensión por dentro</span><h2 class="seccion">El detalle</h2><p class="sub-seccion">Abre la que quieras.</p>'+detalleDimensiones(T)+'</section>';
+  return h;
+}
+
+/* ===== Test ===== */
+async function guardarProgreso(final,extra){
+  var R=st.test.R, T=evalTodo(R), av=dominiosCompletos(R), uid=st.perfil.id, ahora=new Date().toISOString();
+  var pu={}, als=[];
+  if(final){DOMINIOS.forEach(function(d){pu[d.id]=Math.round(T.ev[d.id].pct);if(T.ev[d.id].alertas.length)als.push(d.id);});}
+  var fila={user_id:uid,momento:"inicio",avance:av,completa:!!final,actualizado:ahora};
+  if(final){fila.puntajes=pu;fila.alertas=als;fila.prioridad=extra.prio;}
+  var r1=await sb.from("rueda_vida").upsert(fila,{onConflict:"user_id,momento"}).select().single();
+  if(r1.error) throw r1.error;
+  var refl=Object.assign({},st.test.refl||{}); if(final) refl.suenio=extra.suenio||"";
+  var r2=await sb.from("rueda_respuestas").upsert({user_id:uid,momento:"inicio",respuestas:R,reflexion:refl,actualizado:ahora},{onConflict:"user_id,momento"});
+  if(r2.error) throw r2.error;
+  st.rueda=r1.data;
+}
+async function cargarRespuestas(){
+  var r=await sb.from("rueda_respuestas").select("*").eq("user_id",st.perfil.id).eq("momento","inicio").maybeSingle();
+  st.test={R:(r.data&&r.data.respuestas)||{},refl:(r.data&&r.data.reflexion)||{},paso:null};
+}
+function pantallaTest(html,img){
+  app.innerHTML=barra("rueda")+'<main><div class="c test-w">'+html+'</div></main>'; enganchar(); window.scrollTo(0,0);
+}
+function vistaConsent(){
+  pantallaTest('<div class="test-dos"><div><span class="etq">Antes de empezar</span><h1>Tu rueda de la vida</h1>'+
+  '<p class="lead">Vas a responder preguntas personales sobre tu cuerpo, tus emociones, tus relaciones, tu dinero y tu trabajo. Por eso te explicamos primero qué pasa con lo que respondas.</p>'+
+  '<ul class="claro"><li><b>Tus respuestas son tuyas.</b> Mariale no ve lo que contestaste en cada pregunta.</li>'+
+  '<li><b>Ella ve resultados del grupo:</b> promedios por dimensión y cuántas personas están en cada nivel, sin nombres. Sí ve si completaste el test.</li>'+
+  '<li><b>No es un diagnóstico</b> ni sustituye la atención médica o psicológica.</li>'+
+  '<li>Puedes pedir que borremos tus respuestas cuando quieras escribiendo a <a href="mailto:info@marialeurdaneta.com">info@marialeurdaneta.com</a>.</li></ul>'+
+  '<label class="acepto"><input type="checkbox" id="c-ok"> Entiendo cómo se usan mis respuestas y quiero hacer el test.</label>'+
+  '<p><button class="boton" id="c-sig" type="button" disabled>Continuar</button></p><div class="error" id="c-er" role="alert"></div></div>'+
+  '<div class="test-img"><img src="assets/ilus-practica.jpg" alt="" loading="lazy"></div></div>');
+  var ck=document.getElementById("c-ok"), b=document.getElementById("c-sig");
+  ck.addEventListener("change",function(){b.disabled=!ck.checked;});
+  b.addEventListener("click",async function(){
+    b.disabled=true;
+    var r=await sb.from("perfiles").update({consentimiento_en:new Date().toISOString()}).eq("id",st.perfil.id);
+    if(r.error){b.disabled=false;document.getElementById("c-er").textContent="No pudimos guardar tu aceptación. Inténtalo de nuevo.";return;}
+    st.perfil.consentimiento_en=new Date().toISOString(); st.test.paso="intro"; vistaRueda();
   });
+}
+function vistaIntro(){
+  var av=dominiosCompletos(st.test.R);
+  pantallaTest('<div class="test-dos"><div><span class="etq">Primer paso</span><h1>Tu rueda de la vida</h1>'+
+  '<p class="lead">Nueve dimensiones de tu vida, agrupadas en tres círculos: <b>Ser</b> (cuerpo, mente, espíritu), <b>Relacionarse</b> (pareja, familia, comunidad) y <b>Hacer</b> (dinero, trabajo y propósito, pasatiempos).</p>'+
+  '<ul class="claro"><li>Son 8 preguntas por dimensión. Calcula unos 15 a 20 minutos.</li>'+
+  '<li>Responde cómo estás hoy, no como crees que deberías estar. No hay respuestas buenas ni malas.</li>'+
+  '<li>Se guarda cada vez que continúas: puedes parar y retomarlo cuando quieras.</li>'+
+  '<li>Al final verás primero tu rueda y después una lectura de lo que muestra.</li></ul>'+
+  '<p><button class="boton" id="i-sig" type="button">'+(av?'Continuar donde lo dejé':'Empezar')+'</button></p></div>'+
+  '<div class="test-img"><img src="assets/ilus-encuentros.jpg" alt="" loading="lazy"></div></div>');
+  document.getElementById("i-sig").addEventListener("click",function(){var i=primeraIncompleta(st.test.R);st.test.paso=(i<0?"cierre":i);vistaRueda();});
+}
+function preguntaHTML(dk,q,n,val){
+  return '<fieldset class="preg" data-q="'+esc(q.id)+'"><legend><span class="np">'+n+'</span><span class="tq">'+esc(q.titulo)+'</span>'+esc(q.texto)+'</legend>'+
+    q.op.map(function(t,i){var v=i+1;return '<label class="opc"><input type="radio" name="q-'+dk+'-'+esc(q.id)+'" value="'+v+'"'+(val===v?' checked':'')+'><span>'+esc(t)+'</span></label>';}).join("")+'</fieldset>';
+}
+function vistaDominio(i){
+  var dm=DOMINIOS[i], R=st.test.R; R[dm.id]=R[dm.id]||{};
+  var entrada="";
+  if(dm.id==="pareja"){
+    entrada='<fieldset class="preg entrada" data-q="entrada"><legend>¿Tienes pareja actualmente?<span class="tq">Esta pregunta no suma puntos: solo define qué te vamos a preguntar</span></legend>'+
+      [["si","Sí"],["no","No"]].map(function(o){return '<label class="opc"><input type="radio" name="ent" value="'+o[0]+'"'+(R.pareja.entrada===o[0]?' checked':'')+'><span>'+o[1]+'</span></label>';}).join("")+'</fieldset>';
+  } else if(dm.id==="trabajo"){
+    var e=RUEDA_DATOS.trabajo.entrada;
+    entrada='<fieldset class="preg entrada" data-q="entrada"><legend>'+esc(e.texto)+'<span class="tq">Esta pregunta no suma puntos: solo nos ayuda a leer tus respuestas</span></legend>'+
+      e.opciones.map(function(o){return '<label class="opc"><input type="radio" name="ent" value="'+esc(o)+'"'+(R.trabajo.entrada===o?' checked':'')+'><span>'+esc(o)+'</span></label>';}).join("")+'</fieldset>';
+  }
+  var cuenta=dominiosCompletos(R);
+  pantallaTest('<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="'+i+'"><i style="width:'+Math.round(i/9*100)+'%"></i></div>'+
+    '<span class="etq">Círculo '+esc(dm.circulo)+' · '+(i+1)+' de 9</span><h1>'+esc(dm.nombre)+'</h1><p class="lead">'+esc(dm.que)+'</p>'+
+    '<form id="f-dom" novalidate>'+entrada+'<div id="pregs"></div>'+
+    '<div class="test-nav"><button type="button" class="boton linea" id="d-atras"'+(i===0?' hidden':'')+'>Atrás</button><button type="submit" class="boton" id="d-sig">'+(i===8?'Terminar':'Guardar y continuar')+'</button></div><div class="error" id="d-er" role="alert"></div></form>');
+  function pintar(){
+    var info=datosDom(dm.id,R), cont=document.getElementById("pregs"), hay=(dm.id!=="pareja"&&dm.id!=="trabajo")||R[dm.id].entrada;
+    if(!hay){cont.innerHTML='';return;}
+    cont.innerHTML=info.d.preguntas.map(function(q,k){return preguntaHTML(dm.id,q,k+1,Number(R[dm.id][q.id])||0);}).join("");
+    cont.querySelectorAll("input[type=radio]").forEach(function(r){r.addEventListener("change",function(){
+      var id=r.closest("fieldset").getAttribute("data-q"); R[dm.id][id]=Number(r.value); r.closest("fieldset").classList.remove("falta");});});
+  }
+  pintar();
+  document.querySelectorAll('input[name=ent]').forEach(function(r){r.addEventListener("change",function(){R[dm.id].entrada=r.value;document.querySelector('[data-q=entrada]').classList.remove("falta");pintar();});});
+  document.getElementById("d-atras").addEventListener("click",function(){st.test.paso=i-1;vistaRueda();});
+  document.getElementById("f-dom").addEventListener("submit",async function(e){
+    e.preventDefault(); var er=document.getElementById("d-er"); er.textContent="";
+    var ent=document.querySelector('[data-q=entrada]');
+    if(ent&&!R[dm.id].entrada){ent.classList.add("falta");er.textContent="Responde primero esta pregunta.";ent.scrollIntoView({behavior:"smooth",block:"center"});return;}
+    var info=datosDom(dm.id,R), faltan=info.d.preguntas.filter(function(q){return !(Number(R[dm.id][q.id])>=1);});
+    if(faltan.length){
+      faltan.forEach(function(q){var f=document.querySelector('#pregs [data-q="'+q.id+'"]');if(f)f.classList.add("falta");});
+      er.textContent="Te faltan "+faltan.length+" pregunta"+(faltan.length>1?"s":"")+" por responder.";
+      document.querySelector('#pregs [data-q="'+faltan[0].id+'"]').scrollIntoView({behavior:"smooth",block:"center"});return;
+    }
+    var b=document.getElementById("d-sig"); b.disabled=true; b.textContent="Guardando…";
+    try{await guardarProgreso(false);}catch(x){b.disabled=false;b.textContent="Guardar y continuar";er.textContent="No pudimos guardar. Revisa tu conexión e inténtalo de nuevo.";return;}
+    st.test.paso=(i===8?"cierre":i+1); vistaRueda();
+  });
+}
+function vistaCierre(){
+  var T=evalTodo(st.test.R);
+  var opts=DOMINIOS.map(function(d){return '<option value="'+d.id+'">'+esc(d.nombre)+'</option>';}).join("");
+  pantallaTest('<div class="prog"><i style="width:100%"></i></div><span class="etq">Último paso</span><h1>Antes de ver tu rueda</h1>'+
+  '<p class="lead">Dos preguntas rápidas, para que después podamos mirar si lo que quieres mover coincide con lo que tu rueda muestra.</p>'+
+  '<form id="f-cierre"><div class="campo"><label for="k-prio">¿Cuál de las nueve dimensiones te gustaría mover primero?</label><select id="k-prio" required><option value="">Elige una</option>'+opts+'</select></div>'+
+  '<div class="campo"><label for="k-sue">Si avanzaras en ella, ¿cómo se vería tu 2027? <span class="ayuda" style="display:inline">(opcional)</span></label><textarea id="k-sue"></textarea></div>'+
+  '<div class="test-nav"><button type="button" class="boton linea" id="k-atras">Atrás</button><button class="boton" type="submit" id="k-ver">Ver mi rueda</button></div><div class="error" id="k-er" role="alert"></div></form>');
+  document.getElementById("k-atras").addEventListener("click",function(){st.test.paso=8;vistaRueda();});
+  document.getElementById("f-cierre").addEventListener("submit",async function(e){
+    e.preventDefault(); var er=document.getElementById("k-er"), prio=document.getElementById("k-prio").value;
+    if(!prio){er.textContent="Elige la dimensión que quieres mover primero.";return;}
+    var b=document.getElementById("k-ver"); b.disabled=true; b.textContent="Guardando…";
+    try{await guardarProgreso(true,{prio:prio,suenio:document.getElementById("k-sue").value.trim()});}catch(x){b.disabled=false;b.textContent="Ver mi rueda";er.textContent="No pudimos guardar. Inténtalo de nuevo.";return;}
+    st.test.refl.suenio=document.getElementById("k-sue").value.trim(); st.test.paso=null; vistaRueda();
+  });
+}
+function vistaResultados(){
+  var r=st.rueda, T=evalTodo(st.test.R), suenio=(st.test.refl||{}).suenio||"";
+  if(!T.completo){st.test.paso=primeraIncompleta(st.test.R);return vistaRueda(true);}
+  var fecha=new Date(r.actualizado||r.creado).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
+  app.innerHTML=barra("rueda")+'<main><div class="c"><div class="saludo hero-r"><div><span class="etq">Punto de partida · '+esc(fecha)+'</span><h1>Tu rueda de la vida</h1>'+
+    '<p>Mírala con calma. Primero el mapa, y más abajo la lectura de lo que muestra.</p></div><img src="assets/ilus-foco.jpg" alt="" loading="lazy"></div>'+
+    informeHTML(T,r.prioridad,suenio)+
+    '<section class="inf"><span class="etq">Lo que sigue</span><h2 class="seccion">Llévala contigo a los talleres</h2><p>En cada encuentro vas a poder trabajar sobre lo que ves aquí. Si ya sabes cuál quieres mover, llega con esa dimensión en mente.</p><p style="margin-top:18px"><a class="boton" href="#inicio">Ir a mis talleres</a></p></section>'+
+    '</div></main>';
+  enganchar(); window.scrollTo(0,0);
+}
+async function vistaRueda(){
+  if(!st.test){app.innerHTML=barra("rueda")+'<main><div class="c"><p class="cargando">Cargando…</p></div></main>';enganchar();await cargarRespuestas();}
+  var r=st.rueda;
+  if(r&&r.completa&&st.test.paso==null) return vistaResultados();
+  if(!st.perfil.consentimiento_en) return vistaConsent();
+  var p=st.test.paso;
+  if(p==null){p=(dominiosCompletos(st.test.R)===0)?"intro":"intro"; st.test.paso=p;}
+  if(p==="intro") return vistaIntro();
+  if(p==="cierre") return vistaCierre();
+  return vistaDominio(p);
 }
 
 /* ===== Administración ===== */
@@ -496,15 +853,15 @@ async function vistaAdmin(pestana){
   app.innerHTML=barra("admin")+'<main><div class="c"><p class="cargando">Cargando…</p></div></main>'; enganchar();
   var d=await Promise.all([
     sb.from("perfiles").select("*").order("creado"),
-    sb.from("rueda_vida").select("*").eq("momento","inicio"),
+    Promise.resolve({data:[]}),
     sb.from("progreso").select("user_id,contenido_id"),
-    sb.from("contenidos").select("*").order("taller",{nullsFirst:true}).order("orden").order("creado")
+    sb.from("contenidos").select("*").order("taller",{nullsFirst:true}).order("orden").order("creado"),
+    sb.rpc("avance_rueda"), sb.rpc("resumen_rueda")
   ]);
-  var perf=d[0].data||[], ruedas=d[1].data||[], prog=d[2].data||[], cont=d[3].data||[];
-  var porUser={}; ruedas.forEach(function(x){porUser[x.user_id]=x;});
+  var perf=d[0].data||[], prog=d[2].data||[], cont=d[3].data||[];
+  st.adm={av:d[4].data||[],res:d[5].data||{}};
   var cuenta={}; prog.forEach(function(x){cuenta[x.user_id]=(cuenta[x.user_id]||0)+1;});
   var part=perf.filter(function(x){return x.rol!=="admin";});
-  var conRueda=part.filter(function(x){return porUser[x.id];}).length;
 
   var cuerpo="";
   if(pestana==="contenidos"){
@@ -529,21 +886,40 @@ async function vistaAdmin(pestana){
       '<h2 class="seccion" style="margin-top:46px">Contenidos cargados</h2>'+
       (cont.length?'<div class="tabla-wrap"><table class="tabla"><thead><tr><th>Taller</th><th>Tipo</th><th>Título</th><th>Estado</th><th></th></tr></thead><tbody>'+filas+'</tbody></table></div>':'<p class="vacio">Todavía no hay contenidos.</p>');
   } else {
+    var avm={}; (st.adm.av||[]).forEach(function(x){avm[x.user_id]=x;});
+    var visibles=cont.filter(function(c){return c.visible;}).length, res=st.adm.res||{};
     var filasP=part.map(function(x){
-      var r=porUser[x.id];
-      return '<tr><td><b>'+esc(x.nombre||"—")+'</b></td><td>'+esc(x.email)+'</td>'+
-        '<td>'+(r?'<span class="pill on">Hecha</span>':'<span class="pill">Pendiente</span>')+'</td>'+
-        '<td>'+(r?esc((AREAS.filter(function(a){return a.id===r.prioridad;})[0]||{}).nombre||""):'')+'</td>'+
-        '<td>'+(cuenta[x.id]||0)+'</td>'+
+      var a=avm[x.id], est=a&&a.completa?'<span class="pill on">Completo</span>':(a&&a.avance>0?'<span class="pill">En curso · '+a.avance+' de 9</span>':'<span class="pill">Sin empezar</span>');
+      return '<tr><td><b>'+esc(x.nombre||"—")+'</b></td><td>'+esc(x.email)+'</td><td>'+est+'</td>'+
+        '<td>'+(cuenta[x.id]||0)+(visibles?' de '+visibles:'')+'</td>'+
         '<td>'+(x.debe_cambiar_clave?'<span class="pill">Aún con clave inicial</span>':'<span class="pill on">Clave propia</span>')+'</td></tr>';
     }).join("");
-    cuerpo='<h2 class="seccion">Participantes</h2><p class="sub-seccion">'+part.length+' en la academia · '+conRueda+' con la rueda de la vida hecha.</p>'+
-      (part.length?'<div class="tabla-wrap"><table class="tabla"><thead><tr><th>Nombre</th><th>Correo</th><th>Rueda</th><th>Quiere mover primero</th><th>Materiales hechos</th><th>Acceso</th></tr></thead><tbody>'+filasP+'</tbody></table></div>':'<p class="vacio">Aún no hay participantes.</p>');
+    var grupo="";
+    if(res.dominios){
+      grupo='<h2 class="seccion" style="margin-top:40px">Resultados del grupo</h2><p class="sub-seccion">Promedio por dimensión entre las '+res.completas+' personas que completaron el test. Son datos agrupados: no se puede ver qué respondió cada persona.</p>'+
+        '<div class="gr-lista">'+DOMINIOS.map(function(d){var v=res.dominios[d.id]||{},n=res.completas||1;
+          return '<div class="gr-fila"><b>'+esc(d.nombre)+'</b><div class="gr-bar" role="img" aria-label="'+esc(d.nombre)+': promedio '+v.promedio+' por ciento"><i style="width:'+Math.max(2,v.promedio)+'%"></i></div><span class="gr-n">'+v.promedio+' %</span>'+
+          '<small>'+v.bajo+' piden atención · '+v.medio+' en construcción · '+v.alto+' recurso'+(v.alertas?' · '+v.alertas+' con alerta':'')+'</small></div>';}).join("")+'</div>'+
+        (res.prioridades&&Object.keys(res.prioridades).length?'<h3 style="margin-top:30px;font-size:1.15rem">Qué quieren mover primero</h3><p class="sub-seccion">'+Object.keys(res.prioridades).sort(function(a,b){return res.prioridades[b]-res.prioridades[a];}).map(function(k){return esc(nombreDom(k))+' ('+res.prioridades[k]+')';}).join(' · ')+'</p>':'');
+    } else {
+      grupo='<h2 class="seccion" style="margin-top:40px">Resultados del grupo</h2><p class="sub-seccion">Aparecerán cuando al menos 5 personas completen el test. Se espera así para que ningún resultado pueda atribuirse a una persona concreta.</p>';
+    }
+    cuerpo='<h2 class="seccion">Participantes</h2><p class="sub-seccion">'+part.length+' en la academia · '+(res.completas||0)+' con la rueda completa · '+(res.empezadas||0)+' en curso.</p>'+
+      (part.length?'<div class="tabla-wrap"><table class="tabla"><thead><tr><th>Nombre</th><th>Correo</th><th>Rueda de la vida</th><th>Materiales hechos</th><th>Acceso</th></tr></thead><tbody>'+filasP+'</tbody></table></div><p style="margin-top:18px"><button class="boton linea chico" id="csv" type="button">Descargar avance (CSV)</button></p>':'<p class="vacio">Aún no hay participantes.</p>')+grupo;
   }
   app.innerHTML=barra("admin")+'<main><div class="c"><div class="saludo"><span class="etq">Administración</span><h1>Tu academia</h1></div>'+
     '<div class="pestanas"><button type="button" data-p="contenidos" aria-pressed="'+(pestana==="contenidos")+'">Contenidos</button><button type="button" data-p="part" aria-pressed="'+(pestana==="part")+'">Participantes</button></div>'+cuerpo+'</div></main>';
   enganchar();
   app.querySelectorAll("[data-p]").forEach(function(b){b.addEventListener("click",function(){vistaAdmin(b.getAttribute("data-p"));});});
+  var csv=document.getElementById("csv");
+  if(csv) csv.addEventListener("click",function(){
+    var av={};(st.adm.av||[]).forEach(function(x){av[x.user_id]=x;});
+    var q=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';};
+    var filas=[["Nombre","Correo","Rueda de la vida","Dimensiones completadas","Materiales hechos","Acceso"]].concat(part.map(function(x){var a=av[x.id];
+      return [x.nombre||"",x.email,a&&a.completa?"Completo":(a&&a.avance>0?"En curso":"Sin empezar"),a?a.avance:0,cuenta[x.id]||0,x.debe_cambiar_clave?"Clave inicial":"Clave propia"];}));
+    var blob=new Blob(["\ufeff"+filas.map(function(f){return f.map(q).join(";");}).join("\r\n")],{type:"text/csv;charset=utf-8"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="avance-diseña-tu-2027.csv";document.body.appendChild(a);a.click();a.remove();
+  });
   var f=document.getElementById("f-cont");
   if(f){
     f.addEventListener("submit",async function(e){
