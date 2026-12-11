@@ -185,6 +185,7 @@ details.dom[open] summary::after{content:"–"}
 /* ruta de aprendizaje */
 .logros{margin:0 0 34px}
 .logros-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:16px}
+.nota-ruta{margin-top:24px;padding:14px 18px;background:var(--blush-2);border-radius:14px;color:var(--noche);max-width:76ch}
 .logros-g b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blush);color:var(--noche);font-size:.9rem;margin-bottom:8px}
 .logros-g h3{font-size:1.1rem;margin-bottom:4px}.logros-g p{color:var(--gris);font-size:.95rem}
 .ruta{margin-bottom:50px}
@@ -334,7 +335,7 @@ var CONFIG = {
 };
 
 var TALLERES = [
-  {n:1, img:"foco", nombre:"Foco", trab:"Tu balance del año, lo que de verdad quieres y cómo convertirlo en metas conectadas con tu propósito.", llevas:"Tus metas para 2027, claras y alineadas con tu propósito, y una primera acción para esta semana.",              fecha:"Sábado 12 de diciembre · 9:30 a. m. (Colombia)", ini:"2026-12-12T14:30:00Z", fin:"2026-12-12T16:00:00Z"},
+  {n:1, img:"foco", nombre:"Foco", trab:"Tu balance del año y lo que de verdad quieres, para empezar a convertirlo en metas conectadas con tu propósito.", llevas:"Un primer borrador de tus metas para 2027 y claridad sobre por dónde seguir. Las irás afinando en los siguientes talleres.",              fecha:"Sábado 12 de diciembre · 9:30 a. m. (Colombia)", ini:"2026-12-12T14:30:00Z", fin:"2026-12-12T16:00:00Z"},
   {n:2, img:"miedos", nombre:"Miedos", trab:"Tus miedos con nombre y la voz del «no soy suficiente»: de dónde vienen y cómo atravesarlos.", llevas:"Más confianza para dar el paso y un plan para atravesar tu miedo, también en diciembre.",            fecha:"Sábado 19 de diciembre · 9:30 a. m. (Colombia)", ini:"2026-12-19T14:30:00Z", fin:"2026-12-19T16:00:00Z"},
   {n:3, img:"procrastinacion", nombre:"Procrastinación", trab:"Por qué postergas y cómo hacer fácil el primer paso, incluso cuando no tienes ganas.", llevas:"Una forma de avanzar aunque no tengas ganas ni tiempo: una versión mínima de cada hábito.",   fecha:"Martes 12 de enero · 6:30 p. m. (Colombia)",     ini:"2027-01-12T23:30:00Z", fin:"2027-01-13T01:00:00Z"},
   {n:4, img:"accion", nombre:"Acción constante", trab:"Cómo bajar tus metas del año a un plan semanal y seguir en acción cuando un día no sale como planeaste.", llevas:"Un plan para cumplir tus metas a lo largo del año y la confianza de que puedes mantenerlas.",  fecha:"Martes 19 de enero · 6:30 p. m. (Colombia)",     ini:"2027-01-19T23:30:00Z", fin:"2027-01-20T01:00:00Z"}
@@ -647,7 +648,7 @@ function vistaInicio(){
   '<main><div class="c">'+
     '<section class="hero"><div class="hero-t"><span class="etq">Diseña tu 2027</span><h1>'+(nom?'Hola, '+esc(nom):'Hola')+'</h1>'+
     '<p>Te damos la bienvenida a tu espacio. Aquí vas a recorrer, taller a taller, el camino para cerrar este año con orgullo y empezar el siguiente con rumbo.</p></div></section>'+
-    '<section class="logros"><span class="etq">Lo que vas a lograr</span><div class="logros-g">'+LOGROS.map(function(l,i){return '<div><b>'+(i+1)+'</b><h3>'+esc(l[0])+'</h3><p>'+esc(l[1])+'</p></div>';}).join("")+'</div></section>'+
+    '<section class="logros"><span class="etq">Lo que vas a lograr</span><div class="logros-g">'+LOGROS.map(function(l,i){return '<div><b>'+(i+1)+'</b><h3>'+esc(l[0])+'</h3><p>'+esc(l[1])+'</p></div>';}).join("")+'</div><p class="nota-ruta">Tus metas y tu plan de acción no se cierran en una sola sesión: los vas construyendo semana a semana. Al terminar el programa te vas con tus metas definidas, tu plan de acción, lo que te bloquea identificado y cómo lo vas a trabajar.</p></section>'+
     (r&&r.completa? '<div class="paso hecho"><div><span class="etq">Primer paso listo</span><h2>Tu rueda de la vida</h2><p>Ya tienes tu punto de partida. Puedes volver a verla cuando quieras.</p></div><a class="boton" href="#rueda">Ver mi rueda</a></div>'
       : '<div class="paso"><div><span class="etq">Primer paso</span><h2>'+(r&&r.avance?'Sigue con tu rueda de la vida':'Haz tu rueda de la vida')+'</h2><p>'+(r&&r.avance?('Llevas '+r.avance+' de 9 dimensiones. Se guarda cada vez que continúas.'):'Nueve dimensiones de tu vida, 8 preguntas en cada una. Calcula 15 a 20 minutos y puedes parar cuando quieras.')+'</p></div><a class="boton claro" href="#rueda">'+(r&&r.avance?'Continuar':'Empezar')+'</a></div>')+
     sesionesHTML()+
