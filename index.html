@@ -535,6 +535,11 @@ function sesionesHTML(cambiar){
     '<p class="ayuda" style="margin-top:12px">Todas las sesiones duran una hora y media.</p></section>';
 }
 
+/* ===== Recuperar clave ===== */
+var HASH0=(location.hash||"")+"&"+(location.search||"");
+var RECUP=/type=recovery/.test(HASH0);
+var ENL_ERR=/error_code=|error=access_denied/.test(HASH0);
+
 /* ===== Vistas ===== */
 function vistaAcceso(msg){
   app.innerHTML =
@@ -547,9 +552,11 @@ function vistaAcceso(msg){
       '<div class="campo"><label for="a-correo">Correo</label><input id="a-correo" type="email" autocomplete="email" required></div>'+
       '<div class="campo"><label for="a-clave">Clave</label><input id="a-clave" type="password" autocomplete="current-password" required></div>'+
       '<button class="boton" type="submit" id="a-enviar">Entrar</button>'+
+      '<p class="contacto" style="margin-top:12px"><button type="button" class="enlace" id="a-olvide">¿Olvidaste tu clave?</button></p>'+
       '<div class="error" id="a-error" role="alert">'+esc(msg||"")+'</div>'+
       '<p class="contacto">¿No puedes entrar? <a href="'+CONFIG.contacto+'" target="_blank" rel="noopener">Escríbele a Mariale por WhatsApp</a>.</p>'+
     '</form></div></section>';
+  document.getElementById("a-olvide").addEventListener("click",function(){vistaOlvido(document.getElementById("a-correo").value.trim());});
   document.getElementById("f-acceso").addEventListener("submit", async function(e){
     e.preventDefault();
     var b=document.getElementById("a-enviar"), er=document.getElementById("a-error");
@@ -558,6 +565,63 @@ function vistaAcceso(msg){
     b.disabled=true;b.textContent="Entrando…";er.textContent="";
     var r=await sb.auth.signInWithPassword({email:correo,password:clave});
     if(r.error){b.disabled=false;b.textContent="Entrar";er.textContent="El correo o la clave no son correctos.";return;}
+    await iniciar();
+  });
+}
+
+function vistaOlvido(correo0){
+  app.innerHTML =
+  '<section class="acceso"><div class="c">'+
+    '<div><div class="logos">'+LOGOS+'</div>'+
+    '<h1>Diseña <span>tu 2027</span></h1>'+
+    '<p class="lema">Te enviamos un enlace a tu correo para que crees una clave nueva.</p></div>'+
+    '<form class="tarjeta-acceso" id="f-olvido" novalidate>'+
+      '<h2>Recupera tu clave</h2><p class="sub">Escribe el correo con el que te inscribiste.</p>'+
+      '<div class="campo"><label for="o-correo">Correo</label><input id="o-correo" type="email" autocomplete="email" required value="'+esc(correo0||"")+'"></div>'+
+      '<button class="boton" type="submit" id="o-enviar">Enviarme el enlace</button>'+
+      '<div class="error" id="o-error" role="alert"></div><div id="o-ok" class="ayuda" role="status"></div>'+
+      '<p class="contacto"><button type="button" class="enlace" id="o-volver">Volver a entrar</button> · <a href="'+CONFIG.contacto+'" target="_blank" rel="noopener">Escríbele a Mariale por WhatsApp</a></p>'+
+    '</form></div></section>';
+  document.getElementById("o-volver").addEventListener("click",function(){vistaAcceso();});
+  document.getElementById("f-olvido").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var b=document.getElementById("o-enviar"), er=document.getElementById("o-error"), ok=document.getElementById("o-ok");
+    var correo=document.getElementById("o-correo").value.trim().toLowerCase();
+    er.textContent="";ok.textContent="";
+    if(!correo||correo.indexOf("@")<1){er.textContent="Escribe tu correo.";return;}
+    b.disabled=true;b.textContent="Enviando…";
+    var r=await sb.auth.resetPasswordForEmail(correo,{redirectTo:location.origin+location.pathname});
+    b.disabled=false;b.textContent="Enviarme el enlace";
+    if(r.error&&/rate|limit|seconds/i.test(r.error.message||"")){er.textContent="Hiciste varios intentos seguidos. Espera unos minutos y vuelve a intentarlo.";return;}
+    ok.textContent="Si ese correo está inscrito, en unos minutos te llegará un enlace. Revisa también la carpeta de spam.";
+  });
+}
+
+function vistaRecuperar(){
+  app.innerHTML =
+  '<section class="acceso"><div class="c">'+
+    '<div><div class="logos">'+LOGOS+'</div>'+
+    '<h1>Crea tu <span>clave nueva</span></h1>'+
+    '<p class="lema">Elige una clave que solo tú conozcas.</p></div>'+
+    '<form class="tarjeta-acceso" id="f-rec" novalidate>'+
+      '<h2>Clave nueva</h2><p class="sub">Mínimo 8 caracteres.</p>'+
+      '<div class="campo"><label for="r1">Nueva clave</label><input id="r1" type="password" autocomplete="new-password" minlength="8" required></div>'+
+      '<div class="campo"><label for="r2">Repite la clave</label><input id="r2" type="password" autocomplete="new-password" minlength="8" required></div>'+
+      '<button class="boton" type="submit" id="r-enviar">Guardar y entrar</button>'+
+      '<div class="error" id="r-error" role="alert"></div>'+
+    '</form></div></section>';
+  document.getElementById("f-rec").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var k1=document.getElementById("r1").value,k2=document.getElementById("r2").value,er=document.getElementById("r-error"),b=document.getElementById("r-enviar");
+    if(k1.length<8){er.textContent="La clave debe tener al menos 8 caracteres.";return;}
+    if(k1!==k2){er.textContent="Las dos claves no coinciden.";return;}
+    b.disabled=true;b.textContent="Guardando…";er.textContent="";
+    var r=await sb.auth.updateUser({password:k1});
+    if(r.error){b.disabled=false;b.textContent="Guardar y entrar";er.textContent="No pudimos guardar la clave: "+r.error.message;return;}
+    var u=await sb.auth.getUser();
+    if(u.data&&u.data.user) await sb.from("perfiles").update({debe_cambiar_clave:false}).eq("id",u.data.user.id);
+    RECUP=false;
+    history.replaceState(null,"",location.pathname);
     await iniciar();
   });
 }
@@ -965,7 +1029,10 @@ async function ruta(){
 }
 async function iniciar(){
   var s=await sb.auth.getSession();
-  if(!s.data.session){vistaAcceso();return;}
+  if(RECUP&&s.data.session){vistaRecuperar();return;}
+  if(!s.data.session){
+    if(ENL_ERR){ENL_ERR=false;history.replaceState(null,"",location.pathname);vistaAcceso("Ese enlace ya venció o no es válido. Pide uno nuevo con «¿Olvidaste tu clave?».");return;}
+    vistaAcceso();return;}
   try{
     st.perfil=await cargarPerfil(s.data.session.user);
     if(!st.perfil){await sb.auth.signOut();vistaAcceso("Tu correo no está en la lista de la academia. Escríbele a Mariale.");return;}
