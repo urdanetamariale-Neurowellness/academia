@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diseña tu 2027 · Academia</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#14233A; --noche-2:#22385A; --nav:#04113D;
+  --malva:#9B6D80; --malva-t:#7E5467;
+  --blush:#E9C8C8; --blush-2:#F3E1DF;
+  --coral:#D99A8F; --coral-t:#A5645A;
+  --marfil:#F5F1EC; --blanco:#FFFDFB;
+  --gris:#5A6475; --linea:#E3D8D0;
+  --r-xl:28px; --r-l:20px; --r-s:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--marfil);color:var(--noche);font-family:Montserrat,"Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.1;font-weight:800}
+p{margin:0}
+a{color:var(--malva-t)}
+button{font:inherit;cursor:pointer}
+img{max-width:100%}
+.c{width:min(1080px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--malva-t);outline-offset:2px}
+
+/* barra */
+.barra{background:var(--nav);position:sticky;top:0;z-index:20}
+.barra .c{display:flex;align-items:center;gap:14px;min-height:70px}
+.barra .logos{display:flex;align-items:center;gap:12px}
+.barra .logos img.n5{height:44px;width:auto;border-radius:6px;display:block}
+.barra .logos img.nw{height:34px;width:auto;display:block}
+.barra .sep{width:1px;height:34px;background:rgba(255,255,255,.28)}
+.barra nav{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.barra nav a,.barra nav button{color:var(--blanco);background:none;border:0;text-decoration:none;font-weight:600;font-size:.92rem;padding:9px 14px;border-radius:999px}
+.barra nav a[aria-current="page"]{background:rgba(233,200,200,.18);color:var(--blush)}
+.barra nav a:hover,.barra nav button:hover{background:rgba(255,255,255,.1)}
+
+/* botones y campos */
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--noche);color:var(--blanco);border:0;border-radius:999px;padding:15px 28px;font-weight:700;font-size:1rem;text-decoration:none}
+.boton:hover{background:var(--noche-2)}
+.boton[disabled]{opacity:.55;cursor:not-allowed}
+.boton.claro{background:var(--blush);color:var(--noche)}
+.boton.claro:hover{background:var(--blush-2)}
+.boton.linea{background:transparent;color:var(--noche);border:1.5px solid var(--noche)}
+.boton.linea:hover{background:var(--blush-2)}
+.boton.chico{padding:9px 18px;font-size:.88rem}
+.campo{margin-bottom:18px}
+.campo label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.campo input,.campo select,.campo textarea{width:100%;font:inherit;color:var(--noche);background:var(--blanco);border:1.5px solid var(--linea);border-radius:14px;padding:13px 15px}
+.campo textarea{min-height:92px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--malva-t);outline:none}
+.ayuda{font-size:.85rem;color:var(--gris);margin-top:5px}
+.error{color:#A33A2E;font-weight:600;font-size:.92rem;min-height:1.4em;margin-top:10px}
+.ok{color:#2E6B4A;font-weight:600}
+.etq{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--malva-t);display:flex;align-items:center;gap:10px}
+.etq::before{content:"";width:28px;height:2px;background:currentColor}
+
+/* acceso */
+.acceso{min-height:100vh;min-height:100dvh;background:var(--nav);color:var(--blanco);display:flex;align-items:center;padding:36px 0;position:relative;overflow:hidden}
+.acceso::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 30%,rgba(155,109,128,.28),transparent 60%)}
+.acceso .c{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:64px;align-items:center}
+.acceso .logos{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+.acceso .logos img.n5{height:74px;width:auto;border-radius:12px;display:block}
+.acceso .logos img.nw{height:56px;width:auto;display:block}
+.acceso .logos .sep{width:1px;height:56px;background:rgba(255,255,255,.28)}
+.acceso h1{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:16px}
+.acceso h1 span{color:var(--blush)}
+.acceso .lema{font-size:1.1rem;color:#D8DEEA;max-width:34ch}
+.tarjeta-acceso{background:var(--marfil);color:var(--noche);border-radius:var(--r-xl);padding:32px 30px 30px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.tarjeta-acceso h2{font-size:1.5rem;margin-bottom:6px}
+.tarjeta-acceso .sub{color:var(--gris);font-size:.95rem;margin-bottom:22px}
+.tarjeta-acceso .boton{width:100%}
+.contacto{font-size:.85rem;color:var(--gris);margin-top:18px}
+
+/* contenido */
+main{padding:46px 0 80px}
+.saludo{margin-bottom:38px}
+.saludo h1{font-size:clamp(1.9rem,4vw,2.8rem);margin:10px 0 10px}
+.saludo p{color:var(--gris);max-width:56ch}
+.paso{background:var(--noche);color:var(--blanco);border-radius:var(--r-xl);padding:34px 36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px;align-items:center;margin-bottom:56px}
+.paso h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:8px 0 8px}
+.paso .etq{color:var(--blush)}
+.paso p{color:#D8DEEA;max-width:52ch}
+.paso.hecho{background:var(--blush-2);color:var(--noche)}
+.paso.hecho p{color:var(--gris)}
+.paso.hecho .etq{color:var(--malva-t)}
+h2.seccion{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:6px}
+.sub-seccion{color:var(--gris);margin-bottom:22px}
+.taller{padding:26px 0;border-top:1px solid var(--linea)}
+.taller:first-of-type{border-top:0}
+.taller-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:12px}
+.taller-cab h3{font-size:1.25rem}
+.taller-cab .fecha{color:var(--malva-t);font-weight:600;font-size:.92rem}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-top:1px dashed var(--linea)}
+.item:first-of-type{border-top:0}
+.item .tipo{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:var(--blush-2);color:var(--malva-t);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.item .t{font-weight:700}
+.item .d{font-size:.9rem;color:var(--gris)}
+.item .acc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.item a.ver{font-weight:700;font-size:.92rem}
+.hecho-chk{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--gris);cursor:pointer}
+.hecho-chk input{width:20px;height:20px;accent-color:var(--malva-t)}
+.vacio{color:var(--gris);font-size:.95rem;padding:6px 0 2px}
+
+/* rueda */
+.rueda-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.rueda-grid .radar{position:sticky;top:96px}
+.radar svg{width:100%;height:auto;display:block;max-width:460px;margin-inline:auto}
+.area{margin-bottom:22px}
+.area .cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.area .nom{font-weight:700}
+.area .num{font-weight:800;font-size:1.3rem;color:var(--malva-t);min-width:2ch;text-align:right}
+.area .que{font-size:.88rem;color:var(--gris);margin:2px 0 8px}
+.area input[type=range]{width:100%;accent-color:var(--malva-t);height:34px;margin:0}
+.area .esc{display:flex;justify-content:space-between;font-size:.75rem;color:var(--gris)}
+.reflexion{margin-top:36px;padding-top:30px;border-top:1px solid var(--linea)}
+.reflexion h3{font-size:1.25rem;margin-bottom:18px}
+.resumen dt{font-weight:700;margin-top:18px}
+.resumen dd{margin:4px 0 0;color:var(--gris)}
+.lista-areas{list-style:none;margin:18px 0 0;padding:0}
+.lista-areas li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--linea)}
+.lista-areas b{color:var(--malva-t)}
+
+/* admin */
+.pestanas{display:flex;gap:8px;margin-bottom:30px;flex-wrap:wrap}
+.pestanas button{border:1.5px solid var(--linea);background:var(--blanco);border-radius:999px;padding:10px 20px;font-weight:700;color:var(--noche)}
+.pestanas button[aria-pressed="true"]{background:var(--noche);color:var(--blanco);border-color:var(--noche)}
+.tabla{width:100%;border-collapse:collapse;font-size:.92rem}
+.tabla th{text-align:left;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--malva-t);padding:10px 10px 10px 0;border-bottom:2px solid var(--linea)}
+.tabla td{padding:12px 10px 12px 0;border-bottom:1px solid var(--linea);vertical-align:top}
+.tabla-wrap{overflow-x:auto}
+.form-cont{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin-bottom:10px}
+.form-cont .ancho{grid-column:1/-1}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--blush-2);color:var(--malva-t)}
+.pill.on{background:#DDEFE4;color:#2E6B4A}
+.aviso-flota{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--noche);color:var(--blanco);padding:12px 22px;border-radius:999px;font-weight:600;z-index:60;max-width:calc(100% - 32px)}
+.cargando{padding:80px 0;text-align:center;color:var(--gris)}
+[hidden]{display:none!important}
+
+@media (max-width:860px){
+  .acceso .c{grid-template-columns:minmax(0,1fr);gap:34px}
+  .rueda-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .rueda-grid .radar{position:static}
+  .paso{grid-template-columns:minmax(0,1fr);padding:28px 24px}
+  .form-cont{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .barra .c{min-height:62px}
+  .barra .logos img.n5{height:36px}.barra .logos img.nw{height:28px}
+  .barra .sep{height:28px}
+  .barra nav a,.barra nav button{padding:8px 10px;font-size:.84rem}
+  .acceso .logos img.n5{height:56px}.acceso .logos img.nw{height:42px}.acceso .logos .sep{height:42px}
+  .tarjeta-acceso{padding:26px 22px}
+  .item{grid-template-columns:minmax(0,1fr);gap:8px}
+  .item .tipo{justify-self:start}
+  .item .acc{justify-content:flex-start}
+  main{padding:32px 0 60px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="app"><p class="cargando">Cargando…</p></div>
+<div id="aviso" class="aviso-flota" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script>
+(function(){
+"use strict";
+
+/* ===== Configuración (lo que se edita aquí) ===== */
+var CONFIG = {
+  supabaseUrl: "https://inagmgyospisenhgxgds.supabase.co",
+  supabaseKey: "sb_publishable_5KbxZoTOb4yrhhXREW8yLA_BeZ-1-rq",
+  contacto: "https://wa.me/34603777334"
+};
+
+/* Áreas de la rueda de la vida: se pueden cambiar nombres y preguntas sin tocar nada más */
+var AREAS = [
+  {id:"salud",        nombre:"Salud y energía",        que:"Cómo están tu cuerpo, tu descanso y tu energía del día a día."},
+  {id:"emociones",    nombre:"Emociones y bienestar",  que:"Cómo te sientes contigo misma y cómo manejas lo que sientes."},
+  {id:"crecimiento",  nombre:"Crecimiento personal",   que:"Cuánto aprendes, te cuestionas y avanzas en lo que te importa."},
+  {id:"trabajo",      nombre:"Trabajo y propósito",    que:"Cuánto sentido y satisfacción encuentras en lo que haces."},
+  {id:"dinero",       nombre:"Dinero y estabilidad",   que:"Cómo te sientes con tus finanzas y tus decisiones sobre el dinero."},
+  {id:"familia",      nombre:"Pareja y familia",       que:"La calidad de tus vínculos más cercanos."},
+  {id:"amistades",    nombre:"Amistades y comunidad",  que:"Las personas con quienes compartes, te apoyas y te sientes parte."},
+  {id:"disfrute",     nombre:"Descanso y disfrute",    que:"El tiempo que te das para ti, para descansar y disfrutar."}
+];
+var TALLERES = [
+  {n:1, nombre:"Foco",              fecha:"Sábado 12 de diciembre · 9:30 a. m. (Colombia)"},
+  {n:2, nombre:"Miedos",            fecha:"Sábado 19 de diciembre · 9:30 a. m. (Colombia)"},
+  {n:3, nombre:"Procrastinación",   fecha:"Martes 12 de enero · 6:30 p. m. (Colombia)"},
+  {n:4, nombre:"Acción constante",  fecha:"Martes 19 de enero · 6:30 p. m. (Colombia)"}
+];
+var TIPOS = {grabacion:"Grabación", lectura:"Lectura", actividad:"Actividad", evaluacion:"Evaluación"};
+
+var sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey, {auth:{persistSession:true,autoRefreshToken:true}});
+var app = document.getElementById("app");
+var st = {perfil:null, rueda:null, contenidos:[], progreso:{}};
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function aviso(t){var a=document.getElementById("aviso");a.textContent=t;a.hidden=false;clearTimeout(aviso._t);aviso._t=setTimeout(function(){a.hidden=true;},3200);}
+function seguro(u){u=String(u||"").trim();return /^https?:\/\//i.test(u)?u:"";}
+function primerNombre(n){return (n||"").trim().split(/\s+/)[0]||"";}
+
+var LOGOS = '<img class="n5" src="assets/logo-neos5-recorte.jpg" alt="Neos5"><span class="sep" aria-hidden="true"></span><img class="nw" src="assets/Logo-NeuroWellness_Blanco.png" alt="NeuroWellness Learning">';
+
+/* ===== Gráfico de la rueda ===== */
+function radar(p, tam){
+  tam = tam||420; var c=tam/2, R=tam/2-58, n=AREAS.length, out="";
+  function pt(i,v){var a=-Math.PI/2+i*2*Math.PI/n; return [c+Math.cos(a)*R*v/10, c+Math.sin(a)*R*v/10];}
+  for(var k=2;k<=10;k+=2){
+    var ps=[]; for(var i=0;i<n;i++){var q=pt(i,k);ps.push(q[0].toFixed(1)+","+q[1].toFixed(1));}
+    out+='<polygon points="'+ps.join(" ")+'" fill="none" stroke="#E3D8D0" stroke-width="1.2"/>';
+  }
+  for(var j=0;j<n;j++){var e=pt(j,10);out+='<line x1="'+c+'" y1="'+c+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="#E3D8D0" stroke-width="1.2"/>';}
+  var dat=[]; for(var m=0;m<n;m++){var v=Number(p[AREAS[m].id]); if(!isFinite(v))v=0; var q2=pt(m,v);dat.push(q2[0].toFixed(1)+","+q2[1].toFixed(1));}
+  out+='<polygon points="'+dat.join(" ")+'" fill="rgba(155,109,128,.34)" stroke="#7E5467" stroke-width="2.6" stroke-linejoin="round"/>';
+  for(var d=0;d<n;d++){var v2=Number(p[AREAS[d].id])||0;var q3=pt(d,v2);out+='<circle cx="'+q3[0].toFixed(1)+'" cy="'+q3[1].toFixed(1)+'" r="5" fill="#7E5467"/>';}
+  for(var l=0;l<n;l++){
+    var a2=-Math.PI/2+l*2*Math.PI/n, lx=c+Math.cos(a2)*(R+30), ly=c+Math.sin(a2)*(R+30);
+    var anc=Math.abs(Math.cos(a2))<.2?"middle":(Math.cos(a2)>0?"start":"end");
+    var palabras=AREAS[l].nombre.split(" "); var mitad=Math.ceil(palabras.length/2);
+    var l1=palabras.slice(0,mitad).join(" "), l2=palabras.slice(mitad).join(" ");
+    out+='<text x="'+lx.toFixed(1)+'" y="'+(ly-(l2?6:-4)).toFixed(1)+'" text-anchor="'+anc+'" font-size="12.5" font-weight="700" fill="#14233A" font-family="Montserrat,sans-serif">'+esc(l1)+'<tspan x="'+lx.toFixed(1)+'" dy="14">'+esc(l2)+'</tspan></text>';
+  }
+  return '<svg viewBox="0 0 '+tam+' '+tam+'" role="img" aria-label="Gráfico de tu rueda de la vida">'+out+'</svg>';
+}
+
+/* ===== Datos ===== */
+async function cargarPerfil(user){
+  var r = await sb.from("perfiles").select("*").eq("id",user.id).maybeSingle();
+  if(r.error){throw r.error;}
+  return r.data;
+}
+async function cargarTodo(){
+  var u = st.perfil.id;
+  var a = await Promise.all([
+    sb.from("rueda_vida").select("*").eq("user_id",u).eq("momento","inicio").maybeSingle(),
+    sb.from("contenidos").select("*").order("taller",{nullsFirst:true}).order("orden").order("creado"),
+    sb.from("progreso").select("contenido_id").eq("user_id",u)
+  ]);
+  st.rueda = a[0].data||null;
+  st.contenidos = a[1].data||[];
+  st.progreso = {}; (a[2].data||[]).forEach(function(x){st.progreso[x.contenido_id]=true;});
+}
+
+/* ===== Vistas ===== */
+function vistaAcceso(msg){
+  app.innerHTML =
+  '<section class="acceso"><div class="c">'+
+    '<div><div class="logos">'+LOGOS+'</div>'+
+    '<h1>Diseña <span>tu 2027</span></h1>'+
+    '<p class="lema">Tu espacio del programa: tus evaluaciones, las grabaciones y el material de cada taller.</p></div>'+
+    '<form class="tarjeta-acceso" id="f-acceso" novalidate>'+
+      '<h2>Entra a tu academia</h2><p class="sub">Usa el correo con el que te inscribiste.</p>'+
+      '<div class="campo"><label for="a-correo">Correo</label><input id="a-correo" type="email" autocomplete="email" required></div>'+
+      '<div class="campo"><label for="a-clave">Clave</label><input id="a-clave" type="password" autocomplete="current-password" required></div>'+
+      '<button class="boton" type="submit" id="a-enviar">Entrar</button>'+
+      '<div class="error" id="a-error" role="alert">'+esc(msg||"")+'</div>'+
+      '<p class="contacto">¿No puedes entrar? <a href="'+CONFIG.contacto+'" target="_blank" rel="noopener">Escríbele a Mariale por WhatsApp</a>.</p>'+
+    '</form></div></section>';
+  document.getElementById("f-acceso").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var b=document.getElementById("a-enviar"), er=document.getElementById("a-error");
+    var correo=document.getElementById("a-correo").value.trim().toLowerCase(), clave=document.getElementById("a-clave").value;
+    if(!correo||!clave){er.textContent="Escribe tu correo y tu clave.";return;}
+    b.disabled=true;b.textContent="Entrando…";er.textContent="";
+    var r=await sb.auth.signInWithPassword({email:correo,password:clave});
+    if(r.error){b.disabled=false;b.textContent="Entrar";er.textContent="El correo o la clave no son correctos.";return;}
+    await iniciar();
+  });
+}
+
+function vistaCambioClave(){
+  app.innerHTML =
+  '<section class="acceso"><div class="c">'+
+    '<div><div class="logos">'+LOGOS+'</div>'+
+    '<h1>Bienvenida, <span>'+esc(primerNombre(st.perfil.nombre)||"te estábamos esperando")+'</span></h1>'+
+    '<p class="lema">Antes de empezar, crea una clave personal. Solo tú la sabrás.</p></div>'+
+    '<form class="tarjeta-acceso" id="f-clave" novalidate>'+
+      '<h2>Crea tu clave</h2><p class="sub">Mínimo 8 caracteres.</p>'+
+      '<div class="campo"><label for="k1">Nueva clave</label><input id="k1" type="password" autocomplete="new-password" minlength="8" required></div>'+
+      '<div class="campo"><label for="k2">Repite la clave</label><input id="k2" type="password" autocomplete="new-password" minlength="8" required></div>'+
+      '<button class="boton" type="submit" id="k-enviar">Guardar y entrar</button>'+
+      '<div class="error" id="k-error" role="alert"></div>'+
+    '</form></div></section>';
+  document.getElementById("f-clave").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var k1=document.getElementById("k1").value,k2=document.getElementById("k2").value,er=document.getElementById("k-error"),b=document.getElementById("k-enviar");
+    if(k1.length<8){er.textContent="La clave debe tener al menos 8 caracteres.";return;}
+    if(k1!==k2){er.textContent="Las dos claves no coinciden.";return;}
+    b.disabled=true;b.textContent="Guardando…";er.textContent="";
+    var r=await sb.auth.updateUser({password:k1});
+    if(r.error){b.disabled=false;b.textContent="Guardar y entrar";er.textContent="No pudimos guardar la clave: "+r.error.message;return;}
+    var p=await sb.from("perfiles").update({debe_cambiar_clave:false}).eq("id",st.perfil.id);
+    if(p.error){b.disabled=false;b.textContent="Guardar y entrar";er.textContent="La clave se guardó, pero no pudimos actualizar tu perfil. Inténtalo de nuevo.";return;}
+    st.perfil.debe_cambiar_clave=false;
+    await iniciar();
+  });
+}
+
+function barra(actual){
+  var admin = st.perfil.rol==="admin";
+  return '<header class="barra"><div class="c"><div class="logos">'+LOGOS.replace('class="n5"','class="n5"')+'</div>'+
+    '<nav aria-label="Principal">'+
+      '<a href="#inicio"'+(actual==="inicio"?' aria-current="page"':'')+'>Inicio</a>'+
+      '<a href="#rueda"'+(actual==="rueda"?' aria-current="page"':'')+'>Rueda de la vida</a>'+
+      (admin?'<a href="#admin"'+(actual==="admin"?' aria-current="page"':'')+'>Administración</a>':'')+
+      '<button type="button" id="salir">Salir</button>'+
+    '</nav></div></header>';
+}
+function enganchar(){
+  var s=document.getElementById("salir"); if(s) s.addEventListener("click", async function(){await sb.auth.signOut();st={perfil:null,rueda:null,contenidos:[],progreso:{}};location.hash="";vistaAcceso();});
+}
+
+function itemHTML(c){
+  var url=seguro(c.url), hecho=!!st.progreso[c.id];
+  return '<div class="item"><span class="tipo">'+esc(TIPOS[c.tipo]||c.tipo)+'</span>'+
+    '<div><div class="t">'+esc(c.titulo)+'</div>'+(c.descripcion?'<div class="d">'+esc(c.descripcion)+'</div>':'')+'</div>'+
+    '<div class="acc">'+(url?'<a class="ver" href="'+esc(url)+'" target="_blank" rel="noopener">'+(c.tipo==="grabacion"?"Ver grabación":c.tipo==="lectura"?"Leer":"Abrir")+' →</a>':'')+
+    '<label class="hecho-chk"><input type="checkbox" data-prog="'+esc(c.id)+'"'+(hecho?' checked':'')+'> Hecho</label></div></div>';
+}
+
+function vistaInicio(){
+  var p=st.perfil, r=st.rueda;
+  var visibles=st.contenidos.filter(function(c){return c.visible||p.rol==="admin";});
+  var bloques="";
+  TALLERES.forEach(function(t){
+    var its=visibles.filter(function(c){return c.taller===t.n;});
+    bloques+='<div class="taller"><div class="taller-cab"><h3>Taller '+t.n+' · '+esc(t.nombre)+'</h3><span class="fecha">'+esc(t.fecha)+'</span></div>'+
+      (its.length?its.map(itemHTML).join(""):'<p class="vacio">El material de este taller aparecerá aquí.</p>')+'</div>';
+  });
+  var gen=visibles.filter(function(c){return !c.taller;});
+  if(gen.length) bloques='<div class="taller"><div class="taller-cab"><h3>Para todo el programa</h3></div>'+gen.map(itemHTML).join("")+'</div>'+bloques;
+  app.innerHTML = barra("inicio")+
+  '<main><div class="c">'+
+    '<div class="saludo"><span class="etq">Diseña tu 2027</span><h1>'+(primerNombre(p.nombre)?'Hola, '+esc(primerNombre(p.nombre)):'Hola')+'</h1>'+
+    '<p>Aquí tienes tu espacio del programa. Empieza por tu rueda de la vida: es el punto de partida para todo lo que viene.</p></div>'+
+    (r? '<div class="paso hecho"><div><span class="etq">Primer paso listo</span><h2>Tu rueda de la vida</h2><p>Ya tienes tu punto de partida. Puedes volver a verla cuando quieras.</p></div><a class="boton" href="#rueda">Ver mi rueda</a></div>'
+      : '<div class="paso"><div><span class="etq">Primer paso</span><h2>Haz tu rueda de la vida</h2><p>Son unos 10 minutos. Te sirve para saber desde dónde partes y qué quieres mover en 2027.</p></div><a class="boton claro" href="#rueda">Empezar</a></div>')+
+    '<h2 class="seccion">Tus talleres y materiales</h2><p class="sub-seccion">Marca «Hecho» a medida que avances.</p>'+bloques+
+  '</div></main>';
+  enganchar();
+  app.querySelectorAll("[data-prog]").forEach(function(ch){
+    ch.addEventListener("change", async function(){
+      var id=ch.getAttribute("data-prog"), res;
+      if(ch.checked){res=await sb.from("progreso").insert({user_id:p.id,contenido_id:id});if(!res.error)st.progreso[id]=true;}
+      else{res=await sb.from("progreso").delete().eq("user_id",p.id).eq("contenido_id",id);if(!res.error)delete st.progreso[id];}
+      if(res.error){ch.checked=!ch.checked;aviso("No se pudo guardar. Inténtalo de nuevo.");}
+    });
+  });
+}
+
+function vistaRueda(editar){
+  var r=st.rueda;
+  if(r && !editar){
+    var pu=r.puntajes||{}, ref=r.reflexion||{};
+    var lista=AREAS.map(function(a){return '<li><span>'+esc(a.nombre)+'</span><b>'+esc(pu[a.id])+' / 10</b></li>';}).join("");
+    app.innerHTML = barra("rueda")+
+    '<main><div class="c"><div class="saludo"><span class="etq">Punto de partida</span><h1>Tu rueda de la vida</h1><p>Hecha el '+new Date(r.creado).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})+'. Mírala con calma: no es una nota, es un mapa.</p></div>'+
+    '<div class="rueda-grid"><div class="radar">'+radar(pu)+'</div><div>'+
+      '<ul class="lista-areas">'+lista+'</ul>'+
+      '<dl class="resumen">'+
+        (r.prioridad?'<dt>El área que quieres mover primero</dt><dd>'+esc((AREAS.filter(function(a){return a.id===r.prioridad;})[0]||{}).nombre||r.prioridad)+'</dd>':'')+
+        (ref.freno?'<dt>Lo que más te está frenando</dt><dd>'+esc(ref.freno)+'</dd>':'')+
+        (ref.paso?'<dt>Un paso pequeño que darías esta semana</dt><dd>'+esc(ref.paso)+'</dd>':'')+
+        (ref.suenio?'<dt>Cómo se vería tu 2027 si avanzas en esa área</dt><dd>'+esc(ref.suenio)+'</dd>':'')+
+      '</dl><p style="margin-top:26px"><button class="boton linea chico" id="r-editar" type="button">Editar mis respuestas</button></p>'+
+    '</div></div></div></main>';
+    enganchar();
+    document.getElementById("r-editar").addEventListener("click",function(){vistaRueda(true);});
+    return;
+  }
+  var pu0=(r&&r.puntajes)||{}, ref0=(r&&r.reflexion)||{}, val={};
+  AREAS.forEach(function(a){val[a.id]=pu0[a.id]!=null?pu0[a.id]:5;});
+  var sliders=AREAS.map(function(a){
+    return '<div class="area"><div class="cab"><label class="nom" for="s-'+a.id+'">'+esc(a.nombre)+'</label><span class="num" id="n-'+a.id+'">'+val[a.id]+'</span></div>'+
+      '<p class="que">'+esc(a.que)+'</p><input type="range" min="1" max="10" step="1" value="'+val[a.id]+'" id="s-'+a.id+'" data-area="'+a.id+'" aria-describedby="n-'+a.id+'">'+
+      '<div class="esc"><span>1 · muy insatisfecha</span><span>10 · plena</span></div></div>';
+  }).join("");
+  var opciones=AREAS.map(function(a){return '<option value="'+a.id+'"'+(r&&r.prioridad===a.id?' selected':'')+'>'+esc(a.nombre)+'</option>';}).join("");
+  app.innerHTML = barra("rueda")+
+  '<main><div class="c"><div class="saludo"><span class="etq">Primer paso</span><h1>Tu rueda de la vida</h1>'+
+  '<p>Mueve cada barra según cómo te sientes hoy en esa área, no como crees que deberías sentirte. 1 es muy insatisfecha y 10 es plena. No hay respuestas buenas ni malas.</p></div>'+
+  '<form id="f-rueda"><div class="rueda-grid"><div class="radar" id="radar-v">'+radar(val)+'</div><div>'+sliders+
+  '<div class="reflexion"><h3>Ahora mírala</h3>'+
+    '<div class="campo"><label for="r-prio">¿Qué área te gustaría mover primero?</label><select id="r-prio" required><option value="">Elige un área</option>'+opciones+'</select></div>'+
+    '<div class="campo"><label for="r-freno">¿Qué es lo que más te ha frenado en esa área?</label><textarea id="r-freno">'+esc(ref0.freno||"")+'</textarea></div>'+
+    '<div class="campo"><label for="r-suenio">Si avanzaras en ella, ¿cómo se vería tu 2027?</label><textarea id="r-suenio">'+esc(ref0.suenio||"")+'</textarea></div>'+
+    '<div class="campo"><label for="r-paso">¿Qué paso pequeño podrías dar esta semana?</label><textarea id="r-paso">'+esc(ref0.paso||"")+'</textarea></div>'+
+  '</div>'+
+  '<button class="boton" type="submit" id="r-guardar">Guardar mi rueda</button><div class="error" id="r-error" role="alert"></div>'+
+  '</div></div></form></div></main>';
+  enganchar();
+  app.querySelectorAll('input[type=range]').forEach(function(inp){
+    inp.addEventListener("input",function(){
+      var id=inp.getAttribute("data-area"); val[id]=Number(inp.value); document.getElementById("n-"+id).textContent=inp.value;
+      document.getElementById("radar-v").innerHTML=radar(val);
+    });
+  });
+  document.getElementById("f-rueda").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var er=document.getElementById("r-error"), b=document.getElementById("r-guardar");
+    var prio=document.getElementById("r-prio").value;
+    if(!prio){er.textContent="Elige el área que quieres mover primero.";return;}
+    b.disabled=true;b.textContent="Guardando…";er.textContent="";
+    var fila={user_id:st.perfil.id,momento:"inicio",puntajes:val,prioridad:prio,actualizado:new Date().toISOString(),
+      reflexion:{freno:document.getElementById("r-freno").value.trim(),suenio:document.getElementById("r-suenio").value.trim(),paso:document.getElementById("r-paso").value.trim()}};
+    var res=await sb.from("rueda_vida").upsert(fila,{onConflict:"user_id,momento"}).select().single();
+    if(res.error){b.disabled=false;b.textContent="Guardar mi rueda";er.textContent="No pudimos guardarla. Inténtalo de nuevo.";return;}
+    st.rueda=res.data; aviso("Tu rueda quedó guardada"); vistaRueda(false); window.scrollTo(0,0);
+  });
+}
+
+/* ===== Administración ===== */
+async function vistaAdmin(pestana){
+  pestana=pestana||"contenidos";
+  app.innerHTML=barra("admin")+'<main><div class="c"><p class="cargando">Cargando…</p></div></main>'; enganchar();
+  var d=await Promise.all([
+    sb.from("perfiles").select("*").order("creado"),
+    sb.from("rueda_vida").select("*").eq("momento","inicio"),
+    sb.from("progreso").select("user_id,contenido_id"),
+    sb.from("contenidos").select("*").order("taller",{nullsFirst:true}).order("orden").order("creado")
+  ]);
+  var perf=d[0].data||[], ruedas=d[1].data||[], prog=d[2].data||[], cont=d[3].data||[];
+  var porUser={}; ruedas.forEach(function(x){porUser[x.user_id]=x;});
+  var cuenta={}; prog.forEach(function(x){cuenta[x.user_id]=(cuenta[x.user_id]||0)+1;});
+  var part=perf.filter(function(x){return x.rol!=="admin";});
+  var conRueda=part.filter(function(x){return porUser[x.id];}).length;
+
+  var cuerpo="";
+  if(pestana==="contenidos"){
+    var optT='<option value="">Para todo el programa</option>'+TALLERES.map(function(t){return '<option value="'+t.n+'">Taller '+t.n+' · '+esc(t.nombre)+'</option>';}).join("");
+    var optTipo=Object.keys(TIPOS).map(function(k){return '<option value="'+k+'">'+TIPOS[k]+'</option>';}).join("");
+    var filas=cont.map(function(c){
+      var t=c.taller?('Taller '+c.taller):'General';
+      return '<tr><td>'+esc(t)+'</td><td>'+esc(TIPOS[c.tipo]||c.tipo)+'</td><td><b>'+esc(c.titulo)+'</b>'+(c.url?'<br><a href="'+esc(seguro(c.url))+'" target="_blank" rel="noopener">enlace</a>':'')+'</td>'+
+        '<td><button class="boton chico '+(c.visible?'':'linea')+'" data-vis="'+c.id+'" data-v="'+(c.visible?1:0)+'" type="button">'+(c.visible?'Visible':'Oculto')+'</button></td>'+
+        '<td><button class="boton linea chico" data-del="'+c.id+'" type="button">Borrar</button></td></tr>';
+    }).join("");
+    cuerpo='<h2 class="seccion">Agregar contenido</h2><p class="sub-seccion">Pega el enlace de la grabación (Zoom, YouTube, Drive…), la lectura o la actividad. Queda oculto hasta que lo hagas visible.</p>'+
+      '<form id="f-cont"><div class="form-cont">'+
+      '<div class="campo"><label for="c-taller">Taller</label><select id="c-taller">'+optT+'</select></div>'+
+      '<div class="campo"><label for="c-tipo">Tipo</label><select id="c-tipo">'+optTipo+'</select></div>'+
+      '<div class="campo ancho"><label for="c-titulo">Título</label><input id="c-titulo" required></div>'+
+      '<div class="campo ancho"><label for="c-desc">Descripción (opcional)</label><textarea id="c-desc"></textarea></div>'+
+      '<div class="campo ancho"><label for="c-url">Enlace (opcional)</label><input id="c-url" type="url" placeholder="https://"></div>'+
+      '<div class="campo"><label for="c-orden">Orden dentro del taller</label><input id="c-orden" type="number" value="1" min="0"></div>'+
+      '<div class="campo"><label for="c-vis">¿Visible para las participantes?</label><select id="c-vis"><option value="0">No, por ahora oculto</option><option value="1">Sí, visible</option></select></div>'+
+      '</div><button class="boton" type="submit">Agregar</button><div class="error" id="c-error" role="alert"></div></form>'+
+      '<h2 class="seccion" style="margin-top:46px">Contenidos cargados</h2>'+
+      (cont.length?'<div class="tabla-wrap"><table class="tabla"><thead><tr><th>Taller</th><th>Tipo</th><th>Título</th><th>Estado</th><th></th></tr></thead><tbody>'+filas+'</tbody></table></div>':'<p class="vacio">Todavía no hay contenidos.</p>');
+  } else {
+    var filasP=part.map(function(x){
+      var r=porUser[x.id];
+      return '<tr><td><b>'+esc(x.nombre||"—")+'</b></td><td>'+esc(x.email)+'</td>'+
+        '<td>'+(r?'<span class="pill on">Hecha</span>':'<span class="pill">Pendiente</span>')+'</td>'+
+        '<td>'+(r?esc((AREAS.filter(function(a){return a.id===r.prioridad;})[0]||{}).nombre||""):'')+'</td>'+
+        '<td>'+(cuenta[x.id]||0)+'</td>'+
+        '<td>'+(x.debe_cambiar_clave?'<span class="pill">Aún con clave inicial</span>':'<span class="pill on">Clave propia</span>')+'</td></tr>';
+    }).join("");
+    cuerpo='<h2 class="seccion">Participantes</h2><p class="sub-seccion">'+part.length+' en la academia · '+conRueda+' con la rueda de la vida hecha.</p>'+
+      (part.length?'<div class="tabla-wrap"><table class="tabla"><thead><tr><th>Nombre</th><th>Correo</th><th>Rueda</th><th>Quiere mover primero</th><th>Materiales hechos</th><th>Acceso</th></tr></thead><tbody>'+filasP+'</tbody></table></div>':'<p class="vacio">Aún no hay participantes.</p>');
+  }
+  app.innerHTML=barra("admin")+'<main><div class="c"><div class="saludo"><span class="etq">Administración</span><h1>Tu academia</h1></div>'+
+    '<div class="pestanas"><button type="button" data-p="contenidos" aria-pressed="'+(pestana==="contenidos")+'">Contenidos</button><button type="button" data-p="part" aria-pressed="'+(pestana==="part")+'">Participantes</button></div>'+cuerpo+'</div></main>';
+  enganchar();
+  app.querySelectorAll("[data-p]").forEach(function(b){b.addEventListener("click",function(){vistaAdmin(b.getAttribute("data-p"));});});
+  var f=document.getElementById("f-cont");
+  if(f){
+    f.addEventListener("submit",async function(e){
+      e.preventDefault(); var er=document.getElementById("c-error"); er.textContent="";
+      var titulo=document.getElementById("c-titulo").value.trim(), url=document.getElementById("c-url").value.trim();
+      if(!titulo){er.textContent="Escribe un título.";return;}
+      if(url&&!seguro(url)){er.textContent="El enlace debe empezar por https://";return;}
+      var t=document.getElementById("c-taller").value;
+      var res=await sb.from("contenidos").insert({taller:t?Number(t):null,tipo:document.getElementById("c-tipo").value,titulo:titulo,descripcion:document.getElementById("c-desc").value.trim()||null,url:url||null,orden:Number(document.getElementById("c-orden").value)||0,visible:document.getElementById("c-vis").value==="1"});
+      if(res.error){er.textContent="No se pudo guardar: "+res.error.message;return;}
+      aviso("Contenido agregado"); vistaAdmin("contenidos");
+    });
+    app.querySelectorAll("[data-vis]").forEach(function(b){b.addEventListener("click",async function(){
+      var nuevo=b.getAttribute("data-v")!=="1"; var res=await sb.from("contenidos").update({visible:nuevo}).eq("id",b.getAttribute("data-vis"));
+      if(res.error){aviso("No se pudo cambiar");return;} vistaAdmin("contenidos");});});
+    app.querySelectorAll("[data-del]").forEach(function(b){b.addEventListener("click",async function(){
+      if(b.getAttribute("data-sure")!=="1"){b.setAttribute("data-sure","1");b.textContent="¿Seguro? Toca otra vez";return;}
+      var res=await sb.from("contenidos").delete().eq("id",b.getAttribute("data-del"));
+      if(res.error){aviso("No se pudo borrar");return;} vistaAdmin("contenidos");});});
+  }
+}
+
+/* ===== Arranque y navegación ===== */
+async function ruta(){
+  if(!st.perfil) return;
+  if(st.perfil.debe_cambiar_clave){vistaCambioClave();return;}
+  var h=(location.hash||"#inicio").replace("#","");
+  if(h==="rueda") vistaRueda(false);
+  else if(h==="admin"&&st.perfil.rol==="admin") vistaAdmin();
+  else vistaInicio();
+  window.scrollTo(0,0);
+}
+async function iniciar(){
+  var s=await sb.auth.getSession();
+  if(!s.data.session){vistaAcceso();return;}
+  try{
+    st.perfil=await cargarPerfil(s.data.session.user);
+    if(!st.perfil){await sb.auth.signOut();vistaAcceso("Tu correo no está en la lista de la academia. Escríbele a Mariale.");return;}
+    await cargarTodo();
+  }catch(e){await sb.auth.signOut();vistaAcceso("No pudimos cargar tu cuenta. Inténtalo de nuevo.");return;}
+  ruta();
+}
+window.addEventListener("hashchange",ruta);
+iniciar();
+})();
+</script>
+</body>
+</html>
