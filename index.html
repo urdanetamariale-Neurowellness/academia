@@ -342,7 +342,7 @@ var TALLERES = [
 /* Zonas horarias: cada persona ve solo la suya. Las horas se calculan con la zona, no están escritas a mano */
 var ZONAS = [
   {k:"colombia",  id:"America/Bogota",   nombre:"Colombia"},
-  {k:"miami",     id:"America/New_York", nombre:"Miami"},
+  {k:"miami",     id:"America/New_York", nombre:"EE. UU. (Este)"},
   {k:"venezuela", id:"America/Caracas",  nombre:"Venezuela"},
   {k:"espana",    id:"Europe/Madrid",    nombre:"España"},
   {k:"otro",      id:null,               nombre:"Otro país"}
@@ -481,6 +481,13 @@ async function cargarPerfil(user){
 }
 async function cargarTodo(){
   var u = st.perfil.id;
+  /* El país viene de la inscripción: si aún no está en el perfil, se toma de ahí y no se le pregunta a la persona */
+  if(!st.perfil.pais){
+    try{
+      var pc=await sb.from("pais_por_correo").select("pais").maybeSingle();
+      if(pc.data&&pc.data.pais){st.perfil.pais=pc.data.pais;sb.from("perfiles").update({pais:pc.data.pais}).eq("id",u).then(function(){});}
+    }catch(e){}
+  }
   var a = await Promise.all([
     sb.from("rueda_vida").select("*").eq("user_id",u).eq("momento","inicio").maybeSingle(),
     sb.from("contenidos").select("*").order("taller",{nullsFirst:true}).order("orden").order("creado"),
