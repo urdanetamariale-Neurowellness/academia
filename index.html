@@ -1245,7 +1245,7 @@ function raizJ(w){
   for(var i=0;i<sufs.length;i++){var s=sufs[i]; if(w.length-s.length>=4&&w.slice(-s.length)===s) return w.slice(0,-s.length);}
   return w;
 }
-function tokensJ(s){return normJ(s).split(" ").filter(function(w){return w&&!PARO_J[w];}).map(function(w){return raizJ(w).replace(/ie/g,"e");});}
+function tokensJ(s){return normJ(s).split(" ").filter(function(w){return w&&!PARO_J[w];}).map(function(w){return raizJ(w.replace(/ie/g,"e"));});}
 function pareceJ(a,b){
   if(!a.length||!b.length) return false;
   function igual(x,y){
