@@ -1239,14 +1239,40 @@ function estadoJohari(){
   var d=j.datos; var algo=(d.fort||[]).some(function(x){return x;})||(d.otros||[]).some(function(o){return o.fort||o.ej;});
   return algo?"En curso":"Por hacer";
 }
+var PARO_J={de:1,la:1,el:1,los:1,las:1,para:1,y:1,con:1,en:1,un:1,una:1,mi:1,ser:1,muy:1,a:1,por:1,que:1,lo:1};
+function raizJ(w){
+  var sufs=["amiento","imiento","idades","idad","ismo","ancia","encia","mente","ante","ente","ador","adora","ivo","iva","ico","ica","oso","osa","ado","ada","ion","ura","dad","or","ora","es","al","ia","io","s","o","a"];
+  for(var i=0;i<sufs.length;i++){var s=sufs[i]; if(w.length-s.length>=4&&w.slice(-s.length)===s) return w.slice(0,-s.length);}
+  return w;
+}
+function tokensJ(s){return normJ(s).split(" ").filter(function(w){return w&&!PARO_J[w];}).map(function(w){return raizJ(w).replace(/ie/g,"e");});}
+function pareceJ(a,b){
+  if(!a.length||!b.length) return false;
+  function igual(x,y){
+    if(x===y) return true;
+    var n=Math.min(x.length,y.length); if(n<4) return false;
+    var i=0; while(i<n&&x[i]===y[i]) i++;
+    return i>=Math.max(4,Math.ceil(n*0.75));
+  }
+  var c=a.length<=b.length?a:b, l=a.length<=b.length?b:a;
+  return c.every(function(x){return l.some(function(y){return igual(x,y);});});
+}
 function ventanaJohari(d){
-  var propias={}, otras={}, nombres={};
-  (d.fort||[]).forEach(function(f){var k=normJ(f); if(k){propias[k]=1;nombres[k]=nombres[k]||f.trim();}});
-  (d.otros||[]).forEach(function(o){partirJ(o.fort).forEach(function(f){var k=normJ(f); if(k){otras[k]=1;nombres[k]=nombres[k]||f;}});});
-  var keys=Object.keys(nombres), res={abierta:[],ciega:[],oculta:[]};
-  keys.forEach(function(k){
-    var c=(d.clas||{})[k]||(propias[k]&&otras[k]?"abierta":(propias[k]?"oculta":"ciega"));
-    res[c].push({k:k,n:nombres[k]});
+  var items=[];
+  (d.fort||[]).forEach(function(f){var k=normJ(f); if(k) items.push({n:f.trim(),k:k,tk:tokensJ(f),o:"p"});});
+  (d.otros||[]).forEach(function(o){partirJ(o.fort).forEach(function(f){var k=normJ(f); if(k) items.push({n:f,k:k,tk:tokensJ(f),o:"o"});});});
+  var grupos=[];
+  items.forEach(function(it){
+    var g=null; for(var i=0;i<grupos.length;i++){ if(grupos[i].k===it.k||pareceJ(grupos[i].tk,it.tk)){g=grupos[i];break;} }
+    if(!g){g={k:it.k,n:it.n,tk:it.tk,p:false,o:false,vars:[]};grupos.push(g);}
+    if(it.o==="p"){g.p=true;g.n=it.n;} else g.o=true;
+    if(g.vars.indexOf(it.n)<0) g.vars.push(it.n);
+  });
+  var res={abierta:[],ciega:[],oculta:[]};
+  grupos.forEach(function(g){
+    var c=(d.clas||{})[g.k]||(g.p&&g.o?"abierta":(g.p?"oculta":"ciega"));
+    var nom=g.vars.length>1?g.vars.filter(function(v,i,a){return a.map(normJ).indexOf(normJ(v))===i;}).join(" / "):g.n;
+    res[c].push({k:g.k,n:nom});
   });
   return res;
 }
