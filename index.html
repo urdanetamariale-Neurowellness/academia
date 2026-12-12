@@ -326,19 +326,21 @@ details.dom[open] summary::after{content:"–"}
 .contacto .acc a.boton svg{width:20px;height:20px;flex:none}
 .contacto .enl{font-weight:700;color:var(--malva-t);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .contacto .dir{font-size:.92rem;color:var(--gris);margin-top:14px}
-.pdf-cred{display:none}
+.pdf-cred,.pie-pdf{display:none}
 .bar-pdf{display:flex;justify-content:flex-end;margin:6px 0 4px}
 @media print{
- @page{margin:16mm 14mm}
+ @page{margin:0}
+ main{padding:16mm 14mm 22mm}
+ .pie-pdf{display:block!important;position:fixed;left:0;right:0;bottom:0;padding:6mm 14mm;font-size:.8rem;color:var(--gris);text-align:center;border-top:1px solid var(--linea);background:#fff}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body{background:#fff!important}
  .barra,.banda-prev,.no-print,.hero-r img,details.resp,.bar-pdf{display:none!important}
  .hero-r{display:block!important;margin-bottom:6px}
  .pdf-cred{display:block;border-bottom:2px solid var(--malva);padding-bottom:10px;margin-bottom:18px;font-size:.88rem;color:var(--gris)}
  .pdf-cred b{color:var(--noche);font-size:1rem}
- .lec,.obj,.inf p,.contacto{break-inside:avoid}
+ .lec,.obj,.inf p{break-inside:avoid}
+ .contacto{break-inside:avoid;break-before:page}
  .inf,.lec-c,.etq,h2.seccion,.lec-t{break-after:avoid}
- .contacto .boton{background:none!important;color:var(--noche)!important;padding:0!important;border-radius:0;font-weight:700}
  a{text-decoration:none;color:inherit}
 }
 </style>
@@ -1048,12 +1050,14 @@ function vistaCierre(){
 function iconoWA(){return '';}
 function bloqueContacto(){
   var msg=encodeURIComponent("Hola Mariale, te escribo desde la academia Diseña tu 2027.");
-  return '<section class="contacto"><span class="etq">Conecta conmigo</span><h2 class="seccion">Si quieres seguir el camino</h2>'+
-    '<p>Si algo de lo que viste te movió y quieres conversarlo, o te interesa trabajar conmigo más allá de este programa, escríbeme. También encuentras mi trabajo, mis programas y mis contenidos en mi web y en Instagram.</p>'+
-    '<div class="acc"><a class="boton" href="https://wa.me/34603777334?text='+msg+'" target="_blank" rel="noopener">'+iconoWA()+'Escríbeme por WhatsApp</a>'+
-    '<a class="enl" href="https://neurowellnesslearning.com/" target="_blank" rel="noopener">Visitar neurowellnesslearning.com</a>'+
+  return '<section class="contacto"><span class="etq">Conecta conmigo</span><h2 class="seccion">Cómo puedo acompañarte</h2>'+
+    '<p>Si lo que viste en tu rueda te hizo ruido y quieres entenderlo mejor, puedo ayudarte a conversarlo y a convertirlo en decisiones concretas para 2027.</p>'+
+    '<p>Si tienes un equipo o una organización y quieres llevar este tipo de trabajo allí, diseño experiencias de aprendizaje a la medida: talleres, charlas y programas de liderazgo, desarrollo comercial y formación de formadores.</p>'+
+    '<p>Cuéntame qué necesitas y vemos juntas o juntos cuál es el mejor siguiente paso.</p>'+
+    '<div class="acc"><a class="boton" href="https://wa.me/34603777334?text='+msg+'" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>'+
+    '<a class="enl" href="https://neurowellnesslearning.com/" target="_blank" rel="noopener">neurowellnesslearning.com</a>'+
     '<a class="enl" href="https://www.instagram.com/marialeurdaneta.es/" target="_blank" rel="noopener">Instagram @marialeurdaneta.es</a></div>'+
-    '<p class="dir">WhatsApp +34 603 777 334 · neurowellnesslearning.com · Instagram @marialeurdaneta.es</p></section>';
+    '<p class="dir">WhatsApp +34 603 777 334</p></section>';
 }
 function creditosPDF(fecha){
   var n=(st.perfil&&st.perfil.nombre)||"";
@@ -1063,7 +1067,7 @@ function vistaResultados(){
   var r=st.rueda, T=evalTodo(st.test.R), suenio=(st.test.refl||{}).suenio||"";
   if(!T.completo){st.test.paso=primeraIncompleta(st.test.R);return vistaRueda(true);}
   var fecha=new Date(r.actualizado||r.creado).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
-  app.innerHTML=barra("rueda")+'<main><div class="c">'+creditosPDF(fecha)+'<div class="saludo hero-r"><div><span class="etq">Punto de partida · '+esc(fecha)+'</span><h1>Tu rueda de la vida</h1>'+
+  app.innerHTML=barra("rueda")+'<main><div class="pie-pdf">NeuroWellness Learning · María Alejandra Urdaneta · neurowellnesslearning.com</div><div class="c">'+creditosPDF(fecha)+'<div class="saludo hero-r"><div><span class="etq">Punto de partida · '+esc(fecha)+'</span><h1>Tu rueda de la vida</h1>'+
     '<p>Mírala con calma. Primero el mapa, y más abajo la lectura de lo que muestra.</p></div><img src="assets/ilus-foco.jpg" alt="" loading="lazy"></div>'+
     '<div class="bar-pdf"><button type="button" class="boton claro" id="bajar-pdf">Descargar mi informe en PDF</button></div>'+
     informeHTML(T,r.prioridad,suenio)+
