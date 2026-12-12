@@ -1,0 +1,46 @@
+/* Estilo de la lectura de cada sesión (página del taller y PDF). */
+.lc,.lc-ban,.lc-pie{--noche:#14233A;--malva:#9B6D80;--malva-t:#7E5467;--blush-2:#F3E1DF;--coral:#D99A8F;--marfil:#F5F1EC;--gris:#5A6475;--linea:#E3D8D0;--azul:#2F5E8E}
+.lc{max-width:760px;font-size:16px;line-height:1.6;color:var(--noche)}
+.lc p{margin:0 0 12px}
+.lc-s{margin:0 0 6px}
+.lc-t{display:flex;align-items:center;gap:12px;margin:30px 0 12px;font-size:1.5rem;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:var(--noche);break-after:avoid}
+.lc-t.sin::before{content:"";width:5px;height:1.5em;border-radius:3px;background:var(--coral);flex:none}
+.lc-n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--malva);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800}
+.lc-h{margin:20px 0 8px;font-size:1.05rem;font-weight:800;color:var(--malva-t);break-after:avoid}
+.lc-ul,.lc-ol{margin:0 0 14px;padding-left:22px}
+.lc-ul li,.lc-ol li{margin:0 0 7px;padding-left:2px}
+.lc-ul li::marker{color:var(--coral)}
+.lc-ol li::marker{color:var(--malva-t);font-weight:800}
+.lc b{font-weight:700}
+.lc-caja{border-radius:16px;padding:14px 18px;margin:16px 0;border:1px solid var(--linea);break-inside:avoid}
+.lc-caja p{margin:0}
+.lc-caja.crema{background:#FBF0E8;border-color:#EFD7C7}
+.lc-caja.azul{background:#EEF4FA;border-color:#CFE0F0}
+.lc-tabla{margin:16px 0;border-radius:16px;overflow:hidden;border:1px solid var(--linea);break-inside:avoid}
+.lc-tabla table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+.lc-tabla th{background:var(--noche);color:#fff;text-align:left;padding:10px 14px;font-weight:700}
+.lc-tabla td{padding:11px 14px;vertical-align:top;border-top:1px solid var(--linea)}
+.lc-tabla tr:nth-child(even) td{background:#FAF7F4}
+.lc-tabla td.k{font-weight:800;color:var(--malva-t);width:22%}
+.lc-tareas{background:var(--blush-2);border-radius:20px;padding:6px 22px 14px;margin:30px 0;border:1px solid #E9C8C8;break-inside:avoid}
+.lc-tareas .lc-t{margin-top:18px}
+.lc-pensar{background:linear-gradient(135deg,#FCE9D8,#F8D9BE);border-radius:20px;padding:6px 22px 12px;margin:24px 0;break-inside:avoid}
+.lc-pensar .lc-t{margin-top:18px}
+.lc-nota{background:#F2F4F8;border-radius:14px;padding:12px 16px;margin:24px 0 0;font-size:.85rem;color:var(--gris);break-inside:avoid}
+.lc-nota p{margin:0}
+/* cabecera del PDF */
+
+.lc-ban{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:30px;align-items:center;margin:0 0 20px;padding-bottom:20px;border-bottom:1px solid var(--linea)}
+.lc-ban .logos{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.lc-ban .logos img.n5{height:64px;border-radius:10px;display:block}
+.lc-ban .logos img.nw{height:56px;display:block}
+.lc-ban .logos i{width:1px;height:36px;background:var(--linea)}
+.lc-ban .pill{display:inline-block;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:5px 15px;font-weight:600;font-size:.82rem;color:var(--noche)}
+.lc-ban h1{margin:14px 0 0;font-size:3.4rem;line-height:.95;font-weight:800;letter-spacing:-.03em;color:var(--noche)}
+.lc-ban h2{margin:6px 0 12px;font-size:1.38rem;font-weight:800;letter-spacing:-.02em;color:var(--malva-t);line-height:1.12}
+.lc-ban .baj{margin:0 0 14px;color:var(--gris);line-height:1.45;font-size:.95rem}
+.lc-ban .etq{display:inline-block;border-left:3px solid var(--coral);padding:2px 0 2px 10px;font-weight:600;font-size:.82rem;color:var(--malva-t)}
+.lc-ban .ill{width:270px;height:270px;object-fit:cover;border-radius:28px;display:block}
+.lc-cred{font-size:.82rem;color:var(--gris);margin:-8px 0 18px}
+.lc-pie{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--linea);font-size:.82rem;color:var(--gris);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:640px){.lc-t{font-size:1.25rem}}

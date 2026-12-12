@@ -381,6 +381,7 @@ details.dom[open] summary::after{content:"–"}
 <div id="aviso" class="aviso-flota" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<link rel="stylesheet" href="lectura.css">
 <script src="rueda-datos.js"></script>
 <script src="rueda-mirada.js"></script>
 <script src="rueda-lectura.js"></script>
@@ -1374,15 +1375,15 @@ async function vistaTaller(n){
   await cargarJohari();
   var R=(window.RESUMENES||{})[n], r=st.rueda, e=estadoTaller(t);
   var res;
-  if(R){
-    res='<div class="res">'+(R.intro?'<p>'+esc(R.intro)+'</p>':'')+(R.bloques||[]).map(function(b){return '<h3>'+esc(b.t)+'</h3>'+(b.p||[]).map(function(x){return '<p>'+esc(x)+'</p>';}).join("");}).join("")+(R.cierre?'<p><b>'+esc(R.cierre)+'</b></p>':'')+'</div>';
+  if(R&&window.lecturaHTML){
+    res=window.lecturaHTML(R)+(R.pdf?'<p style="margin-top:18px"><a class="boton" href="'+esc(R.pdf)+'" target="_blank" rel="noopener" download>Descargar la lectura en PDF</a></p>':'');
   } else {
-    res='<p class="sub">El resumen de la sesión aparecerá aquí después del taller, con lo que trabajamos juntas y juntos.</p>';
+    res='<p class="sub">La lectura de la sesión aparecerá aquí después del taller, con lo que trabajamos juntas y juntos.</p>';
   }
   var rd=r&&r.completa, ej=estadoJohari();
   app.innerHTML=barra("inicio")+'<main><div class="c">'+
     '<section class="hero"><div class="hero-t"><p><a href="#inicio">← Volver al inicio</a></p><span class="etq">Taller '+t.n+' · '+esc(e.t)+'</span><h1>'+esc(t.nombre)+'</h1><p>'+esc(t.fecha)+'</p></div></section>'+
-    grabacionHTML(n)+'<section class="inf"><span class="etq">Lo que trabajamos</span><h2 class="seccion">Resumen de la sesión</h2>'+res+'</section>'+
+    grabacionHTML(n)+'<section class="inf"><span class="etq">Lo que trabajamos</span><h2 class="seccion">Lectura de la sesión</h2>'+res+'</section>'+
     '<section class="inf"><span class="etq">Para después del taller</span><h2 class="seccion">Tus tareas</h2>'+
     '<div class="paso'+(rd?' hecho':'')+'"><div><span class="estado-t">'+(rd?'Completada':(r&&r.avance?'En curso':'Por hacer'))+'</span><h2>1 · Tu rueda de la vida</h2><p>Complétala con calma, valorando cuánto te satisface cada área y cuánto te importa. Equilibrio no es tener todo al 100 %.</p></div><a class="boton'+(rd?'':' claro')+'" href="#rueda">'+(rd?'Ver mi rueda':(r&&r.avance?'Continuar':'Empezar'))+'</a></div>'+
     '<div class="paso'+(ej==="Completada"?' hecho':'')+'" style="margin-top:14px"><div><span class="estado-t">'+ej+'</span><h2>2 · Tu ventana de Johari</h2><p>Parte de tu inventario de fortalezas y contrástalo con dos o tres personas de confianza. Puedes completarla en línea y descargarla en PDF.</p></div><a class="boton'+(ej==="Completada"?'':' claro')+'" href="#johari">'+(ej==="Por hacer"?'Empezar':(ej==="Completada"?'Ver mi ventana':'Continuar'))+'</a></div>'+
