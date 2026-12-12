@@ -1224,7 +1224,7 @@ async function cargarJohari(){
   try{r=await sb.from("johari").select("datos,completa").eq("user_id",uid).maybeSingle();}catch(e){r={error:e};}
   if(r&&!r.error&&r.data) st.joh={datos:r.data.datos||{},completa:!!r.data.completa,local:false};
   else st.joh={datos:loc||{},completa:false,local:!!(r&&r.error)};
-  var d=st.joh.datos; d.fort=d.fort||[]; while(d.fort.length<8)d.fort.push(""); d.elegidas=d.elegidas||[]; d.banco=d.banco||{}; d.otros=d.otros||[]; while(d.otros.length<3)d.otros.push({quien:"",fort:"",ej:""}); d.clas=d.clas||{}; d.desc=d.desc||""; d.llevo=d.llevo||"";
+  var d=st.joh.datos; d.fort=d.fort||[]; while(d.fort.length<8)d.fort.push(""); d.elegidas=d.elegidas||[]; d.banco=d.banco||{}; d.otros=d.otros||[]; while(d.otros.length<3)d.otros.push({quien:"",fort:"",ej:""}); d.clas=d.clas||{}; d.desc=d.desc||""; d.sit=d.sit||d.desc; d.exp=d.exp||""; d.llevo=d.llevo||"";
 }
 async function guardarJohari(){
   var uid=st.perfil.id, j=st.joh;
@@ -1283,7 +1283,12 @@ function ventanaHTML(d){
     '<div><h4>Área abierta</h4><small>Yo la reconozco y otras personas también</small>'+li(v.abierta)+'</div>'+
     '<div><h4>Área ciega</h4><small>Otras personas la ven y yo no lo había reconocido</small>'+li(v.ciega)+'</div>'+
     '<div><h4>Área oculta</h4><small>La reconozco y otras personas aún no la conocen</small>'+li(v.oculta)+'</div>'+
-    '<div><h4>Área desconocida</h4><small>Aún no la conocemos ni yo ni otras personas</small>'+(d.desc?'<p style="margin:0">'+esc(d.desc)+'</p>':'<p class="vacio" style="margin:0">Se queda abierta al aprendizaje.</p>')+'</div></div>';
+    '<div><h4>Área desconocida</h4><small>Aún no la conocemos ni yo ni otras personas</small>'+desconocidaHTML(d)+'</div></div>';
+}
+function desconocidaHTML(d){
+  var s=(d.sit||d.desc||"").trim(), e=(d.exp||"").trim();
+  if(!s&&!e) return '<p class="vacio" style="margin:0">Se queda abierta al aprendizaje: se descubre viviendo situaciones nuevas.</p>';
+  return (s?'<p style="margin:0 0 8px"><b>Por explorar:</b> '+esc(s)+'</p>':'')+(e?'<p style="margin:0"><b>Experimento 2027:</b> '+esc(e)+'</p>':'');
 }
 function bancoHTML(d){
   var el=(d.elegidas||[]).filter(function(i){return (d.fort[i]||"").trim();});
@@ -1322,7 +1327,9 @@ async function vistaJohari(){
     '<section class="no-print"><span class="etq">2 de 4</span><h2 class="seccion">Tu banco personal de recursos</h2><p class="sub">Para cada una de tus tres fortalezas: una evidencia concreta de cómo la mostraste y cómo puedes movilizarla en 2027. Por ejemplo: curiosidad; busqué una alternativa cuando algo no funcionó; probaré distintas estrategias para aprender inglés.</p><div id="banco">'+bancoHTML(d)+'</div></section>'+
     '<section class="no-print"><span class="etq">3 de 4</span><h2 class="seccion">La mirada de otras personas</h2><p class="sub">Anota lo que cada persona te dijo. Si todavía no has hablado con ellas, puedes volver cuando lo hayas hecho.</p>'+otr+'</section>'+
     '<section class="no-print"><span class="etq">4 de 4</span><h2 class="seccion">Tu ventana</h2><p class="sub">Se arma con lo que escribiste. Lo que no se ve ni por ti ni por otras personas no se rellena inventando: queda abierto al aprendizaje.</p><div id="vent">'+ventanaHTML(d)+'</div><div id="ajuste">'+ajusteHTML(d)+'</div>'+
-    '<label class="l" for="desc">¿Qué te gustaría descubrir de ti? (opcional)</label><textarea id="desc" maxlength="600">'+esc(d.desc)+'</textarea>'+
+    '<p class="sub" style="margin-top:22px">El área desconocida no se rellena: se va descubriendo al vivir situaciones nuevas y al recibir feedback. Por eso, en vez de completarla, defines cómo vas a explorarla.</p>'+
+    '<label class="l" for="sit">¿Qué situación nueva podría mostrarme algo de mí que todavía no sé?</label><textarea id="sit" maxlength="600">'+esc(d.sit||d.desc||"")+'</textarea>'+
+    '<label class="l" for="exp">¿Qué pequeño experimento voy a probar en 2027?</label><textarea id="exp" maxlength="600" placeholder="Por ejemplo: liderar algo, pedir feedback sobre algo nuevo, aprender una habilidad">'+esc(d.exp||"")+'</textarea>'+
     '<label class="l" for="llevo">Al comparar ambas miradas, ¿qué te llevas?</label><textarea id="llevo" maxlength="600">'+esc(d.llevo)+'</textarea>'+
     '<div class="acc2"><button type="button" class="boton" id="jo-ok">'+(st.joh.completa?'Marcada como completada':'Marcar como completada')+'</button><button type="button" class="boton claro" id="jo-pdf">Descargar en PDF</button><span id="jo-nota" class="sub" role="status">'+(st.joh.local?'Por ahora se guarda en este dispositivo.':'')+'</span></div></section>'+
     '<div class="solo-print" id="jo-print"></div></div></main>';
@@ -1338,7 +1345,8 @@ async function vistaJohari(){
   function enlazarBanco(){app.querySelectorAll("textarea[data-b]").forEach(function(x){x.addEventListener("input",function(){var i=x.getAttribute("data-b");d.banco[i]=d.banco[i]||{};d.banco[i][x.getAttribute("data-c")]=x.value;prog();});});}
   enlazarBanco();
   app.querySelectorAll("[data-o]").forEach(function(x){x.addEventListener("input",function(){d.otros[Number(x.getAttribute("data-o"))][x.getAttribute("data-c")]=x.value;refrescar();prog();});});
-  document.getElementById("desc").addEventListener("input",function(e){d.desc=e.target.value;refrescar();prog();});
+  document.getElementById("sit").addEventListener("input",function(e){d.sit=e.target.value;refrescar();prog();});
+  document.getElementById("exp").addEventListener("input",function(e){d.exp=e.target.value;refrescar();prog();});
   document.getElementById("llevo").addEventListener("input",function(e){d.llevo=e.target.value;prog();});
   document.getElementById("jo-ok").addEventListener("click",async function(e){st.joh.completa=true;e.target.textContent="Marcada como completada";await guardarJohari();aviso("Tu ventana quedó marcada como completada.");});
   document.getElementById("jo-pdf").addEventListener("click",function(){document.getElementById("jo-print").innerHTML=johariImpresion(d);var ant=document.title;document.title="Mi ventana de Johari · Diseña tu 2027";window.print();setTimeout(function(){document.title=ant;},1500);});
