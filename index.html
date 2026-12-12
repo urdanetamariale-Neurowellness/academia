@@ -370,6 +370,9 @@ details.dom[open] summary::after{content:"–"}
 .solo-print h3{margin:22px 0 6px;break-after:avoid}
 .solo-print p{margin:0 0 10px}
 @media print{.solo-print{display:block!important}}
+
+.video{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--r-l);overflow:hidden;background:var(--noche);margin:14px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
@@ -1353,6 +1356,18 @@ async function vistaJohari(){
 }
 
 /* ===== Página del taller ===== */
+function ytId(u){
+  u=String(u||"").trim(); var m=u.match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m?m[1]:"";
+}
+function grabacionHTML(n){
+  var c=st.contenidos.filter(function(x){return x.tipo==="grabacion"&&x.taller===n&&(x.visible||(st.perfil.rol==="admin"&&!st.preview));})[0];
+  var url=(c&&c.url)||((window.GRABACIONES||{})[n])||"", id=ytId(url);
+  if(!id) return '<section class="inf"><span class="etq">Para volver a verla</span><h2 class="seccion">Grabación de la sesión</h2><p class="sub">La grabación estará disponible aquí después del taller.</p></section>';
+  return '<section class="inf"><span class="etq">Para volver a verla</span><h2 class="seccion">Grabación de la sesión</h2>'+
+    '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Grabación del Taller '+n+'" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
+    '<p class="sub"><a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">Abrir en YouTube</a></p></section>';
+}
 async function vistaTaller(n){
   var t=TALLERES.filter(function(x){return x.n===n;})[0]; if(!t){vistaInicio();return;}
   app.innerHTML=barra("inicio")+'<main><div class="c"><p class="cargando">Cargando…</p></div></main>'; enganchar();
@@ -1367,7 +1382,7 @@ async function vistaTaller(n){
   var rd=r&&r.completa, ej=estadoJohari();
   app.innerHTML=barra("inicio")+'<main><div class="c">'+
     '<section class="hero"><div class="hero-t"><p><a href="#inicio">← Volver al inicio</a></p><span class="etq">Taller '+t.n+' · '+esc(e.t)+'</span><h1>'+esc(t.nombre)+'</h1><p>'+esc(t.fecha)+'</p></div></section>'+
-    '<section class="inf"><span class="etq">Lo que trabajamos</span><h2 class="seccion">Resumen de la sesión</h2>'+res+'</section>'+
+    grabacionHTML(n)+'<section class="inf"><span class="etq">Lo que trabajamos</span><h2 class="seccion">Resumen de la sesión</h2>'+res+'</section>'+
     '<section class="inf"><span class="etq">Para después del taller</span><h2 class="seccion">Tus tareas</h2>'+
     '<div class="paso'+(rd?' hecho':'')+'"><div><span class="estado-t">'+(rd?'Completada':(r&&r.avance?'En curso':'Por hacer'))+'</span><h2>1 · Tu rueda de la vida</h2><p>Complétala con calma, valorando cuánto te satisface cada área y cuánto te importa. Equilibrio no es tener todo al 100 %.</p></div><a class="boton'+(rd?'':' claro')+'" href="#rueda">'+(rd?'Ver mi rueda':(r&&r.avance?'Continuar':'Empezar'))+'</a></div>'+
     '<div class="paso'+(ej==="Completada"?' hecho':'')+'" style="margin-top:14px"><div><span class="estado-t">'+ej+'</span><h2>2 · Tu ventana de Johari</h2><p>Parte de tu inventario de fortalezas y contrástalo con dos o tres personas de confianza. Puedes completarla en línea y descargarla en PDF.</p></div><a class="boton'+(ej==="Completada"?'':' claro')+'" href="#johari">'+(ej==="Por hacer"?'Empezar':(ej==="Completada"?'Ver mi ventana':'Continuar'))+'</a></div>'+
