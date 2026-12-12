@@ -318,6 +318,29 @@ details.dom[open] summary::after{content:"–"}
   .horarios tr.prox th,.horarios tr.prox td{background:none;padding-left:0;border-radius:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.contacto{margin-top:44px;padding-top:28px;border-top:1px solid var(--linea)}
+.contacto h2{margin-bottom:10px}
+.contacto p{max-width:62ch;margin-bottom:16px}
+.contacto .acc{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.contacto .acc a.boton svg{width:20px;height:20px;flex:none}
+.contacto .enl{font-weight:700;color:var(--malva-t);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.contacto .dir{font-size:.92rem;color:var(--gris);margin-top:14px}
+.pdf-cred{display:none}
+.bar-pdf{display:flex;justify-content:flex-end;margin:6px 0 4px}
+@media print{
+ @page{margin:16mm 14mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff!important}
+ .barra,.banda-prev,.no-print,.hero-r img,details.resp,.bar-pdf{display:none!important}
+ .hero-r{display:block!important;margin-bottom:6px}
+ .pdf-cred{display:block;border-bottom:2px solid var(--malva);padding-bottom:10px;margin-bottom:18px;font-size:.88rem;color:var(--gris)}
+ .pdf-cred b{color:var(--noche);font-size:1rem}
+ .lec,.obj,.inf p,.contacto{break-inside:avoid}
+ .inf,.lec-c,.etq,h2.seccion,.lec-t{break-after:avoid}
+ .contacto .boton{background:none!important;color:var(--noche)!important;padding:0!important;border-radius:0;font-weight:700}
+ a{text-decoration:none;color:inherit}
+}
 </style>
 </head>
 <body>
@@ -747,7 +770,7 @@ function vistaInicio(){
       : '<div class="paso"><div><span class="etq">Primer paso</span><h2>'+(r&&r.avance?'Sigue con tu rueda de la vida':'Haz tu rueda de la vida')+'</h2><p>'+(r&&r.avance?('Llevas '+r.avance+' de 9 dimensiones. Se guarda cada vez que continúas.'):'Nueve dimensiones de tu vida, 8 preguntas en cada una. Calcula 15 a 20 minutos y puedes parar cuando quieras.')+'</p></div><a class="boton claro" href="#rueda">'+(r&&r.avance?'Continuar':'Empezar')+'</a></div>')+
     sesionesHTML()+
     '<section class="ruta"><span class="etq">Tu ruta de aprendizaje</span><h2 class="seccion">Cuatro talleres, un mismo camino</h2><p class="sub-seccion">Aquí verás en qué punto vas. Marca «Hecho» en cada actividad a medida que avances.</p><ol class="ruta-l">'+ruta+'</ol></section>'+
-    generales+
+    generales+bloqueContacto()+
   '</div></main>';
   enganchar();
   app.querySelectorAll("[data-zona]").forEach(function(b){b.addEventListener("click",async function(){
@@ -1022,16 +1045,33 @@ function vistaCierre(){
     st.test.refl.suenio=document.getElementById("k-sue").value.trim(); st.test.paso=null; vistaRueda();
   });
 }
+function iconoWA(){return '';}
+function bloqueContacto(){
+  var msg=encodeURIComponent("Hola Mariale, te escribo desde la academia Diseña tu 2027.");
+  return '<section class="contacto"><span class="etq">Conecta conmigo</span><h2 class="seccion">Si quieres seguir el camino</h2>'+
+    '<p>Si algo de lo que viste te movió y quieres conversarlo, o te interesa trabajar conmigo más allá de este programa, escríbeme. También encuentras mi trabajo, mis programas y mis contenidos en mi web y en Instagram.</p>'+
+    '<div class="acc"><a class="boton" href="https://wa.me/34603777334?text='+msg+'" target="_blank" rel="noopener">'+iconoWA()+'Escríbeme por WhatsApp</a>'+
+    '<a class="enl" href="https://neurowellnesslearning.com/" target="_blank" rel="noopener">Visitar neurowellnesslearning.com</a>'+
+    '<a class="enl" href="https://www.instagram.com/marialeurdaneta.es/" target="_blank" rel="noopener">Instagram @marialeurdaneta.es</a></div>'+
+    '<p class="dir">WhatsApp +34 603 777 334 · neurowellnesslearning.com · Instagram @marialeurdaneta.es</p></section>';
+}
+function creditosPDF(fecha){
+  var n=(st.perfil&&st.perfil.nombre)||"";
+  return '<div class="pdf-cred"><b>Diseña tu 2027 · Tu rueda de la vida</b><br>'+(n?'Informe de '+esc(n)+' · ':'')+esc(fecha)+'<br>Elaborado por María Alejandra Urdaneta · NeuroWellness Learning · neurowellnesslearning.com · Instagram @marialeurdaneta.es · WhatsApp +34 603 777 334</div>';
+}
 function vistaResultados(){
   var r=st.rueda, T=evalTodo(st.test.R), suenio=(st.test.refl||{}).suenio||"";
   if(!T.completo){st.test.paso=primeraIncompleta(st.test.R);return vistaRueda(true);}
   var fecha=new Date(r.actualizado||r.creado).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
-  app.innerHTML=barra("rueda")+'<main><div class="c"><div class="saludo hero-r"><div><span class="etq">Punto de partida · '+esc(fecha)+'</span><h1>Tu rueda de la vida</h1>'+
+  app.innerHTML=barra("rueda")+'<main><div class="c">'+creditosPDF(fecha)+'<div class="saludo hero-r"><div><span class="etq">Punto de partida · '+esc(fecha)+'</span><h1>Tu rueda de la vida</h1>'+
     '<p>Mírala con calma. Primero el mapa, y más abajo la lectura de lo que muestra.</p></div><img src="assets/ilus-foco.jpg" alt="" loading="lazy"></div>'+
+    '<div class="bar-pdf"><button type="button" class="boton claro" id="bajar-pdf">Descargar mi informe en PDF</button></div>'+
     informeHTML(T,r.prioridad,suenio)+
-    '<section class="inf"><span class="etq">Lo que sigue</span><h2 class="seccion">Llévala contigo a los talleres</h2><p>En cada encuentro vas a poder trabajar sobre lo que ves aquí. Si ya sabes cuál quieres mover, llega con esa dimensión en mente.</p><p style="margin-top:18px"><a class="boton" href="#inicio">Ir a mis talleres</a></p></section>'+
+    '<section class="inf no-print"><span class="etq">Lo que sigue</span><h2 class="seccion">Llévala contigo a los talleres</h2><p>En cada encuentro vas a poder trabajar sobre lo que ves aquí. Si ya sabes cuál quieres mover, llega con esa dimensión en mente.</p><p style="margin-top:18px"><a class="boton" href="#inicio">Ir a mis talleres</a></p></section>'+bloqueContacto()+
     '</div></main>';
-  enganchar(); window.scrollTo(0,0);
+  enganchar();
+  var bp=document.getElementById("bajar-pdf"); if(bp) bp.addEventListener("click",function(){var ant=document.title;document.title="Mi rueda de la vida · Diseña tu 2027";window.print();setTimeout(function(){document.title=ant;},1500);});
+  window.scrollTo(0,0);
 }
 async function vistaRueda(){
   if(!st.test){app.innerHTML=barra("rueda")+'<main><div class="c"><p class="cargando">Cargando…</p></div></main>';enganchar();await cargarRespuestas();}
