@@ -157,6 +157,10 @@ h2.seccion{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:6px}
 .alerta-b p{margin-top:10px}
 .conj{margin-bottom:22px}.conj h3{font-size:1.15rem;margin-bottom:6px}.conj p{color:var(--gris);max-width:62ch}
 .cita{font-style:italic;color:var(--malva-t);margin:8px 0 12px}
+.narr p{max-width:64ch;color:var(--noche);margin-bottom:14px}.resp{margin-top:6px}.resp summary{cursor:pointer;color:var(--gris);font-size:.88rem}.resp p{color:var(--gris)!important;font-size:.95rem}.lec-c{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--malva-t);margin:34px 0 6px}.lec{display:block;margin-bottom:30px}.lec-t{font-size:1.25rem;margin-bottom:8px}.lec-t span{color:var(--malva-t);font-weight:600;font-size:.95rem;margin-left:6px}.narr p.preg{color:var(--malva-t);font-style:italic}
+.dest{padding:14px 0;border-top:1px dashed var(--linea)}.dest small{color:var(--malva-t);font-weight:600}.preg{color:var(--noche);font-style:italic;max-width:62ch;margin-top:6px}.obs{padding-left:1.2em;max-width:62ch;color:var(--gris)}.obs li{margin-bottom:8px}.nota-m{color:var(--gris);font-size:.9rem;margin-top:14px;max-width:62ch}
+.obj{margin-bottom:22px}.obj h3{font-size:1.15rem;margin-bottom:6px}.obj h3 small{font-weight:600;color:var(--malva-t);font-size:.8rem}.obj ul{padding-left:1.1em;color:var(--gris);max-width:62ch}.obj li{margin-bottom:8px}
+.rq{list-style:none;padding:0;margin:0 0 6px;border-top:1px dashed var(--linea)}.rq li{display:grid;gap:2px;padding:9px 0;border-bottom:1px dashed var(--linea)}.rq-t{font-weight:700;color:var(--noche);font-size:.9rem}.rq-r{color:var(--gris)}.rq-h{margin:14px 0 6px}
 .paso7{padding:14px 0;border-top:1px dashed var(--linea)}.paso7 p{color:var(--gris);margin-top:4px;max-width:62ch}
 details.dom{border-top:1px solid var(--linea)}
 details.dom summary{display:flex;gap:14px;align-items:baseline;padding:16px 0;cursor:pointer;list-style:none}
@@ -323,6 +327,9 @@ details.dom[open] summary::after{content:"–"}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 <script src="rueda-datos.js"></script>
+<script src="rueda-mirada.js"></script>
+<script src="rueda-lectura.js"></script>
+<script src="rueda-interpretacion.js"></script>
 <script>
 (function(){
 "use strict";
@@ -388,6 +395,29 @@ var PASO7 = {
   trabajo:"Elige tus tres prioridades de la semana y bloquea una hora, sin interrupciones, para la primera.",
   pasatiempos:"Agenda dos horas esta semana para algo que hagas solo porque te gusta, y trátalas como una cita que no se cancela."
 };
+
+/* Plantillas de objetivos: puntos de partida para completar, no metas cerradas (borrador: revisar con criterio profesional) */
+var PLANTILLAS = {
+  cuerpo:["Caminar ___ minutos, ___ días por semana, a partir del ___.","Acostarme a las ___ durante ___ noches seguidas, empezando el ___.","Pedir cita para una revisión médica o un chequeo antes del ___."],
+  mente:["Dedicar ___ minutos cada ___ a escribir lo que pienso y siento, durante ___ semanas.","Hacer ___ pausas de ___ minutos al día sin pantalla, desde el ___.","Hablar con ___ sobre ___ antes del ___."],
+  espiritu:["Reservar ___ minutos, ___ veces por semana, para ___ (silencio, escritura, naturaleza, oración).","Escribir cada noche una cosa que me dio sentido hoy, durante ___ días.","Escribir en una página qué quiero que guíe mi 2027 y releerla cada ___."],
+  pareja_A:["Tener con ___ la conversación pendiente sobre ___ el día ___.","Reservar ___ horas a solas con mi pareja, ___ veces al mes, desde el ___.","Decirle a mi pareja algo que valoro de ella o él, ___ veces por semana, durante ___ semanas."],
+  pareja_B:["Escribir cómo quiero vivir mi vida afectiva dentro de un año y compartirlo con ___ antes del ___.","Hacer ___ plan al mes en el que pueda conocer gente nueva, desde el ___.","Trabajar con ___ un tema que me frena en mis vínculos (___) antes del ___."],
+  familia:["Llamar o escribir a ___ cada ___, empezando el ___.","Organizar un encuentro familiar (___) para el ___.","Dejar el teléfono fuera de la mesa en ___ comidas por semana con mi familia."],
+  comunidad:["Proponer un plan a ___ amistades, ___ veces al mes, desde el ___.","Sumarme a ___ (grupo, club, voluntariado) antes del ___.","Reconectar con ___, a quien no veo desde hace tiempo, antes del ___."],
+  dinero:["Anotar mis gastos durante ___ días y revisarlos el ___.","Apartar ___ (cantidad o %) de mis ingresos cada mes para un fondo de emergencia, hasta llegar a ___.","Hacer un presupuesto mensual de ingresos y gastos antes del ___."],
+  trabajo:["Elegir cada lunes mis tres prioridades y bloquear ___ hora(s) sin interrupciones para la primera.","Dejar de hacer ___ para tener tiempo para ___, antes del ___.","Hablar con ___ sobre ___ (un cambio de rol, un proyecto, mis tarifas) antes del ___."],
+  pasatiempos:["Agendar ___ horas por semana para ___ y tratarlas como una cita que no se cancela.","Probar ___ (una actividad nueva) al menos una vez antes del ___.","Compartir ___ con ___, ___ veces al mes."]
+};
+function objetivosPara(T,prio){
+  var ids=[]; if(prio) ids.push(prio);
+  DOMINIOS.map(function(d,i){return {id:d.id,p:T.ev[d.id].pct,i:i};}).sort(function(a,b){return a.p-b.p||a.i-b.i;}).forEach(function(x){if(ids.length<3&&ids.indexOf(x.id)<0)ids.push(x.id);});
+  return ids.map(function(id){var k=id==="pareja"?("pareja_"+T.ev[id].ver):id;return {id:id,nombre:nombreDom(id),lista:PLANTILLAS[k]||[],prio:id===prio};});
+}
+function respuestasDe(id,R){
+  var info=datosDom(id,R), resp=(R&&R[id])||{};
+  return info.d.preguntas.map(function(q){var v=Number(resp[q.id]);return (v>=1&&v<=5)?{t:q.titulo,r:q.op[v-1],v:v}:null;}).filter(Boolean);
+}
 function nivelBloque(m){return m<2.5?"bajo":(m<4?"medio":"alto");}
 function nivelDom(p){return p<37.5?"bajo":(p<75?"medio":"alto");}
 function nombreDom(id){var d=DOMINIOS.filter(function(x){return x.id===id;})[0];return d?d.nombre:id;}
@@ -438,7 +468,7 @@ function lecturaConjunto(T){
   var rel=["pareja","familia","comunidad"].filter(function(i){return L(i)==="bajo";});
   if(rel.length>=2) out.push({t:"Tu red de vínculos está delgada",x:"Dos de tus tres dimensiones de relación piden atención. No tienes que arreglar todas: elige un vínculo y dale tiempo esta semana."});
   if(L("trabajo")==="alto"&&(L("pasatiempos")==="bajo"||L("cuerpo")==="bajo")) out.push({t:"El hacer se está comiendo el resto",x:"Lo que haces va bien, pero parece ser a costa de tu disfrute o de tu cuerpo. Define una hora de cierre y protégela."});
-  if(!bajos.length) out.push({t:"No hay ninguna dimensión en nivel bajo",x:"Tu trabajo de este año es de intención: elegir dónde quieres crecer, no dónde tienes que arreglar algo."});
+  if(!bajos.length) out.push({t:"Ninguna dimensión pide urgencia",x:"Eso cambia la pregunta: no es qué arreglar sino qué quieres que sea distinto. Más abajo ves lo que se asoma dentro de los números."});
   if(out.length<3&&altos.length&&bajos.length){
     var ordenado=DOMINIOS.slice().sort(function(a,b){return ev[b.id].pct-ev[a.id].pct;});
     var fuerte=ordenado[0], bajo=ordenado[ordenado.length-1];
@@ -756,32 +786,125 @@ function listaDimensiones(T){
   });
   return h;
 }
-function detalleDimensiones(T){
+function detalleDimensiones(T,abiertas){
+  var R=(st.test&&st.test.R)||{}; abiertas=abiertas||[];
   return DOMINIOS.map(function(d){
     var e=T.ev[d.id];
+    var rs=respuestasDe(d.id,R).map(function(x){return '<li><span class="rq-t">'+esc(x.t)+'</span><span class="rq-r">'+esc(x.r)+'</span></li>';}).join("");
+    var resp=rs?'<p class="rq-h"><b>Lo que respondiste</b></p><ul class="rq">'+rs+'</ul>':'';
     var bl=e.bloques.map(function(b){return '<p><b>'+esc(b.nombre)+'</b> · '+NIVEL_TXT[b.nivel].toLowerCase()+'.<br>'+esc(b.texto)+'</p>';}).join("");
     var pt=e.patrones.map(function(p){return '<p class="patron"><b>'+esc(p.nombre)+'.</b> '+esc(p.texto)+'</p>';}).join("");
-    return '<details class="dom"><summary><span class="dn">'+esc(d.nombre)+'</span><span class="dp">'+Math.round(e.pct)+' %</span><span class="dl">'+NIVEL_TXT[e.nivel]+'</span></summary><div class="dom-c">'+bl+pt+'</div></details>';
+    return '<details class="dom"'+(abiertas.indexOf(d.id)>-1?' open':'')+'><summary><span class="dn">'+esc(d.nombre)+'</span><span class="dp">'+Math.round(e.pct)+' %</span><span class="dl">'+NIVEL_TXT[e.nivel]+'</span></summary><div class="dom-c">'+bl+pt+resp+'</div></details>';
   }).join("");
 }
+
+/* ===== Lectura de la rueda: texto corrido a partir de las respuestas ===== */
+function lcf(t){return t.charAt(0).toLowerCase()+t.slice(1);}
+function listaNat(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a[a.length-1];}
+function vDe(R){return function(d,q){var x=Number(((R||{})[d]||{})[q]);return (x>=1&&x<=5)?x:0;};}
+function unirFrases(it){
+  var out="";
+  it.forEach(function(x,i){
+    if(!i){out=x.t;return;}
+    var a=it[i-1].c,c=x.c,pre="";
+    if(a===2&&c===0)pre="Aun así, ";else if(a===0&&c===2)pre="En cambio, ";else if(a===1&&c===0)pre="Y ";
+    else if(a===c&&i%2===0)pre="Además, ";
+    out+=" "+(pre?pre+lcf(x.t):x.t);
+  });
+  return out;
+}
+function interpretaDom(d,T,R,prio,suenio){
+  var I=window.RUEDA_INTERPRETA||{}, e=T.ev[d.id], info=datosDom(d.id,R), resp=(R&&R[d.id])||{};
+  var k=d.id==="pareja"?("pareja_"+e.ver):d.id, lista=I[k]||[];
+  var tit={},qs=info.d.preguntas; qs.forEach(function(q){tit[q.id]=q.titulo.toLowerCase();});
+  var c={pct:e.pct,v:function(q){var x=Number(resp[q]);return (x>=1&&x<=5)?x:0;},
+    m:function(a){var s=0,n=0;a.forEach(function(q){var x=Number(resp[q]);if(x>=1&&x<=5){s+=x;n++;}});return n?s/n:3;},
+    P:function(id){return T.ev[id]?T.ev[id].pct:50;},
+    lista:function(n){return listaNat(qs.filter(function(q){var x=Number(resp[q.id]);return n==="alto"?x>=4:(n==="medio"?x===3:x>=1&&x<=2);}).map(function(q){return tit[q.id];}));}};
+  var f=null; for(var i=0;i<lista.length;i++){try{if(lista[i].si(c)){f=lista[i];break;}}catch(err){}}
+  if(!f) return "";
+  var ev=[],a=c.lista("alto"),m=c.lista("medio"),b=c.lista("bajo");
+  if(a) ev.push("mejor en "+a);
+  if(m) ev.push("en un punto medio en "+m);
+  if(b) ev.push("más bajas en "+b);
+  var p1=ev.length?"Tus respuestas están "+ev.join("; ")+".":"";
+  if(prio===d.id) p1+=" Es la dimensión que elegiste mover primero"+(suenio?", con la idea de un año «"+suenio+"»":"")+".";
+  var ps=[p1,f.imp(c),f.ctl(c)].filter(function(t){return t;});
+  return ps.map(function(t){return '<p>'+esc(t)+'</p>';}).join("")+(f.p?'<p class="preg">'+esc(f.p)+'</p>':'');
+}
+function narrativaDom(d,T,R){
+  var L=window.RUEDA_LECTURA||{}, M=window.RUEDA_MIRADA||{}, e=T.ev[d.id], info=datosDom(d.id,R), resp=(R&&R[d.id])||{};
+  var k=d.id==="pareja"?("pareja_"+e.ver):d.id;
+  var nv=e.nivel==="bajo"?0:(e.nivel==="medio"?1:2);
+  var frases=(L.q||{})[d.id]||{}, ps=[], minV=9, minQ=null;
+  Object.keys(info.d.bloques).forEach(function(b){
+    var it=[];
+    info.d.bloques[b].forEach(function(qid){
+      var v=Number(resp[qid]); if(!(v>=1&&v<=5)) return;
+      var c=v<=2?0:(v===3?1:2), f=frases[qid]; if(!f) return;
+      it.push({t:f[c],c:c});
+      if(v<minV){minV=v;minQ=qid;}
+    });
+    if(it.length) ps.push(unirFrases(it));
+  });
+  var ap=((L.apertura||{})[k]||[])[nv]; if(ap&&ps.length) ps[0]=ap+" "+ps[0];
+  e.patrones.forEach(function(p){ps.push(p.texto);});
+  var pq=(minV<=3&&minQ)?((M.bajo||{})[d.id]||{})[minQ]:((M.alto||{})[k]||"");
+  return ps.map(function(t){return '<p>'+esc(t)+'</p>';}).join("")+(pq?'<p class="preg">'+esc(pq)+'</p>':'');
+}
+function crucesDe(T,R){
+  var v=vDe(R), p=function(id){return T.ev[id].pct;}, M=(window.RUEDA_LECTURA||{}).cruces||[];
+  return M.filter(function(t){try{return !!t.si(v,p);}catch(e){return false;}}).slice(0,2);
+}
+function introContexto(T){
+  var nom=((st.perfil&&st.perfil.nombre)||"").trim().split(/\s+/)[0];
+  var ps=[
+   (nom?nom+', c':'C')+'ompletaste la rueda de la vida de Diseña tu 2027. Este informe no te califica: te da un punto de partida. Antes de ponerte metas para 2027 conviene saber desde dónde partes, porque una meta se construye sobre lo que ya hay y no sobre lo que imaginamos que hay.',
+   'La rueda mira nueve áreas de tu vida, agrupadas en tres círculos: lo que eres (cuerpo, mente y espíritu), cómo te relacionas (pareja, familia y comunidad) y lo que haces (dinero, trabajo y propósito, y pasatiempos). Se miran juntas porque se influyen. Cuando el cuerpo se cansa, el ánimo y el trabajo lo notan; cuando el trabajo desborda, el descanso y la familia lo pagan. Por eso un área suelta cuenta poco: lo que informa es cómo se relacionan entre sí.',
+   'El porcentaje de cada área resume tus respuestas y el promedio de tu rueda es de '+Math.round(T.global)+' %. No es una nota ni te compara con nadie, y tampoco busca que todas las áreas lleguen al 100 %: una rueda perfecta no es el objetivo, ni existe. Tener un área más baja no significa que estés desequilibrada o desequilibrado. Lo que cuenta es cuánto te importa esa área en esta etapa de tu vida y cómo te hace sentir lo que ves. Un porcentaje bajo en algo que hoy no es importante para ti puede no pedir nada. Un porcentaje intermedio en algo que sí te importa puede pedir mucho.',
+   'Por eso, mientras lo lees, ve preguntándote tres cosas en cada área: ¿esto me importa ahora?, ¿cómo me hace sentir?, ¿quiero que sea distinto? Solo lo que responda que sí a las tres merece que le des prioridad. El resto puedes dejarlo como está, y esa también es una decisión.',
+   'En la vida hay cosas que no controlas, y este informe no se ocupa de ellas. Se ocupa de las que sí: cómo organizas tu tiempo, a qué le das espacio, cómo te hablas, qué conversaciones tienes o evitas. Casi siempre depende de ti más de lo que parece, y hacerte cargo de eso es lo que mueve una meta.',
+   'Léelo con calma y sin intentar resolverlo todo. Quédate con dos o tres cosas que te sorprendan o te incomoden y anótalas: serán el material de trabajo de los talleres. Tus metas no se cierran hoy. Se construyen a lo largo de los cuatro encuentros, a partir de lo que descubras aquí.'
+  ];
+  return ps.map(function(t){return '<p>'+esc(t)+'</p>';}).join("");
+}
+function introRueda(T,prio,suenio,R){
+  var nom=((st.perfil&&st.perfil.nombre)||"").trim().split(/\s+/)[0];
+  var ord=DOMINIOS.map(function(d,i){return {n:d.nombre.toLowerCase(),id:d.id,p:T.ev[d.id].pct,i:i};}).sort(function(a,b){return b.p-a.p||a.i-b.i;});
+  var fuertes=ord.slice(0,3).map(function(x){return x.n;}), bajas=ord.slice(-3).reverse().map(function(x){return x.n;});
+  var ps=[];
+  var min=ord[ord.length-1].p;
+  var p2='Lo más firme está en '+listaNat(fuertes)+'. Lo que hoy tiene más espacio para crecer está en '+listaNat(bajas)+'.';
+  if(min>=60) p2+=' Ninguna dimensión está en zona de urgencia, así que las diferencias son de grado, y eso cambia la pregunta: ya no es qué arreglar, sino qué quieres que sea distinto.';
+  else if(min<40) p2+=' Hay dimensiones que piden atención pronto; no hace falta atenderlas todas a la vez.';
+  ps.push(p2);
+  var cr=crucesDe(T,R);
+  if(cr.length) ps.push('Al mirar todo junto, aparece algo. '+cr[0].x+(cr[1]?' Y hay otra cosa: '+lcf(cr[1].x):''));
+  if(prio){
+    var enBajas=ord.slice(-3).some(function(x){return x.id===prio;});
+    ps.push('Elegiste mover primero '+nombreDom(prio).toLowerCase()+(suenio?', con la idea de un año «'+suenio+'»':'')+'. '+(enBajas?'Tu elección coincide con lo que muestra tu rueda y es un buen punto de partida.':'Tu rueda muestra más espacio en '+listaNat(bajas)+' y aun así elegiste '+nombreDom(prio).toLowerCase()+': puede que ahí esté hoy tu energía, y eso también es información.'));
+  }
+  return ps.map(function(t){return '<p>'+esc(t)+'</p>';}).join("");
+}
 function informeHTML(T,prio,suenio){
+  var R=(st.test&&st.test.R)||{}, h="";
   var alertas=[]; DOMINIOS.forEach(function(d){T.ev[d.id].alertas.forEach(function(a){alertas.push({d:d.nombre,a:a});});});
-  var bajos=DOMINIOS.map(function(d,i){return {id:d.id,n:d.nombre,p:T.ev[d.id].pct,i:i};}).sort(function(a,b){return a.p-b.p||a.i-b.i;}).slice(0,3);
-  var conj=lecturaConjunto(T), tres=tresParaEmpezar(T), h="";
   h+='<section class="inf"><span class="etq">Tu rueda</span><h2 class="seccion">Así llegas hoy</h2>'+
-    '<p class="sub-seccion">Un promedio de <b>'+Math.round(T.global)+' %</b> entre tus nueve dimensiones. No es una nota: es un mapa de dónde estás hoy.</p>'+
     '<div class="rueda-grid"><div class="radar">'+radarDe(T)+'</div><div>'+listaDimensiones(T)+'</div></div></section>';
   if(alertas.length) h+='<section class="inf alerta-b"><h2 class="seccion">Algo que merece tu atención</h2>'+alertas.map(function(x){return '<p><b>'+esc(x.d)+'.</b> '+esc(x.a.texto)+'</p>';}).join("")+'</section>';
-  if(conj.length) h+='<section class="inf"><span class="etq">En conjunto</span><h2 class="seccion">Lo que se ve al mirar todo junto</h2>'+conj.map(function(c){return '<div class="conj"><h3>'+esc(c.t)+'</h3><p>'+esc(c.x)+'</p></div>';}).join("")+'</section>';
-  if(prio){
-    var enTres=bajos.some(function(b){return b.id===prio;});
-    h+='<section class="inf"><span class="etq">Tu prioridad</span><h2 class="seccion">Elegiste mover primero: '+esc(nombreDom(prio))+'</h2>'+
-      (suenio?'<p class="cita">«'+esc(suenio)+'»</p>':'')+
-      '<p>'+(enTres?'Tu elección coincide con tu rueda: es una de las dimensiones donde más espacio tienes para avanzar.':'Tu rueda muestra más tensión en '+bajos.map(function(b){return b.n;}).join(", ")+', y aun así elegiste '+esc(nombreDom(prio))+'. No es una contradicción: puede que ahí esté tu energía hoy. Pregúntate qué te hace mirar primero hacia allá.')+'</p></section>';
-  }
-  if(tres.length) h+='<section class="inf"><span class="etq">Para empezar</span><h2 class="seccion">Un paso de siete días en cada una</h2><p class="sub-seccion">Son sugerencias pequeñas. Elige una y empieza por ahí.</p>'+
-    tres.map(function(t){return '<div class="paso7"><b>'+esc(t.nombre)+' · '+Math.round(t.pct)+' %</b><p>'+esc(t.paso)+'</p></div>';}).join("")+'</section>';
-  h+='<section class="inf"><span class="etq">Cada dimensión por dentro</span><h2 class="seccion">El detalle</h2><p class="sub-seccion">Abre la que quieras.</p>'+detalleDimensiones(T)+'</section>';
+  h+='<section class="inf narr"><span class="etq">Antes de leer</span><h2 class="seccion">Para qué te sirve esto</h2>'+introContexto(T)+'</section>';
+  h+='<section class="inf narr"><span class="etq">Lo que cuenta tu rueda</span><h2 class="seccion">Una lectura de conjunto</h2>'+introRueda(T,prio,suenio,R)+'</section>';
+  h+='<section class="inf narr"><span class="etq">Dimensión por dimensión</span><h2 class="seccion">Lo que dicen tus respuestas</h2>';
+  DOMINIOS.forEach(function(d,i){
+    if(i%3===0) h+='<h3 class="lec-c">'+CIRCULOS[i/3]+'</h3>';
+    h+='<div class="lec"><h4 class="lec-t">'+esc(d.nombre)+' <span>'+Math.round(T.ev[d.id].pct)+' %</span></h4>'+(interpretaDom(d,T,R,prio,suenio)||narrativaDom(d,T,R))+'<details class="resp"><summary>Tus respuestas en esta dimensión</summary>'+narrativaDom(d,T,R)+'</details></div>';
+  });
+  h+='</section>';
+  var obj=objetivosPara(T,prio);
+  h+='<section class="inf narr"><span class="etq">Hacia tus metas</span><h2 class="seccion">Un punto de partida, no una meta cerrada</h2>'+
+    '<p>Esta lectura no te pide decidir nada hoy. En los talleres vamos a convertirla, semana a semana, en metas con las que realmente te comprometas. Mientras tanto, estas son plantillas de objetivos para las áreas con más espacio para crecer y para la que elegiste mover primero. Solo vale la pena trabajar las que de verdad te importan ahora: si alguna no lo es, déjala fuera. Son para completar con tus propias cifras y fechas, y sirven de ejemplo más que de tarea.</p>'+
+    obj.map(function(o){return '<div class="obj"><h3>'+esc(o.nombre)+(o.prio?' <small>· la que elegiste</small>':'')+'</h3><ul>'+o.lista.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul></div>';}).join("")+
+    (suenio?'<p>Dijiste que quieres un año «'+esc(suenio)+'». Antes del próximo taller, quizá te sirva escribir qué tendría que ser distinto en tu semana para que esa frase fuera cierta.</p>':'')+'</section>';
   return h;
 }
 
