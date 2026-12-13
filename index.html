@@ -1375,10 +1375,12 @@ async function vistaTaller(n){
   await cargarJohari();
   var R=(window.RESUMENES||{})[n], r=st.rueda, e=estadoTaller(t);
   var res;
-  if(R&&window.lecturaHTML){
-    res=window.lecturaHTML(R)+(R.pdf?'<p style="margin-top:18px"><a class="boton" href="'+esc(R.pdf)+'" target="_blank" rel="noopener" download>Descargar la lectura en PDF</a></p>':'');
+  if(R&&R.pdf){
+    res='<p class="lead">En esta primera sesión miramos el año antes de proyectar el siguiente: cómo funciona la memoria, el balance de 2026, lo que está en nuestro control, las fortalezas palanca, la ventana de Johari y la rueda de la vida.</p>'+
+      '<p class="sub">Descarga la lectura para repasar lo trabajado y reforzar los conceptos con calma.</p>'+
+      '<p style="margin-top:14px"><a class="boton" href="'+esc(R.pdf)+'" target="_blank" rel="noopener" download>Descargar la lectura de la sesión (PDF)</a></p>';
   } else {
-    res='<p class="sub">La lectura de la sesión aparecerá aquí después del taller, con lo que trabajamos juntas y juntos.</p>';
+    res='<p class="sub">La lectura de la sesión estará disponible aquí después del taller, para descargarla y reforzar lo trabajado.</p>';
   }
   var rd=r&&r.completa, ej=estadoJohari();
   app.innerHTML=barra("inicio")+'<main><div class="c">'+
