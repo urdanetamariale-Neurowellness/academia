@@ -102,5 +102,76 @@ window.RESUMENES[1]={
   ]}
  ]
 };
-window.GRABACIONES={1:"https://youtube.com/live/MlOtaYT8hEE?feature=share"};
+window.RESUMENES[2]={
+ sesion:2, programa:"Diseña tu 2027", titulo:"Sesión 2", subtitulo:"Mis deseos, mis posibilidades",
+ bajada:"Mirar el arrepentimiento desde la responsabilidad, elegir qué quieres trabajar y revisar las creencias que te frenan",
+ etiqueta:"Lectura para repasar y reforzar lo trabajado en la sesión",
+ fecha:"Sábado 19 de diciembre de 2026", pdf:"assets/lectura-sesion-2.pdf", ilus:"ilus-miedos.jpg",
+ secciones:[
+  {t:"De dónde partimos", c:[
+   {tipo:"p",x:"En la primera sesión miramos el año desde la gratitud y las fortalezas. Hoy dimos un paso más: pasamos de **lo que fue** a **lo que quiero**. Antes de fijar metas, que trabajaremos en la próxima sesión desde la responsabilidad, conviene aclarar qué quiero, por qué lo quiero y qué creencias y miedos pueden estar frenándome."},
+   {tipo:"caja",v:"crema",t:"Una idea para recordarlo.",x:"Muchas metas no se cumplen porque no conectan con mi realidad de hoy, porque responden a lo que otras personas quieren o porque hay creencias y miedos que no hemos mirado. Hoy empezamos por ahí."},
+   {tipo:"p",x:"Esta sesión usa dos insumos de la anterior: tu **ventana de Johari** y tu **rueda de la vida**. Si todavía no los has hecho, complétalos después de la clase: ahí verás para qué sirven."}
+  ]},
+  {n:1,t:"El arrepentimiento, visto desde la responsabilidad",c:[
+   {tipo:"p",x:"Solemos mirar el arrepentimiento desde dos lugares que no ayudan:"},
+   {tipo:"ul",items:[{b:"Desde la culpa.",x:"Me quedo estacionada en lo que no hice bien y me lo atribuyo como si fuera una cualidad mía («no sirvo para esto»)."},{b:"Desde la evasión.",x:"«No me arrepiento de nada, pasé la página». Si no me detengo a pensarlo, es probable que vuelva a tropezar con la misma piedra."}]},
+   {tipo:"p",x:"Hay un punto medio: **mirarlo desde la responsabilidad**. Todas las emociones están ahí por una razón, y el arrepentimiento también. Es una señal: algo que hice o dejé de hacer no está alineado con mis valores o con lo que deseo. No es una conciencia castigadora, sino una oportunidad de aprender para que no se repita."},
+   {tipo:"caja",v:"azul",t:"Ejemplo de clase.",x:"La facilitadora cuenta que en julio tuvo una muestra de improvisación teatral que no disfrutó, porque estaba pendiente de hacerlo bien. En lugar de castigarse, analizó qué estaba en su control: no el resultado, sino cómo se conecta con lo que hace. En la siguiente muestra se puso un objetivo distinto, jugar y disfrutar, y salió feliz y reconectada."},
+   {tipo:"h",x:"Tres preguntas para revisar tu año"},
+   {tipo:"ol",items:[{b:"¿Qué me habría gustado hacer o vivir de otra manera este año?",x:"Elige cosas que dependan de ti, no de que los demás cambien."},{b:"¿Por qué esto me importa?",x:"Detrás del arrepentimiento hay un valor o una necesidad."},{b:"¿Qué haría distinto para que no se repita?",x:"Sin buscar culpables fuera ni dentro."}]},
+   {tipo:"p",x:"Una técnica útil es **preguntarte «¿por qué?» tres a cinco veces**. Si no llegas al interés de fondo, trabajarás sobre síntomas y no sobre lo que de verdad te importa."},
+   {tipo:"caja",v:"crema",t:"Si una meta se repite cada año,",x:"no basta con volver a anotarla: pregúntate por qué no la has cumplido. Entender las razones es lo que te permite cambiar la estrategia."}
+  ]},
+  {n:2,t:"Tu rueda de la vida es un mapa",c:[
+   {tipo:"p",x:"La rueda no es una sentencia: **es un mapa que te muestra dónde estás hoy**. Lo que haces con él depende de ti."},
+   {tipo:"ul",items:[{b:"No tienes que tener todo en 100.",x:"Sería inviable."},{b:"Un área baja no siempre es un problema.",x:"Puede estar baja y que te sientas bien así; por ejemplo, tras un año de mucha vida social, quizá prefieras más tiempo para ti."},{b:"Trabaja un área cuando su resultado se vincule con una aspiración o una necesidad que sientes sin resolver.",x:""},{b:"Distingue lo que depende de ti de lo que no.",x:"Si un área baja por una circunstancia que no controlas, pregúntate cómo darle la vuelta dentro de tus posibilidades; por ejemplo, usar la tecnología para estar más cerca de la familia que vive lejos."}]},
+   {tipo:"h",x:"Elige dónde trabajar y sé específica"},
+   {tipo:"p",x:"Combina lo que te dijo la rueda con lo que acabas de ver en tu arrepentimiento, y elige las áreas que quieres priorizar para redactar tus metas. Así tus metas se conectarán con tu propósito y no con lo que está de moda, lo que le gustaría a tu mamá o lo que te pide tu jefe o jefa."},
+   {tipo:"p",x:"Cuanto más específica, mejor. No te quedes en «dinero»: ¿en qué sentido?, ¿cómo estoy gastando, ahorrando o invirtiendo?, ¿qué quiero cambiar y qué quiero mantener?"}
+  ]},
+  {n:3,t:"Las creencias: las gafas con las que miras",c:[
+   {tipo:"p",x:"Tus creencias son como unas **gafas**: los filtros desde los que ves la realidad. Las situaciones suelen ser neutras; lo que las vuelve buenas o malas es la interpretación que hacemos, y esa interpretación depende de nuestras creencias. Aquí no hablamos de religión, sino de pensamientos muy profundos y arraigados."},
+   {tipo:"p",x:"Lo que creo condiciona lo que hago, lo que hago produce unos resultados, y esos resultados muchas veces **refuerzan la creencia**. Como muchas situaciones no dependen de nosotras, el lugar donde podemos intervenir es la interpretación."},
+   {tipo:"caja",v:"azul",t:"Ejemplo de clase.",x:"Si creo que no soy buena para bailar y una noche no me sacan a bailar, me digo «ves, no sirves para esto». Siento frustración, la próxima vez no voy, y termino diciendo que ni siquiera me gusta bailar. La creencia se convirtió en conducta y la conducta la confirmó."},
+   {tipo:"h",x:"Las creencias no se inventan"},
+   {tipo:"p",x:"Casi siempre tienen una parte de verdad y un origen: la experiencia propia, lo que vimos o escuchamos, o lo que nos dijeron personas que nos querían y quisieron protegernos. Por eso son tan poderosas. Pueden ser **limitantes** (sobre mí, sobre los demás o sobre mi entorno) o **empoderadoras**."}
+  ]},
+  {n:4,t:"De creencia limitante a creencia empoderadora, en tres pasos",c:[
+   {tipo:"ol",items:[{b:"Identifica la creencia.",x:"Piensa en lo que quieres lograr y en lo que llevas años queriendo hacer sin conseguirlo: ¿qué te dices a ti misma cuando lo vas a hacer? («no tengo disciplina», «no soy capaz», «yo soy así»)."},{b:"Busca su origen.",x:"¿De dónde viene? ¿Qué viviste, viste o escuchaste que la alimentó?"},{b:"Reformúlala.",x:"Dale la vuelta para convertirla en una creencia que te abra puertas."}]},
+   {tipo:"caja",v:"crema",t:"Reformular no es negar.",x:"La nueva frase no es una afirmación positiva porque sí. Debe tener **base en la realidad** y darle un contrapeso a la creencia limitante."},
+   {tipo:"tabla",cols:["Creencia limitante","Qué hay de verdad","Una forma de reformularla"],filas:[
+    ["«Soy torpe para el deporte»","Nunca he practicado deportes; si no he desarrollado una habilidad, hoy no la tengo.","«Estoy en un proceso de aprendizaje; si me expongo, practico y entreno, mejoro.»"],
+    ["«Si no estoy delgada, nadie me va a querer»","Viene de mensajes recibidos que se fueron arraigando con el tiempo.","«Soy digna de ser querida. Quiero cuidar mi cuerpo para vivir con salud y bienestar.»"],
+    ["«Si me presionan, no funciono»","Bajo presión puede producirse un cortocircuito.","«Hago las cosas porque quiero, no porque debo; me conecto con por qué son importantes para mí.»"]]},
+   {tipo:"p",x:"Observa el cambio de fondo: pasar del «tengo que» al «quiero», y de la obligación al sentido. Una meta que nace de la culpa («tengo que adelgazar porque si no no me van a querer») genera miedo y frustración y no deja margen para ajustarla. Conectada con la salud y el bienestar, la meta cambia de sentido."},
+   {tipo:"h",x:"Analizar sin quedarte en el látigo"},
+   {tipo:"p",x:"Cuando algo sale mal, vale la pena detenerse a analizarlo si es importante, para aprender de ello; y si no lo es, tomar el aprendizaje y seguir. Lo que no ayuda es quedarse en la culpa. Como mencionó una participante, cada error puede ser una oportunidad: de un recorte mal hecho puede salir otra forma."},
+   {tipo:"h",x:"Una creencia puede contaminar otras áreas"},
+   {tipo:"p",x:"Lo que creo de mí en una zona de mi vida puede trasladarse a otra. Si te sientes baja ante una tarea concreta, revisa si es por esa tarea o si hay otro aspecto de tu vida que te está contaminando. Lo mismo ocurre al revés: lo que sale bien también suma en otras áreas."},
+   {tipo:"caja",v:"azul",t:"Ejemplo de clase.",x:"Tras la muestra de improvisación que no salió bien, la facilitadora llegó al día siguiente a un torneo de pádel sin ganas de jugar: el miedo de la noche anterior ya se estaba metiendo en otro ámbito. En diciembre le pasó lo contrario: llegó con euforia, tras una muestra que disfrutó, y se sentía poderosa."}
+  ]},
+  {n:5,t:"Entrenar para caerte",c:[
+   {tipo:"p",x:"La facilitadora comparó el trabajo con los miedos con una clase de patinaje: la primera clase fue aprender a caerse. Si entrenas la caída en un lugar seguro, automatizas la reacción para cuando pierdas el equilibrio de verdad."},
+   {tipo:"p",x:"Aplicado a tu vida: **reconoce dónde están tus miedos y lo que te cuesta, y entrena en situaciones seguras** para saber cómo reaccionar cuando llegue el momento difícil. Parte de ello es aprender a tolerar la frustración y el error."}
+  ]},
+  {n:6,t:"Tus fortalezas, la palanca",c:[
+   {tipo:"p",x:"Aquí conectamos con la sesión anterior. Para las áreas que quieres trabajar, pregúntate: **¿qué fortalezas mías me pueden ayudar a alcanzar esa meta?** Así tus fortalezas se vuelven una palanca en los aspectos donde te sientes más débil."},
+   {tipo:"ul",items:[{b:"Si quiero cambiar «soy torpe»,",x:"puedo apoyarme en que soy perseverante y luchadora."},{b:"Si quiero priorizar mi entrenamiento,",x:"puedo apoyarme en que tengo un horario flexible y la capacidad de defender lo que quiero, y decir «hoy no puedo, pero mañana sí» con una sonrisa y sin dar largas explicaciones."}]}
+  ]},
+  {t:"Tus tareas para antes de la próxima sesión",estilo:"tareas",c:[
+   {tipo:"ol",items:[
+    {b:"Revisar tus creencias y tus miedos",x:"en la plataforma de la academia, con la lectura y el paso a paso que encontrarás: identifica una creencia limitante, revisa qué miedos la mantienen y cuestiónalos."},
+    {b:"Escribir tu lista de deseos para 2027.",x:"Es momento de soñar: escribe en grande, sin preguntarte todavía si es viable. Esa lista es el insumo de la próxima sesión."}]},
+   {tipo:"p",x:"**Próxima sesión: martes 12 de enero, 6:30 p. m. (hora de Colombia).** Transformaremos tus deseos en metas. Si eres consciente de tus obstáculos, puedes prepararte para ellos: si sabes que siempre te dices que no tienes tiempo o presupuesto, ya no te sorprenderá encontrarlo en el camino, y podrás pensar otra estrategia. Si tienes dudas, escríbeme en el grupo."}
+  ]},
+  {t:"Para seguir pensando",estilo:"pensar",c:[
+   {tipo:"ul",items:[{x:"¿De qué me arrepiento de este año, y qué valor o necesidad hay detrás?"},{x:"¿Qué meta llevo años anotando sin cumplir, y qué me estoy diciendo cuando llega el momento de hacerla?"},{x:"¿De dónde viene esa creencia, y qué parte de ella es cierta?"},{x:"¿Cómo puedo reformularla sin negarla?"},{x:"¿Qué fortaleza mía puedo usar como palanca?"}]}
+  ]},
+  {estilo:"nota",c:[
+   {tipo:"p",x:"**Nota de rigor.** Esta lectura resume lo trabajado en la sesión del 19 de diciembre a partir de la transcripción de la clase. Los ejemplos marcados como de clase son anécdotas de la facilitadora; los de las personas participantes no se incluyen por privacidad."}
+  ]}
+ ]
+};
+window.GRABACIONES={1:"https://youtube.com/live/MlOtaYT8hEE?feature=share",2:"https://youtu.be/lYtw2EAmxXg"};
 })();

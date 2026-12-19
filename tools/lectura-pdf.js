@@ -14,7 +14,7 @@ body{margin:0;font-family:Montserrat,"Segoe UI",sans-serif;background:#fff}
 ${css.replace("IMG_PORTADA",img("ilus-portada.jpg"))}
 .lc{max-width:none;font-size:10.7pt}.lc-pie{margin-top:14px}</style><body>
 <div class="lc-ban"><div class="t"><div class="logos"><img class="n5" src="${img("logo-neos5-completo.jpg")}" alt="NEOS 5"><i></i><img class="nw" src="${img("Logo-NeuroWellness_Color.png")}" alt="NeuroWellness Learning"></div>
-<span class="pill">${esc(R.programa)}</span><h1>${esc(R.titulo)}</h1><h2>${esc(R.subtitulo)}</h2><p class="baj">${esc(R.bajada)}</p><span class="etq">${esc(R.etiqueta)}</span></div><img class="ill" src="${img("ilus-foco.jpg")}" alt=""></div>
+<span class="pill">${esc(R.programa)}</span><h1>${esc(R.titulo)}</h1><h2>${esc(R.subtitulo)}</h2><p class="baj">${esc(R.bajada)}</p><span class="etq">${esc(R.etiqueta)}</span></div><img class="ill" src="${img(R.ilus||"ilus-foco.jpg")}" alt=""></div>
 <p class="lc-cred">${esc(R.fecha)} · Un regalo de NEOS 5 · Facilita: María Alejandra Urdaneta, NeuroWellness Learning</p>
 ${window.lecturaHTML(R)}
 <div class="lc-pie"><span>Elaborado por María Alejandra Urdaneta · NeuroWellness Learning</span><span>neurowellnesslearning.com · Instagram @marialeurdaneta.es · WhatsApp +34 603 777 334</span></div>
