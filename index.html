@@ -377,6 +377,10 @@ details.dom[open] summary::after{content:"–"}
 .acts li:last-child{border-bottom:1px solid var(--linea)}
 .acts .num{width:36px;height:36px;border-radius:50%;background:var(--noche);color:var(--blanco);display:grid;place-items:center;font-weight:800;font-size:.9rem}
 .acts li.ok .num{background:var(--malva)}
+.acts-prox{background:var(--blush-2);border:1px solid var(--blush);border-radius:var(--r-l);padding:26px 28px 14px}
+.acts-prox li:first-child{border-top:0}.acts-prox li:last-child{border-bottom:0}
+.acts-prox .boton.claro{background:var(--noche);color:var(--blanco)}.acts-prox .boton.claro:hover{background:var(--noche-2)}
+.acts-prev{margin-top:-30px}.acts-prev .num{background:var(--gris)}
 .acts h3{margin:0 0 2px;font-size:1.08rem}.acts p{margin:0;color:var(--gris);font-size:.94rem}
 .de{padding:22px 0;border-top:1px solid var(--linea)}
 .de-dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -1440,16 +1444,18 @@ function actividadesHTML(){
     {n:2,t:"Tu ventana de Johari",d:"Tus fortalezas, contrastadas con la mirada de personas de confianza. Tarea del Taller 1.",e:ej,h:"#johari",b:{ "Completada":"Ver mi ventana","En curso":"Continuar","Por hacer":"Empezar"}}
   ];
   if(deseosVisible()) filas.push({n:3,t:"Mis deseos para 2027",d:"Lo que quieres lograr el próximo año, por áreas, y los tres que más te importan. Tarea del Taller 2.",e:ed,h:"#deseos",b:{ "Completada":"Ver mis deseos","En curso":"Continuar","Por hacer":"Empezar"}});
-  return '<section class="acts"><span class="etq">Para hacer entre talleres</span><h2 class="seccion">Tus actividades</h2><ul>'+
-    filas.map(function(f){return '<li class="'+(f.e==="Completada"?'ok':'')+'"><span class="num" aria-hidden="true">'+f.n+'</span><div><span class="estado-t">'+f.e+'</span><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p></div><a class="boton'+(f.e==="Completada"?'':' claro')+'" href="'+f.h+'">'+f.b[f.e]+'</a></li>';}).join("")+
-    '</ul></section>';
+  function fila(f){return '<li class="'+(f.e==="Completada"?'ok':'')+'"><span class="num" aria-hidden="true">'+f.n+'</span><div><span class="estado-t">'+f.e+'</span><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p></div><a class="boton'+(f.e==="Completada"?'':' claro')+'" href="'+f.h+'">'+f.b[f.e]+'</a></li>';}
+  var nuevo=deseosVisible();
+  var prox=nuevo?filas.slice(2):filas, prev=nuevo?filas.slice(0,2):[];
+  return '<section class="acts acts-prox"><span class="etq">Para hacer antes del próximo taller</span><h2 class="seccion">'+(prox.length>1?"Tus actividades":"Tu actividad")+'</h2><ul>'+prox.map(fila).join("")+'</ul></section>'+
+    (prev.length?'<section class="acts acts-prev"><span class="etq">De talleres anteriores</span><ul>'+prev.map(fila).join("")+'</ul></section>':'');
 }
 async function vistaRuta(){
   app.innerHTML=barra("ruta")+'<main><div class="c"><p class="cargando">Cargando…</p></div></main>'; enganchar();
   await cargarJohari(); await cargarDeseos();
   var p=st.perfil, visibles=st.contenidos.filter(function(c){return c.visible||(p.rol==="admin"&&!st.preview);});
   app.innerHTML=barra("ruta")+'<main><div class="c">'+
-    '<section class="rt-cab"><span class="etq">Diseña tu 2027</span><h1>Tu ruta de aprendizaje</h1><p class="sub">Primero, lo que tienes por hacer entre talleres. Más abajo, los cuatro talleres con sus materiales. Marca «Hecho» a medida que avances.</p></section>'+
+    '<section class="rt-cab"><span class="etq">Diseña tu 2027</span><h1>Tu ruta de aprendizaje</h1><p class="sub">Primero, lo que tienes por hacer antes del próximo taller. Más abajo, los cuatro talleres con sus materiales. Marca «Hecho» a medida que avances.</p></section>'+
     actividadesHTML()+
     '<section class="ruta"><span class="etq">Cuatro talleres, un mismo camino</span><h2 class="seccion">Los talleres</h2><ol class="ruta-l">'+rutaHTML(visibles)+'</ol></section>'+
     '</div></main>';
