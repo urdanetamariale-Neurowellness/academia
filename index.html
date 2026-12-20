@@ -382,6 +382,7 @@ details.dom[open] summary::after{content:"–"}
 .acts-prox .boton.claro{background:var(--noche);color:var(--blanco)}.acts-prox .boton.claro:hover{background:var(--noche-2)}
 .acts-prev{margin-top:-30px}.acts-prev .num{background:var(--gris)}
 .acts h3{margin:0 0 2px;font-size:1.08rem}.acts p{margin:0;color:var(--gris);font-size:.94rem}
+.lee{background:var(--blush-2);border:1px solid var(--blush);border-radius:var(--r-l);padding:24px 28px;margin:22px 0}.lee h2{margin:6px 0 8px}.lee p{max-width:60ch}.lee-b{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}.de-ficha{margin-top:36px}.de textarea{min-height:84px}.de .ayuda{margin:0 0 6px;color:var(--gris);font-size:.92rem;max-width:62ch}
 .de{padding:22px 0;border-top:1px solid var(--linea)}
 .de-dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .de label.l{display:block;font-weight:700;margin:14px 0 6px}
@@ -1399,7 +1400,7 @@ async function vistaTaller(n){
       '<div class="paso'+(ej==="Completada"?' hecho':'')+'" style="margin-top:14px"><div><span class="estado-t">'+ej+'</span><h2>2 · Tu ventana de Johari</h2><p>Parte de tu inventario de fortalezas y contrástalo con dos o tres personas de confianza. Puedes completarla en línea y descargarla en PDF.</p></div><a class="boton'+(ej==="Completada"?'':' claro')+'" href="#johari">'+(ej==="Por hacer"?'Empezar':(ej==="Completada"?'Ver mi ventana':'Continuar'))+'</a></div>';
   } else {
     var ed=estadoDeseos();
-    tareas='<div class="paso'+(ed==="Completada"?' hecho':'')+'"><div><span class="estado-t">'+ed+'</span><h2>Mis deseos para 2027</h2><p>Escribe lo que quieres lograr el próximo año, relaciónalo con las áreas de tu rueda de la vida y marca los tres que más te importan. No tiene que quedar perfecto: lo trabajaremos en el siguiente taller.</p></div><a class="boton'+(ed==="Completada"?'':' claro')+'" href="#deseos">'+(ed==="Por hacer"?'Empezar':(ed==="Completada"?'Ver mis deseos':'Continuar'))+'</a></div>';
+    tareas='<div class="paso'+(ed==="Completada"?' hecho':'')+'"><div><span class="estado-t">'+ed+'</span><h2>Mis deseos para 2027</h2><p>Son dos pasos, en este orden: 1) lee el material complementario sobre creencias y miedos; 2) a partir de esa lectura, escribe tus deseos para 2027 y completa tu ficha de trabajo. Lo retomaremos en el siguiente taller.</p></div><a class="boton'+(ed==="Completada"?'':' claro')+'" href="#deseos">'+(ed==="Por hacer"?'Empezar':(ed==="Completada"?'Ver mi trabajo':'Continuar'))+'</a></div>';
   }
   app.innerHTML=barra("ruta")+'<main><div class="c">'+
     '<section class="hero"><div class="hero-t"><p><a href="#ruta">← Volver a mi ruta</a></p><span class="etq">Taller '+t.n+' · '+esc(e.t)+'</span><h1>'+esc(t.nombre)+'</h1><p>'+esc(t.fecha)+'</p></div></section>'+
@@ -1439,16 +1440,13 @@ function deseosVisible(){
 }
 function actividadesHTML(){
   var r=st.rueda, ej=estadoJohari(), ed=estadoDeseos();
-  var filas=[
+  var nuevo=deseosVisible(), filas;
+  if(nuevo) filas=[{n:1,t:"Mis deseos para 2027",d:"Primero lees el material complementario sobre creencias y miedos. Después, siguiendo esa lectura, escribes tus deseos y completas tu ficha de trabajo.",e:ed,h:"#deseos",b:{ "Completada":"Ver mi trabajo","En curso":"Continuar","Por hacer":"Empezar"}}];
+  else filas=[
     {n:1,t:"Tu rueda de la vida",d:"Nueve áreas de tu vida: cuánto te satisface cada una y cuánto te importa.",e:(r&&r.completa?"Completada":(r&&r.avance?"En curso":"Por hacer")),h:"#rueda",b:{ "Completada":"Ver mi rueda","En curso":"Continuar","Por hacer":"Empezar"}},
-    {n:2,t:"Tu ventana de Johari",d:"Tus fortalezas, contrastadas con la mirada de personas de confianza. Tarea del Taller 1.",e:ej,h:"#johari",b:{ "Completada":"Ver mi ventana","En curso":"Continuar","Por hacer":"Empezar"}}
-  ];
-  if(deseosVisible()) filas.push({n:3,t:"Mis deseos para 2027",d:"Lo que quieres lograr el próximo año, por áreas, y los tres que más te importan. Tarea del Taller 2.",e:ed,h:"#deseos",b:{ "Completada":"Ver mis deseos","En curso":"Continuar","Por hacer":"Empezar"}});
+    {n:2,t:"Tu ventana de Johari",d:"Tus fortalezas, contrastadas con la mirada de personas de confianza.",e:ej,h:"#johari",b:{ "Completada":"Ver mi ventana","En curso":"Continuar","Por hacer":"Empezar"}}];
   function fila(f){return '<li class="'+(f.e==="Completada"?'ok':'')+'"><span class="num" aria-hidden="true">'+f.n+'</span><div><span class="estado-t">'+f.e+'</span><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p></div><a class="boton'+(f.e==="Completada"?'':' claro')+'" href="'+f.h+'">'+f.b[f.e]+'</a></li>';}
-  var nuevo=deseosVisible();
-  var prox=nuevo?filas.slice(2):filas, prev=nuevo?filas.slice(0,2):[];
-  return '<section class="acts acts-prox"><span class="etq">Para hacer antes del próximo taller</span><h2 class="seccion">'+(prox.length>1?"Tus actividades":"Tu actividad")+'</h2><ul>'+prox.map(fila).join("")+'</ul></section>'+
-    (prev.length?'<section class="acts acts-prev"><span class="etq">De talleres anteriores</span><ul>'+prev.map(fila).join("")+'</ul></section>':'');
+  return '<section class="acts acts-prox"><span class="etq">Para hacer antes del próximo taller</span><h2 class="seccion">'+(filas.length>1?"Tus actividades":"Tu actividad")+'</h2><ul>'+filas.map(fila).join("")+'</ul></section>';
 }
 async function vistaRuta(){
   app.innerHTML=barra("ruta")+'<main><div class="c"><p class="cargando">Cargando…</p></div></main>'; enganchar();
@@ -1483,7 +1481,7 @@ async function guardarDeseos(){
 function estadoDeseos(){
   var j=st.des; if(!j) return "Por hacer";
   if(j.completa) return "Completada";
-  return j.datos.items.some(function(x){return x.texto;})?"En curso":"Por hacer";
+  return (j.datos.leido||j.datos.items.some(function(x){return x.texto;}))?"En curso":"Por hacer";
 }
 async function vistaDeseos(){
   app.innerHTML=barra("ruta")+'<main><div class="c"><p class="cargando">Cargando…</p></div></main>'; enganchar();
@@ -1500,13 +1498,28 @@ async function vistaDeseos(){
         '<label class="el"><input type="checkbox" data-i="'+i+'" data-top="1"'+(it.top?' checked':'')+'> Está entre mis tres más importantes</label></div>';
     }).join("");
   }
+  var M=(window.RESUMENES||{}).c2, leido=!!d.leido;
+  d.ficha=d.ficha||{}; var F=d.ficha;
+  var CAMPOS=[["cree","Lo que me digo cuando pienso en empezar","La creencia que me frena, escrita palabra por palabra."],["miedo","El miedo que hay detrás","Pregúntate «¿por qué?» hasta llegar al fondo. Si no encuentras un miedo, anótalo: puede que pesen más un hábito, una experiencia previa o un límite real."],["origen","De dónde viene y qué parte es real","Distingue el origen de la creencia de la evidencia que hoy la sostiene."],["riesgo","Riesgo real o interpretación","¿Qué pasaría de verdad? ¿Qué tengo a favor y en contra de esta creencia?"],["afronta","Cómo lo afrontaría si lo peor ocurriera","Qué haría para evitarlo y qué para repararlo."],["fuerzas","Mis fortalezas","¿Qué fortalezas, capacidades o experiencias que ya he reconocido en mí (en mi rueda o mi ventana de Johari) podrían cuestionar esta creencia o ayudarme con lo que temo?"],["costo","El costo de no intentarlo","Dentro de uno, cinco y diez años."],["nueva","Mi nueva creencia","Una frase con base en la realidad."],["gesto","Mi primer gesto pequeño","Una acción de poco riesgo para esta semana."]];
+  function opcionesFicha(){
+    var o=['<option value="">Elige uno de tus deseos</option>'];
+    d.items.forEach(function(it,i){ if(it.texto) o.push('<option value="'+i+'"'+(String(F.i)===String(i)?' selected':'')+'>'+esc((it.top?'★ ':'')+it.texto.slice(0,70)+(it.texto.length>70?'…':''))+'</option>'); });
+    return o.join("");
+  }
+  var paso1='<section class="lee"><span class="etq">Paso 1</span><h2>Lee el material complementario</h2><p>Trata de creencias y miedos: qué es una creencia, cómo reconocer la que te frena, qué miedo puede haber detrás y cómo pasar a una creencia que te impulsa. Termina con la ficha que vas a completar abajo. Léelo con calma antes de seguir.</p><p class="lee-b">'+(M&&M.pdf?'<a class="boton" href="'+esc(M.pdf)+'" target="_blank" rel="noopener">Abrir el material (PDF)</a> ':'')+
+    (leido?'<span class="estado-t">Leído</span>':'<button type="button" class="boton linea" id="de-leido">Ya lo leí, continuar</button>')+'</p></section>';
+  var paso2=!leido?'<p class="sub">Cuando termines la lectura, marca «Ya lo leí» y se abrirán los pasos 2 y 3.</p>':
+    '<section><span class="etq">Paso 2</span><h2>Tus deseos para 2027</h2><p class="sub">Escribe lo que quieres lograr o vivir el próximo año. Todavía no son metas: no tienen que estar bien formuladas ni llevar fechas. Para cada deseo, elige el área de tu rueda de la vida a la que pertenece, indica si nace de ti o de otras personas y escribe por qué es importante. Al final, marca los tres que más te importan.</p></section>'+
+    '<section id="de-filas">'+filas()+'</section>'+
+    '<div class="acc2"><button type="button" class="boton linea" id="de-mas">Añadir otro deseo</button></div>'+
+    '<section class="de-ficha"><span class="etq">Paso 3</span><h2>Tu ficha de trabajo</h2><p class="sub">Elige un solo deseo de tu lista, de los que más te importan, y respóndele estos puntos en orden, como se explica en el material. Mejor una ficha bien hecha que varias a medias.</p>'+
+    '<div class="de"><label class="l" for="fi-i">1. Mi deseo</label><select id="fi-i">'+opcionesFicha()+'</select>'+
+    CAMPOS.map(function(c,k){return '<label class="l" for="f-'+c[0]+'">'+["2. ","3. ","4. ","5. ","6. ","","7. ","8. ",""][k]+esc(c[1])+'</label><p class="ayuda">'+esc(c[2])+'</p><textarea id="f-'+c[0]+'" data-f="'+c[0]+'" maxlength="800">'+esc(F[c[0]]||"")+'</textarea>';}).join("")+'</div></section>'+
+    '<div class="acc2"><button type="button" class="boton" id="de-ok">'+(st.des.completa?'Marcada como completada':'Marcar como completada')+'</button><span id="de-nota" class="sub" role="status">'+(st.des.local?'Por ahora se guarda en este dispositivo.':'')+'</span></div>';
   app.innerHTML=barra("ruta")+'<main><div class="c jo">'+
     '<section><p><a href="#taller-2">← Volver al Taller 2</a></p><span class="etq">Tarea del Taller 2</span><h1>Mis deseos para 2027</h1>'+
-    '<p class="sub">Escribe lo que quieres lograr o vivir el próximo año. Todavía no son metas: no tienen que estar bien formuladas ni llevar fechas. Para cada deseo, elige el área de tu rueda de la vida a la que pertenece, indica si nace de ti o de otras personas y escribe por qué es importante. Al final, marca los tres que más te importan.</p>'+
-    '<p class="sub">Se guarda sola mientras escribes. Lo retomaremos en el siguiente taller. Lo que escribes aquí es personal y no se muestra a otras participantes.</p></section>'+
-    '<section id="de-filas">'+filas()+'</section>'+
-    '<div class="acc2"><button type="button" class="boton linea" id="de-mas">Añadir otro deseo</button><button type="button" class="boton" id="de-ok">'+(st.des.completa?'Marcada como completada':'Marcar como completada')+'</button><span id="de-nota" class="sub" role="status">'+(st.des.local?'Por ahora se guarda en este dispositivo.':'')+'</span></div>'+
-    '</div></main>';
+    '<p class="sub">Esta tarea tiene tres pasos, en orden: leer el material, escribir tus deseos y completar tu ficha de trabajo. Se guarda sola mientras escribes y lo que escribes es personal: no se muestra a otras participantes.</p></section>'+
+    paso1+paso2+'</div></main>';
   enganchar(); window.scrollTo(0,0);
   var tmr=null; function prog(){clearTimeout(tmr);tmr=setTimeout(guardarDeseos,700);}
   function enlazar(){
@@ -1523,15 +1536,25 @@ async function vistaDeseos(){
     });
   }
   enlazar();
-  document.getElementById("de-mas").addEventListener("click",function(){
+  var bl=document.getElementById("de-leido");
+  if(bl) bl.addEventListener("click",async function(){d.leido=true;await guardarDeseos();vistaDeseos();});
+  var dm=document.getElementById("de-mas");
+  if(dm) dm.addEventListener("click",function(){
     if(d.items.length>=10){aviso("Por ahora, hasta diez deseos.");return;}
     d.items.push({texto:"",area:"",porque:"",origen:"",top:false});
     document.getElementById("de-filas").innerHTML=filas(); enlazar(); prog();
     var ult=document.getElementById("dt"+(d.items.length-1)); if(ult) ult.focus();
   });
-  document.getElementById("de-ok").addEventListener("click",async function(e){st.des.completa=true;e.target.textContent="Marcada como completada";await guardarDeseos();aviso("Tus deseos quedaron marcados como completados.");});
+  var fs=document.getElementById("fi-i");
+  if(fs){
+    fs.addEventListener("mousedown",function(){fs.innerHTML=opcionesFicha();});
+    fs.addEventListener("focus",function(){fs.innerHTML=opcionesFicha();});
+    fs.addEventListener("change",function(){F.i=fs.value;prog();});
+  }
+  app.querySelectorAll("[data-f]").forEach(function(x){x.addEventListener("input",function(){F[x.getAttribute("data-f")]=x.value;prog();});});
+  var ok=document.getElementById("de-ok");
+  if(ok) ok.addEventListener("click",async function(e){st.des.completa=true;e.target.textContent="Marcada como completada";await guardarDeseos();aviso("Tu trabajo quedó marcado como completado.");});
 }
-
 async function ruta(){
   if(!st.perfil) return;
   if(st.perfil.debe_cambiar_clave){vistaCambioClave();return;}

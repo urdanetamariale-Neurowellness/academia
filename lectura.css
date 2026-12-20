@@ -44,3 +44,17 @@
 .lc-cred{font-size:.82rem;color:var(--gris);margin:-8px 0 18px}
 .lc-pie{margin:30px 0 0;padding-top:14px;border-top:1px solid var(--linea);font-size:.82rem;color:var(--gris);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:640px){.lc-t{font-size:1.25rem}}
+
+.lc-fig{margin:4px 0 12px;break-inside:avoid}.lc-fig img{display:block;width:100%;border-radius:18px}
+.lc-fig.der{float:right;width:170px;margin-left:20px}.lc-fig.izq{float:left;width:170px;margin-right:20px}
+.lc-svg{margin:16px 0;break-inside:avoid;clear:both}.lc-svg svg{display:block;width:100%;height:auto}
+.lc-svg figcaption{font-size:.82rem;color:var(--gris);text-align:center;margin-top:6px}
+.lc-s{clear:both}
+.lc-ol,.lc-tabla{clear:both}
+.lc-ban h1.larga{font-size:2.5rem}
+.lc-salto{break-before:page}
+
+.lc-ul{break-inside:avoid}
+.lc-tabla{break-inside:auto}
+.lc-tabla tr{break-inside:avoid}
+.lc-tabla thead{display:table-header-group}

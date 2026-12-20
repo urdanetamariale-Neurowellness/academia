@@ -3,7 +3,7 @@
    Texto: **negrita**. Tipos de elemento: p, h (subtítulo), ul/ol (items:[{b,x}]), caja (t,x,v:"azul"|"crema"), tabla (cols, filas). */
 (function(){
 function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
-function t(s){return e(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");}
+function t(s){return e(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");}
 function items(a){return a.map(function(i){return "<li>"+(i.b?"<b>"+e(i.b)+"</b> ":"")+t(i.x)+"</li>";}).join("");}
 function el(x){
   if(x.tipo==="p") return "<p>"+t(x.x)+"</p>";
@@ -11,12 +11,14 @@ function el(x){
   if(x.tipo==="ul") return '<ul class="lc-ul">'+items(x.items)+"</ul>";
   if(x.tipo==="ol") return '<ol class="lc-ol">'+items(x.items)+"</ol>";
   if(x.tipo==="caja") return '<div class="lc-caja '+(x.v||"azul")+'"><p><b>'+e(x.t)+"</b> "+t(x.x)+"</p></div>";
-  if(x.tipo==="tabla") return '<div class="lc-tabla"><table><thead><tr>'+x.cols.map(function(c){return "<th>"+e(c)+"</th>";}).join("")+"</tr></thead><tbody>"+x.filas.map(function(f){return "<tr>"+f.map(function(c,i){return (i===0?'<td class="k">':"<td>")+t(c)+"</td>";}).join("")+"</tr>";}).join("")+"</tbody></table></div>";
+  if(x.tipo==="img") return '<figure class="lc-fig '+(x.lado==="izq"?"izq":"der")+'"><img src="assets/'+e(x.src)+'" alt="'+e(x.alt||"")+'"></figure>';
+  if(x.tipo==="svg") return '<figure class="lc-svg">'+x.svg+(x.cap?'<figcaption>'+e(x.cap)+'</figcaption>':"")+'</figure>';
+  if(x.tipo==="tabla") return '<div class="lc-tabla"><table><thead><tr>'+x.cols.map(function(c){return "<th>"+e(c)+"</th>";}).join("")+"</tr></thead><tbody>"+x.filas.map(function(f){return "<tr>"+f.map(function(c,i){return (i===0?'<td class="k"'+(x.k?' style="width:'+x.k+'"':'')+'>':"<td>")+t(c)+"</td>";}).join("")+"</tr>";}).join("")+"</tbody></table></div>";
   return "";
 }
 window.lecturaHTML=function(R){
   return '<div class="lc">'+R.secciones.map(function(s){
-    var cls=s.estilo==="tareas"?" lc-tareas":(s.estilo==="pensar"?" lc-pensar":(s.estilo==="nota"?" lc-nota":""));
+    var cls=s.estilo==="tareas"?" lc-tareas":(s.estilo==="pensar"?" lc-pensar":(s.estilo==="nota"?" lc-nota":""))+(s.salto?" lc-salto":"");
     var tit=s.t?'<h3 class="lc-t'+(s.n?"":" sin")+'">'+(s.n?'<span class="lc-n">'+s.n+"</span>":"")+e(s.t)+"</h3>":"";
     return '<section class="lc-s'+cls+'">'+tit+s.c.map(el).join("")+"</section>";
   }).join("")+"</div>";
@@ -170,6 +172,120 @@ window.RESUMENES[2]={
   ]},
   {estilo:"nota",c:[
    {tipo:"p",x:"**Nota de rigor.** Esta lectura resume lo trabajado en la sesión del 19 de diciembre a partir de la transcripción de la clase. Los ejemplos marcados como de clase son anécdotas de la facilitadora; los de las personas participantes no se incluyen por privacidad."}
+  ]}
+ ]
+};
+window.RESUMENES.c2={
+ sesion:"c2", programa:"Diseña tu 2027", titulo:"Material complementario", subtitulo:"Creencias y miedos: de lo que me frena a lo que me impulsa",
+ bajada:"Cómo reconocer lo que te dices cuando quieres algo, entender el miedo que hay detrás y darle la vuelta",
+ etiqueta:"Para leer con calma y trabajar con tu cuaderno",
+ fecha:"Material del Taller 2 · Diciembre de 2026", pdf:"assets/material-creencias-miedos.pdf", ilus:"ilus-practica.jpg",
+ secciones:[
+  {t:"Para qué sirve este material", c:[
+   {tipo:"p",x:"En el Taller 2 hablamos de algo que casi todas conocemos: **llevamos años queriendo algo y no lo hacemos**. Muchas veces no es falta de ganas ni de tiempo. Es lo que nos decimos justo antes de empezar («no soy buena para eso», «ya es tarde», «no voy a poder»), y, muchas veces, un miedo que sostiene esa frase."},
+   {tipo:"p",x:"Este material te acompaña a mirarlo con calma, con ejemplos de la vida diaria. Va de lo general a lo tuyo: primero qué es una creencia y cómo reconocerla, luego el miedo que la sostiene y cómo transformarla, y al final una **ficha** que une todo con uno de los deseos de tu lista para 2027. Necesitas un cuaderno y un rato tranquilo. No hace falta hacerlo todo de una vez."},
+   {tipo:"caja",v:"crema",t:"Una precaución.",x:"Este trabajo es para los frenos de la vida cotidiana. Si al escribir aparece algo que te desborda, no lo fuerces: apóyate en una persona de confianza o en un profesional."}
+  ]},
+  {n:1,t:"Qué es una creencia",c:[
+   {tipo:"img",src:"ilus-foco.jpg",alt:"",lado:"der"},
+   {tipo:"p",x:"Una **creencia** es una idea que damos por cierta sin comprobarla cada vez. Suele ser una frase corta sobre nosotras, sobre los demás o sobre cómo funciona el mundo: «yo soy así», «las cosas no me salen», «eso no es para mí». No hablamos de religión, sino de pensamientos muy arraigados que casi nunca cuestionamos."},{tipo:"p",x:"En clase las comparamos con unas **gafas**: tú no ves la gafa, ves el mundo a través de ella. Lo que creemos influye en cómo **interpretamos** lo que nos pasa, en lo que sentimos y en las posibilidades de acción que somos capaces de ver. Esto no significa que las circunstancias no importen: hay situaciones difíciles y límites reales. Significa que nuestra interpretación también cuenta en cómo respondemos. Lo que creo condiciona lo que hago, y lo que hago produce unos resultados."},
+   {tipo:"caja",v:"azul",t:"Un ejemplo.",x:"Imagina a una mujer que cree que no es buena para bailar. Una noche nadie la saca a bailar y ella piensa: «¿ves? no sirvo para esto». Se siente mal, la próxima vez no va, y al tiempo dice que ni siquiera le gusta bailar. Nunca se dio la oportunidad de comprobar si la creencia era cierta, y la creencia quedó confirmada."},
+   {tipo:"svg",cap:"El círculo de una creencia: cada vuelta la refuerza, para bien o para mal.",svg:'<svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" font-family="Montserrat,Segoe UI,sans-serif"><defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9B6D80"/></marker></defs><g font-size="14" text-anchor="middle"><rect x="6" y="20" width="160" height="84" rx="18" fill="#F3E1DF" stroke="#E9C8C8"/><text x="86" y="52" font-weight="800" fill="#14233A">Situación</text><text x="86" y="74" fill="#5A6475" font-size="12.5">nadie me saca a bailar</text><rect x="206" y="20" width="160" height="84" rx="18" fill="#14233A"/><text x="286" y="52" font-weight="800" fill="#fff">Lo que me digo</text><text x="286" y="74" fill="#E9C8C8" font-size="12.5">«no sirvo para esto»</text><rect x="394" y="20" width="160" height="84" rx="18" fill="#F3E1DF" stroke="#E9C8C8"/><text x="474" y="52" font-weight="800" fill="#14233A">Lo que hago</text><text x="474" y="74" fill="#5A6475" font-size="12.5">dejo de ir</text><rect x="594" y="20" width="160" height="84" rx="18" fill="#F3E1DF" stroke="#E9C8C8"/><text x="674" y="52" font-weight="800" fill="#14233A">Lo que pasa</text><text x="674" y="74" fill="#5A6475" font-size="12.5">no bailo, no mejoro</text></g><g stroke="#9B6D80" stroke-width="2.4" fill="none" marker-end="url(#fl)"><path d="M168 62H202"/><path d="M368 62H390"/><path d="M556 62H590"/></g><path d="M674 108V160H286V112" stroke="#D99A8F" stroke-width="2.4" fill="none" stroke-dasharray="6 5" marker-end="url(#fl)"/><text x="480" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#7E5467" style="paint-order:stroke" stroke="#fff" stroke-width="6">y la creencia sale reforzada</text></svg>'},
+   {tipo:"h",x:"Limitantes y empoderadoras"},{tipo:"p",x:"Hay creencias que **te ayudan** (por ejemplo, «si me preparo, me va mejor») y otras que **te frenan** («ya es tarde para mí»). Las primeras son **empoderadoras**: te dan fuerza para actuar. Las segundas son **limitantes**: te hacen desistir antes de intentarlo. Una misma persona tiene de las dos. El trabajo consiste en detectar cuáles te están frenando en lo que quieres para 2027."},{tipo:"h",x:"¿De dónde salen?"},
+   {tipo:"p",x:"No nos las inventamos. Casi siempre tienen una parte de verdad: algo que nos pasó, algo que vimos o una frase que nos dijeron de niñas, a veces personas que nos querían y quisieron protegernos. Por eso nos parecen tan ciertas."},
+   {tipo:"p",x:"Y por eso cambian, sobre todo, con **experiencias nuevas**. Una frase bonita sobre el papel ayuda; hacer algo pequeño que la contradiga ayuda mucho más."}
+  ]},
+  {n:2,t:"Cómo reconocer una creencia limitante",c:[
+   {tipo:"p",x:"Las creencias que más nos frenan suelen ser sobre nosotras mismas («nunca termino lo que empiezo»), pero también las hay sobre los demás («no me ha respondido, debe estar molesta») y sobre el mundo («este no es el momento»). Para reconocerlas, ayuda saber que casi todas se disfrazan de alguna de estas cuatro **trampas del pensamiento**:"},
+   {tipo:"tabla",cols:["Trampa","Cómo suena","Una pregunta para frenarla"],filas:[
+    ["Todo o nada","«Si no lo hago perfecto, fracasé.»","¿Hay algo entre el cero y el cien?"],
+    ["Todo es culpa mía","«Salió mal, seguro fue por mí.»","¿Qué parte dependía de mí y qué parte no?"],
+    ["Va a pasar lo peor","«Si lo intento y falla, será un desastre.»","¿Qué es lo más probable que pase, no lo peor?"],
+    ["Siempre y en todo","«Una vez me fue mal, nunca se me dará.»","¿Fue una experiencia o es una regla?"]]},
+   {tipo:"p",x:"Las frases son ejemplos. Tu tarea es encontrar las tuyas, escritas tal como te las dices."}
+  ]},
+  {n:3,t:"El miedo que puede haber detrás",c:[
+   {tipo:"img",src:"ilus-miedos.jpg",alt:"",lado:"der"},
+   {tipo:"p",x:"Reconocer la frase que te frena es la mitad del camino. La otra mitad es preguntarte **qué te da miedo** si la dejaras de creer. El **miedo** es la emoción que nos avisa de un riesgo, real o imaginado. Es útil cuando nos protege de un peligro de verdad, pero nos frena cuando protege algo que no corre peligro. Muchas veces la creencia es lo que se ve y el miedo es lo que la sostiene: miedo a hacerlo mal, a que se rían, a perder lo que tengo, a descubrir que no puedo. No siempre hay un miedo: también pesan las experiencias previas, los hábitos o los límites reales. Si eres consciente de tus miedos y de tus excusas, puedes prepararte para ellos. Si todos los años te dices que no tienes tiempo, este año no te va a sorprender no encontrarlo."},
+   {tipo:"h",x:"Pregúntate «¿por qué?» varias veces"},
+   {tipo:"p",x:"Hacerlo de tres a cinco veces te lleva del síntoma a lo que de verdad te importa. «No he empezado porque no tengo tiempo.» ¿Por qué? «Porque el trabajo me absorbe.» ¿Por qué eso gana siempre? Cuanto más profundo llegues, más claro verás qué miedo o qué necesidad hay detrás."},
+   {tipo:"h",x:"Ponle nombre y tamaño al miedo"},
+   {tipo:"p",x:"Un miedo que no se escribe se agranda. Estas preguntas ayudan a ponerlo en su sitio:"},
+   {tipo:"tabla",k:"40%",cols:["Pregunta","Para qué sirve"],filas:[
+    ["¿Qué es lo peor realista que podría pasar?","Sacar el miedo de la nube y ponerlo en palabras."],
+    ["¿Es un riesgo real o una interpretación mía?","Separar los hechos de lo que me cuento."],
+    ["¿Qué tengo a favor y en contra de esta creencia?","Mirar los hechos, no solo lo que anticipa el miedo."],
+    ["Si pasara, ¿qué haría para evitarlo y para repararlo?","Descubrir que tienes más recursos de los que supones."],
+    ["¿Qué me cuesta no intentarlo, dentro de uno, cinco y diez años?","Mirar el precio de quedarse quieta."]]},
+   {tipo:"h",x:"Cuando evitar mantiene la creencia"},
+   {tipo:"p",x:"Lo natural ante algo que da miedo es evitarlo, y evitar **alivia** en el momento. El costo es que no vivimos la experiencia que podría mostrarnos que la creencia no era del todo cierta. Así se cierra un círculo: la creencia genera miedo, el miedo lleva a evitar, y al evitar nunca comprobamos nada, de modo que la creencia sigue intacta."},
+   {tipo:"p",x:"Una forma de verlo es con tres zonas. En la **zona de confort** estamos seguras porque todo es conocido. Justo al lado está la **zona de aprendizaje**: algo nos incomoda, pero podemos manejarlo, y ahí crecemos. Más allá está la **zona de pánico**, donde el miedo manda y aprender se vuelve muy difícil. El límite de cada zona es distinto para cada persona y cambia según la situación."},
+   {tipo:"svg",cap:"Las tres zonas: la idea no es saltar al pánico, sino dar pasos pequeños en la zona de aprendizaje.",svg:'<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Montserrat,Segoe UI,sans-serif"><circle cx="450" cy="150" r="145" fill="#EDE3E8" stroke="#9B6D80" stroke-width="1.5"/><circle cx="450" cy="150" r="100" fill="#F3E1DF" stroke="#D99A8F" stroke-width="1.5"/><circle cx="450" cy="150" r="52" fill="#FFFDFB" stroke="#E9C8C8" stroke-width="1.5"/><g text-anchor="middle"><text x="450" y="146" font-size="17" font-weight="800" fill="#14233A">Confort</text><text x="450" y="164" font-size="13.5" fill="#5A6475">lo conocido</text><text x="450" y="100" font-size="17" font-weight="800" fill="#A5645A">Aprendizaje</text><text x="450" y="40" font-size="17" font-weight="800" fill="#7E5467">Pánico</text></g><g font-size="15" fill="#5A6475"><text x="20" y="130" font-weight="800" fill="#14233A" font-size="16.5">Zona de confort</text><text x="20" y="150">Seguro y conocido.</text><text x="20" y="168">Alivia, pero no enseña nada nuevo.</text><text x="630" y="110" font-weight="800" fill="#A5645A" font-size="16.5">Zona de aprendizaje</text><text x="630" y="130">Incomoda un poco, pero se puede.</text><text x="630" y="148">Aquí es donde se crece.</text><text x="630" y="214" font-weight="800" fill="#7E5467" font-size="16.5">Zona de pánico</text><text x="630" y="234">Demasiado lejos: manda el miedo</text><text x="630" y="252">y cuesta aprender.</text></g></svg>'},
+   {tipo:"ul",items:[{b:"¿Qué hago o dejo de hacer",x:"como consecuencia de mi miedo?"},{b:"¿De qué me protege",x:"quedarme en mi zona de confort?"},{b:"¿Qué posibilidades",x:"estoy dejando de explorar?"},{b:"¿Qué necesitaría",x:"para acercarme a mi zona de aprendizaje?"}]},
+   {tipo:"h",x:"Entrena en un lugar seguro"},
+   {tipo:"p",x:"En clase contamos que la primera lección de patinaje fue aprender a caerse. Quien entrena la caída en un lugar seguro ya sabe cómo reaccionar cuando pierda el equilibrio de verdad. Con los miedos pasa igual: da **pasos pequeños en situaciones de poco riesgo**. Cada paso es una experiencia nueva que le quita fuerza a la creencia."}
+  ]},
+  {n:4,t:"De creencia limitante a creencia empoderadora",c:[
+   {tipo:"img",src:"ilus-accion.jpg",alt:"",lado:"izq"},
+   {tipo:"p",x:"Una creencia **limitante** te cierra puertas; una **empoderadora** te ayuda a avanzar. Con el miedo ya identificado, pasar de una creencia a otra se puede hacer en seis pasos, que incluyen los tres que vimos en clase: identificar, buscar el origen y reformular. La idea clave: **reformular no es negar** lo que había de cierto."},
+   {tipo:"ol",items:[
+    {b:"Reconócela.",x:"¿Qué te dices cuando vas a empezar eso que llevas años aplazando? Ya tienes también el miedo que la sostiene."},
+    {b:"Escríbela, palabra por palabra.",x:"Al ponerla en el papel la sacas de tu cabeza y puedes mirarla desde fuera."},
+    {b:"Pregúntate si te ayuda.",x:"¿Esta frase me acerca a lo que quiero o me aleja? ¿Qué gano con seguir creyéndola?"},
+    {b:"Busca de dónde viene y qué tiene de cierto.",x:"Esa parte de verdad es la que la hace tan fuerte."},
+    {b:"Reformúlala.",x:"Si es falsa, descártala. Si es en parte cierta, cuéntala de otra manera, sin quedarte con la parte que te frena."},
+    {b:"Vive desde la nueva.",x:"Úsala cada vez que aparezca la antigua. Si al principio no la crees del todo, está bien: sigue intentándolo, se vuelve natural con la práctica."}]},
+   {tipo:"caja",v:"crema",t:"Cómo es una buena reformulación.",x:"No es una frase positiva porque sí. Tiene **base en la realidad**, le da un contrapeso a lo que te frena y abre posibilidades **sin negar las dificultades**."},
+   {tipo:"tabla",cols:["Creencia limitante","Origen o parte de realidad","Creencia empoderadora"],filas:[
+    ["«Soy torpe para el deporte.»","Nunca practiqué; una habilidad que no se ha desarrollado no se tiene.","«Estoy en un proceso de aprendizaje; si practico y entreno, mejoro.»"],
+    ["«Si no estoy delgada, nadie me va a querer.»","Son mensajes que se recibieron y se fueron arraigando.","«Soy digna de ser querida. Cuido mi cuerpo para vivir con salud y bienestar.»"],
+    ["«Si me presionan, no funciono.»","En ciertas circunstancias, la presión sí afecta mi rendimiento.","«Hago las cosas porque quiero, conectada con por qué me importan; y puedo reconocer en qué condiciones rindo mejor y pedirlas.»"],
+    ["«Soy demasiado mayor para esa oportunidad.»","Pueden existir barreras relacionadas con la edad.","«Mi experiencia aporta valor y puedo buscar oportunidades que la reconozcan.»"],
+    ["«No soy una persona de detalles.»","Los detalles no son mi punto fuerte.","«Puedo colaborar con alguien que sí lo sea o delegar los detalles.»"]]},
+   {tipo:"p",x:"Fíjate en un cambio de fondo en los dos primeros ejemplos: se pasa del «tengo que» al «quiero», de la obligación al sentido. Una meta que nace de la culpa («tengo que adelgazar o nadie me va a querer») genera miedo y frustración. La misma meta, conectada con la salud y el bienestar, cambia de sentido."}
+  ]},
+  {n:5,t:"De tu deseo a tu ficha de trabajo",salto:true,c:[
+   {tipo:"p",x:"Todo lo anterior parte de algo concreto: **lo que deseas**. Cuando un deseo importante lleva tiempo en tu lista sin moverse, muchas veces hay una frase que te frena (tu creencia) y un miedo que la sostiene. No son obstáculos distintos: son la misma historia contada en capas. Y no siempre hay un miedo detrás; la ficha también sirve para distinguir cuándo pesan, más bien, los hábitos, las experiencias previas o un límite real."},
+   {tipo:"p",x:"La ficha recorre ese camino en orden. Partes de lo que quieres, escuchas lo que te dices, le pones nombre al miedo, revisas de dónde viene y cuánto tiene de cierto, y terminas con una frase nueva y un primer paso pequeño que te acerca a ese deseo."},
+   {tipo:"svg",cap:"El camino de la ficha, del deseo al primer paso.",svg:'<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="Montserrat,Segoe UI,sans-serif"><defs><marker id="f2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9B6D80"/></marker></defs><g font-size="14" text-anchor="middle"><rect x="6" y="14" width="224" height="88" rx="18" fill="#14233A"/><text x="118" y="46" font-weight="800" fill="#fff">1. Mi deseo</text><text x="118" y="70" fill="#E9C8C8" font-size="12.5">lo que quiero lograr o vivir</text><rect x="268" y="14" width="224" height="88" rx="18" fill="#F3E1DF" stroke="#E9C8C8"/><text x="380" y="46" font-weight="800" fill="#14233A">2. Lo que me digo</text><text x="380" y="70" fill="#5A6475" font-size="12.5">la creencia que me frena</text><rect x="530" y="14" width="224" height="88" rx="18" fill="#F3E1DF" stroke="#E9C8C8"/><text x="642" y="46" font-weight="800" fill="#14233A">3. El miedo</text><text x="642" y="70" fill="#5A6475" font-size="12.5">lo que sostiene esa frase</text><rect x="6" y="148" width="224" height="88" rx="18" fill="#F3E1DF" stroke="#E9C8C8"/><text x="118" y="180" font-weight="800" fill="#14233A">4. Qué tan cierto es</text><text x="118" y="204" fill="#5A6475" font-size="12.5">origen, hechos e interpretación</text><rect x="268" y="148" width="224" height="88" rx="18" fill="#F3E1DF" stroke="#E9C8C8"/><text x="380" y="180" font-weight="800" fill="#14233A">5. Cómo lo afrontaría</text><text x="380" y="204" fill="#5A6475" font-size="12.5">y qué cuesta no intentarlo</text><rect x="530" y="148" width="224" height="88" rx="18" fill="#D99A8F"/><text x="642" y="180" font-weight="800" fill="#14233A">6. Nueva frase y paso</text><text x="642" y="204" fill="#14233A" font-size="12.5">con base en la realidad</text></g><g stroke="#9B6D80" stroke-width="2.4" fill="none" marker-end="url(#f2)"><path d="M232 58H264"/><path d="M494 58H526"/><path d="M232 192H264"/><path d="M494 192H526"/></g><path d="M642 106V124H118V144" stroke="#D99A8F" stroke-width="2.4" fill="none" stroke-dasharray="6 5" marker-end="url(#f2)"/></svg>'},
+   {tipo:"p",x:"Elige **un solo deseo** de tu lista para 2027, de los que más te importan, y respóndele en tu cuaderno estos ocho puntos, en orden. Mejor una ficha bien hecha que cinco a medias."},
+   {tipo:"ol",items:[
+    {b:"Mi deseo y el área de mi rueda a la que pertenece.",x:""},
+    {b:"Lo que me digo cuando pienso en empezar:",x:"la creencia que me frena, escrita palabra por palabra."},
+    {b:"El miedo que hay detrás.",x:"Pregúntate «¿por qué?» hasta llegar al fondo."},
+    {b:"De dónde viene y qué parte es real.",x:"Distingue el origen de la creencia de la evidencia que hoy la sostiene."},
+    {b:"Riesgo real o interpretación.",x:"¿Qué pasaría de verdad? ¿Qué tengo a favor y en contra de esta creencia?"},
+    {b:"Cómo lo afrontaría",x:"si lo peor ocurriera: qué haría para evitarlo y qué para repararlo. ¿Qué fortalezas, capacidades o experiencias que ya has reconocido en ti (en tu rueda o en la ventana de Johari) podrían cuestionar esta creencia o ayudarte con lo que temes?"},
+    {b:"El costo de no intentarlo",x:"dentro de uno, cinco y diez años."},
+    {b:"Mi nueva creencia y un primer gesto pequeño.",x:"Una frase con base en la realidad y una acción de poco riesgo para esta semana."}]},
+   {tipo:"h",x:"Un ejemplo trabajado"},
+   {tipo:"tabla",cols:["Paso","Ejemplo"],filas:[
+    ["1. Deseo y área","Aprender a tocar guitarra. Área: pasatiempos."],
+    ["2. Lo que me digo","«No tengo presupuesto para clases; este año tampoco podré.»"],
+    ["3. Miedo","A gastar en algo y no mantenerlo; a descubrir que no se me da."],
+    ["4. De dónde viene y qué parte es real","Los años anteriores fue cierto que no había presupuesto. Y tres años después sigo sin tocar."],
+    ["5. Riesgo real o interpretación","Lo real es que las clases presenciales cuestan dinero. La interpretación es que sin ellas no se puede empezar."],
+    ["6. Cómo lo afrontaría","Empezar con clases por YouTube y ver si sostengo la práctica antes de invertir. Fortaleza que ya reconozco: la constancia que tengo en otras áreas."],
+    ["7. Costo de no intentarlo","Otro año diciendo lo mismo y una meta que se vuelve rutina de enero."],
+    ["8. Nueva creencia y primer gesto","«Puedo empezar con lo que tengo.» Esta semana: ver una clase gratuita de veinte minutos."]]},
+   {tipo:"p",x:"Fíjate cómo se conectan las capas: el deseo (tocar guitarra) choca con una frase («no tengo presupuesto»), esa frase esconde un miedo (gastar y no sostenerlo), y al revisarla aparece una salida concreta que respeta lo que sí es cierto. El punto de partida es lo que se comentó en clase; el resto de los pasos son ilustrativos."}
+  ]},
+  {t:"Para seguir pensando",estilo:"pensar",c:[
+   {tipo:"ul",items:[{x:"¿Qué frase sobre mí repito con más frecuencia, y cuándo fue la última vez que me ayudó?"},{x:"¿Qué experiencia pequeña y segura podría contradecirla esta semana?"},{x:"¿Qué miedo se esconde detrás de la meta que llevo años aplazando?"},{x:"¿Qué parte de esta creencia es un hecho y cuál es una interpretación?"}]}
+  ]},
+  {t:"Para profundizar",estilo:"nota",c:[
+   {tipo:"p",x:"Este material parte de lo que trabajamos en clase y lo complementa con ideas de estas fuentes, por si quieres leer más:"},
+   {tipo:"ul",items:[
+    {x:"Hyatt, M. *Tu mejor año* (edición en español). Capítulos 1 a 3, sobre creencias limitantes y cómo revisarlas. Los seis pasos de este material son una adaptación de su propuesta, integrada con lo trabajado en clase."},
+    {x:"Beck, A. T. (1963). Thinking and depression: 1. Idiosyncratic content and cognitive distortions. Origen del estudio de las distorsiones del pensamiento."},
+    {x:"Bandura, A. (1977). Self-efficacy: toward a unifying theory of behavioral change. *Psychological Review*. Cómo se forman las creencias sobre la propia capacidad."},
+    {x:"Ezawa, I. D. y Hollon, S. D. (2023). Cognitive restructuring and psychotherapy outcome: a meta-analytic review. PMC10440210."},
+    {x:"Metaanálisis sobre reevaluación cognitiva y resiliencia personal (64 muestras, N = 29.824). PubMed 38657292. Es una asociación, no una prueba de causa."},
+    {x:"Revisión y metaanálisis de intervenciones de reevaluación sobre la respuesta al estrés. PMC6392321. Encuentra resultados favorables en el estrés que las personas dicen sentir, sin efectos concluyentes en medidas fisiológicas y con mucha variabilidad entre estudios."},
+    {x:"Senninger, T. (2000). Learning Zone Model (modelo de las zonas de confort, aprendizaje y pánico)."},
+    {x:"Ferriss, T. (2017). Why you should define your fears instead of your goals. TED. Es una herramienta práctica, no un protocolo validado en estudios."}
+   ]},
+   {tipo:"p",x:"**Nota.** Los ejemplos de clase son anécdotas de la facilitadora; los de las personas participantes no se incluyen. Este material es una guía de reflexión y no sustituye un acompañamiento profesional."}
   ]}
  ]
 };
